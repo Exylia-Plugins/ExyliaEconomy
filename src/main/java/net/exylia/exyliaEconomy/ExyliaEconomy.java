@@ -149,6 +149,7 @@ public final class ExyliaEconomy {
         lamp.register(new DepositCommand());
 
         loadReloads();
+        net.exylia.exyliaEconomy.web.EconomyWeb.register(plugin);
         debug.success("ExyliaEconomy enabled");
     }
 
