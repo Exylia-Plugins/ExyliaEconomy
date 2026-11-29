@@ -1,0 +1,96 @@
+# Portfel: każda waluta, którą ktoś posiada. /wallet
+#
+# Do własnej stylizacji: zmiany są zachowywane po aktualizacjach. Wydanie, które musi
+# zmienić układ, podnosi menu-version poniżej; plik zostaje wtedy zastąpiony,
+# a twój poprzedni jest zachowywany obok niego.
+#
+# Wartości: %wallet_owner% %wallet_currencies%
+# Każda waluta: %currency% %currency_icon% %currency_balance% %currency_kind%
+
+menu-version: 3
+
+title: "{primary}&lPORTFEL {letters_black}» {highlight}%wallet_owner% {muted}%current_page%/%total_pages%"
+size: 36
+type: PAGINATION
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Brak kolejnych walut"
+    lore:
+      - "{letters_black}Waluty, które możesz posiadać, pojawią się tutaj."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '30'
+      material: GRAY_DYE
+      name: "{muted}← Pierwsza strona"
+    page_last:
+      slots: '32'
+      material: GRAY_DYE
+      name: "{muted}Ostatnia strona →"
+
+pagination:
+  slots: '10-16,19-25'
+
+  item_template:
+    material: "%currency_icon%"
+    name: "{letters}Portfel {letters_black}▸ <gradient:{info}:{info_light}>%currency%</gradient>"
+    lore:
+      - "{letters_black}Waluta"
+      - ""
+      - "{info}✦ Status"
+      - "  {letters_black}· {info}{icon:tag} {letters}Rodzaj{letters_black}: {info}%currency_kind%"
+      - "  {letters_black}· {success}{icon:gold} {letters}Saldo{letters_black}: {success}%currency_balance%"
+      - ""
+      - "{info}{icon:click} LPM {letters_black}· {letters}historia"
+      - "{info}{icon:right_click} PPM {letters_black}· {letters}ranking"
+    actions:
+      - "left: exyliaeconomy:economy_history %currency_id% %wallet_owner_id%"
+      - "right: exyliaeconomy:economy_top %currency_id%"
+
+  navigation:
+    previous:
+      slot: 30
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0="
+      name: "{letters}Strona {letters_black}▸ <gradient:{error}:{error_light}>← Poprzednia</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Strona{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "previous_page"
+    next:
+      slot: 32
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0="
+      name: "{letters}Strona {letters_black}▸ <gradient:{success}:{success_light}>Następna →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Strona{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "next_page"
+
+items:
+  owner:
+    slot: 31
+    material: "playerhead-%wallet_owner%"
+    name: "<gradient:{info}:{info_light}>%wallet_owner%</gradient>"
+    lore:
+      - "{letters_black}Portfel"
+      - ""
+      - "{info}✎ Informacje"
+      - " {letters}Wszystko, co ten portfel"
+      - " {letters}zawiera, na tym serwerze"
+      - " {letters}i w całej sieci."
+      - ""
+      - "{info}✦ Status"
+      - "  {letters_black}· {info}{icon:iron} {letters}Waluty{letters_black}: {info}%wallet_currencies%"

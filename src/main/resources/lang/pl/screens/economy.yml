@@ -1,0 +1,30 @@
+# Słowa ekranu ekonomii (screens/economy.html), po jednym dla każdego t="key". Tokeny kolorów, takie jak {info}, działają
+# tutaj; zachowaj %placeholders%. Zmiany pojawiają się na otwartych ekranach w ciągu kilku sekund.
+keys: '{highlight}Klik {letters_black}otwórz   {highlight}A/D {letters_black}strona   {highlight}<key:key.sneak> {letters_black}zamknij'
+side:
+  subtitle: '{letters_black}Portfel'
+  currencies: '{letters_black}Waluty'
+nav:
+  wallet: 'Salda'
+tab:
+  history: 'Historia'
+  top: 'Ranking'
+wallet:
+  title: 'Salda'
+  subtitle: '{letters_black}Wszystko, co zawiera ten portfel, tutaj i w całej sieci'
+  history: 'Historia'
+  top: 'Ranking'
+  empty: 'Brak walut'
+  empty_hint: 'Waluty, które możesz posiadać, pojawią się tutaj'
+top:
+  place: 'Twoje miejsce'
+  amount: 'Posiadasz'
+  total: 'W obiegu'
+  empty: 'Nikt jeszcze nie jest w rankingu'
+  empty_hint: 'Zdobądź trochę, aby być pierwszym'
+history:
+  balance: 'Saldo'
+  in: 'Otrzymano'
+  out: 'Wydano'
+  empty: 'Brak operacji'
+  empty_hint: 'Płatności i nagrody pojawią się tutaj'

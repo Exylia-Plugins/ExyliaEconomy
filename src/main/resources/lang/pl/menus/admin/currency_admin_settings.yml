@@ -1,0 +1,191 @@
+# NIE EDYTUJ — GENEROWANE PONOWNIE PRZY KAŻDYM STARCIE.
+#
+# Przełączniki ekonomii, które nie należą do żadnej konkretnej waluty.
+
+title: "{primary}&lUSTAWIENIA EKONOMII"
+size: 36
+type: SIMPLE
+refresh:
+  mode: ON_CLICK
+  click_delay: 4
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  experience-levels:
+    slot: 11
+    material: "%experience_levels_material%"
+    name: "{letters}Ekonomia {letters_black}▸ <gradient:{primary}:{secondary_light}>Poziomy doświadczenia</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ekonomii"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Czyni xp_levels walutą,"
+      - " {letters}w której sklepy mogą wyceniać."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Obecnie{letters_black}: %experience_levels_status%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby przełączyć"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle experience_levels"
+
+  experience-points:
+    slot: 12
+    material: "%experience_points_material%"
+    name: "{letters}Ekonomia {letters_black}▸ <gradient:{primary}:{secondary_light}>Punkty doświadczenia</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ekonomii"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Czyni xp_points walutą,"
+      - " {letters}w której sklepy mogą wyceniać."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Obecnie{letters_black}: %experience_points_status%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby przełączyć"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle experience_points"
+
+  vault-provide:
+    slot: 14
+    material: "GOLD_BLOCK"
+    name: "{letters}Ekonomia {letters_black}▸ <gradient:{primary}:{secondary_light}>Ekonomia Vault</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ekonomii"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Zapisana waluta, którą obsługuje"
+      - " {letters}Vault. Wybierz ją na"
+      - " {letters}ekranie tej waluty."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {highlight}{icon:tag} {letters}Udostępniona{letters_black}: {highlight}%vault_provide%"
+
+  vault-force:
+    slot: 15
+    material: "%vault_force_material%"
+    name: "{letters}Ekonomia {letters_black}▸ <gradient:{primary}:{secondary_light}>Vault z priorytetem</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ekonomii"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Obsługuje Vault nawet wtedy, gdy"
+      - " {letters}zainstalowano inną wtyczkę ekonomii."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Obecnie{letters_black}: %vault_force_status%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby przełączyć"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle vault_force"
+
+  ledger:
+    slot: 20
+    material: "%ledger_material%"
+    name: "{letters}Ekonomia {letters_black}▸ <gradient:{primary}:{secondary_light}>Rejestr</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ekonomii"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Zapisuje każdą zapisaną"
+      - " {letters}operację na ekran historii."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Obecnie{letters_black}: %ledger_status%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby przełączyć"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle ledger"
+
+  ledger-days:
+    slot: 21
+    material: "CLOCK"
+    name: "{letters}Ekonomia {letters_black}▸ <gradient:{primary}:{secondary_light}>Przechowywanie rejestru</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ekonomii"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Starsze wpisy są usuwane co godzinę."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Przechowywane przez{letters_black}: {info}%ledger_days%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby zmienić"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle ledger_days"
+
+  offline-pay-notice:
+    slot: 22
+    material: "%offline_pay_notice_material%"
+    name: "{letters}Ekonomia {letters_black}▸ <gradient:{primary}:{secondary_light}>Powiadomienie o wypłacie offline</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ekonomii"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Informuje graczy po wejściu, ile"
+      - " {letters}otrzymali, będąc offline."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Obecnie{letters_black}: %offline_pay_notice_status%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby przełączyć"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle offline_pay_notice"
+
+  language:
+    slot: 23
+    material: "WRITABLE_BOOK"
+    name: "{letters}Ekonomia {letters_black}▸ <gradient:{primary}:{secondary_light}>Język</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ekonomii"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Domyślnie podąża za"
+      - " {letters}językiem ExyliaLib."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {highlight}{icon:tag} {letters}Obecnie{letters_black}: {highlight}%language%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby zmienić"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle language"
+
+  debug:
+    slot: 24
+    material: "%debug_material%"
+    name: "{letters}Ekonomia {letters_black}▸ <gradient:{primary}:{secondary_light}>Debugowanie</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ekonomii"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Wyjaśnia w konsoli,"
+      - " {letters}co robi wtyczka."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Obecnie{letters_black}: %debug_status%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby przełączyć"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle debug"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0="
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>Waluty</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - "exyliaeconomy:currency_admin_open_list"

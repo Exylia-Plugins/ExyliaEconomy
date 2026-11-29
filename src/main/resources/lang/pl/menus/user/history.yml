@@ -1,0 +1,100 @@
+# Gdzie trafiły czyjeś pieniądze, w jednej walucie.
+#
+# Do własnej stylizacji: edycje zostają zachowane po aktualizacjach. Wydanie, które musi
+# zmienić układ, podnosi menu-version poniżej; plik zostaje wtedy zastąpiony,
+# a Twój poprzedni zostaje obok niego.
+#
+# Wartości: %currency% %currency_icon% %history_owner% %history_size%
+# Każda transakcja: %entry_icon% %entry_when% %entry_delta% %entry_reason% %entry_balance% %entry_server%
+
+menu-version: 3
+
+title: "{primary}&lHISTORIA {letters_black}» {highlight}%history_owner% {muted}%current_page%/%total_pages%"
+size: 54
+type: PAGINATION
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Brak kolejnych transakcji"
+    lore:
+      - "{letters_black}Historię przechowują tylko waluty,"
+      - "{letters_black}które zapisuje ten serwer."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '48'
+      material: GRAY_DYE
+      name: "{muted}← Pierwsza strona"
+    page_last:
+      slots: '50'
+      material: GRAY_DYE
+      name: "{muted}Ostatnia strona →"
+
+pagination:
+  slots: '10-16,19-25,28-34,37-43'
+
+  item_template:
+    material: "%entry_icon%"
+    name: "%entry_delta%"
+    lore:
+      - "{letters_black}Transakcja w portfelu"
+      - ""
+      - "{info}✦ Status"
+      - "  {letters_black}· {highlight}{icon:book} {letters}Powód{letters_black}: {highlight}%entry_reason%"
+      - "  {letters_black}· {info}{icon:clock} {letters}Kiedy{letters_black}: {info}%entry_when%"
+      - "  {letters_black}· {info}{icon:gold} {letters}Saldo po{letters_black}: {info}%entry_balance%"
+
+  navigation:
+    previous:
+      slot: 48
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0="
+      name: "{letters}Strona {letters_black}▸ <gradient:{error}:{error_light}>← Poprzednia</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Strona{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "previous_page"
+    next:
+      slot: 50
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0="
+      name: "{letters}Strona {letters_black}▸ <gradient:{success}:{success_light}>Następna →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Strona{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "next_page"
+
+items:
+  currency:
+    slot: 46
+    material: "%currency_icon%"
+    name: "<gradient:{info}:{info_light}>%currency%</gradient>"
+    lore:
+      - "{letters_black}Historia portfela"
+      - ""
+      - "{info}✎ Informacje"
+      - " {letters}Najnowsze transakcje na górze."
+      - ""
+      - "{info}✦ Status"
+      - "  {letters_black}· {info}{icon:iron} {letters}Transakcje{letters_black}: {info}%history_size%"
+
+  back:
+    slot: 49
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0="
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>Portfel</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - "exyliaeconomy:economy_wallet %history_owner_id%"
