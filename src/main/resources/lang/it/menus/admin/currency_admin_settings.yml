@@ -1,0 +1,191 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Gli interruttori dell'economia che non appartengono a nessuna valuta.
+
+title: "{primary}&lIMPOSTAZIONI ECONOMIA"
+size: 36
+type: SIMPLE
+refresh:
+  mode: ON_CLICK
+  click_delay: 4
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  experience-levels:
+    slot: 11
+    material: "%experience_levels_material%"
+    name: "{letters}Economia {letters_black}▸ <gradient:{primary}:{secondary_light}>Livelli di esperienza</gradient>"
+    lore:
+      - "{letters_black}Impostazione economia"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Rende xp_levels una valuta"
+      - " {letters}con cui i negozi fissano prezzi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attuale{letters_black}: %experience_levels_status%"
+      - ""
+      - "{primary}{icon:click} Clicca per attivare/disattivare"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle experience_levels"
+
+  experience-points:
+    slot: 12
+    material: "%experience_points_material%"
+    name: "{letters}Economia {letters_black}▸ <gradient:{primary}:{secondary_light}>Punti esperienza</gradient>"
+    lore:
+      - "{letters_black}Impostazione economia"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Rende xp_points una valuta"
+      - " {letters}con cui i negozi fissano prezzi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attuale{letters_black}: %experience_points_status%"
+      - ""
+      - "{primary}{icon:click} Clicca per attivare/disattivare"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle experience_points"
+
+  vault-provide:
+    slot: 14
+    material: "GOLD_BLOCK"
+    name: "{letters}Economia {letters_black}▸ <gradient:{primary}:{secondary_light}>Economia Vault</gradient>"
+    lore:
+      - "{letters_black}Impostazione economia"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}La valuta salvata che Vault"
+      - " {letters}fornisce. Scegliela dalla"
+      - " {letters}schermata di quella valuta."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {highlight}{icon:tag} {letters}Pubblicata{letters_black}: {highlight}%vault_provide%"
+
+  vault-force:
+    slot: 15
+    material: "%vault_force_material%"
+    name: "{letters}Economia {letters_black}▸ <gradient:{primary}:{secondary_light}>Vault in primo piano</gradient>"
+    lore:
+      - "{letters_black}Impostazione economia"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Fornisce Vault anche con un altro"
+      - " {letters}plugin di economia installato."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attuale{letters_black}: %vault_force_status%"
+      - ""
+      - "{primary}{icon:click} Clicca per attivare/disattivare"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle vault_force"
+
+  ledger:
+    slot: 20
+    material: "%ledger_material%"
+    name: "{letters}Economia {letters_black}▸ <gradient:{primary}:{secondary_light}>Registro</gradient>"
+    lore:
+      - "{letters_black}Impostazione economia"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Registra ogni operazione salvata"
+      - " {letters}per la schermata della cronologia."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attuale{letters_black}: %ledger_status%"
+      - ""
+      - "{primary}{icon:click} Clicca per attivare/disattivare"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle ledger"
+
+  ledger-days:
+    slot: 21
+    material: "CLOCK"
+    name: "{letters}Economia {letters_black}▸ <gradient:{primary}:{secondary_light}>Conservazione registro</gradient>"
+    lore:
+      - "{letters_black}Impostazione economia"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Le righe vecchie vengono eliminate ogni ora."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Conservato per{letters_black}: {info}%ledger_days%"
+      - ""
+      - "{primary}{icon:click} Clicca per modificare"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle ledger_days"
+
+  offline-pay-notice:
+    slot: 22
+    material: "%offline_pay_notice_material%"
+    name: "{letters}Economia {letters_black}▸ <gradient:{primary}:{secondary_light}>Avviso paga offline</gradient>"
+    lore:
+      - "{letters_black}Impostazione economia"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}All'accesso avvisa i giocatori"
+      - " {letters}di cosa hanno ricevuto offline."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attuale{letters_black}: %offline_pay_notice_status%"
+      - ""
+      - "{primary}{icon:click} Clicca per attivare/disattivare"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle offline_pay_notice"
+
+  language:
+    slot: 23
+    material: "WRITABLE_BOOK"
+    name: "{letters}Economia {letters_black}▸ <gradient:{primary}:{secondary_light}>Lingua</gradient>"
+    lore:
+      - "{letters_black}Impostazione economia"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Quella predefinita segue"
+      - " {letters}la lingua di ExyliaLib."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {highlight}{icon:tag} {letters}Attuale{letters_black}: {highlight}%language%"
+      - ""
+      - "{primary}{icon:click} Clicca per modificare"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle language"
+
+  debug:
+    slot: 24
+    material: "%debug_material%"
+    name: "{letters}Economia {letters_black}▸ <gradient:{primary}:{secondary_light}>Debug</gradient>"
+    lore:
+      - "{letters_black}Impostazione economia"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Spiega nella console"
+      - " {letters}cosa sta facendo il plugin."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attuale{letters_black}: %debug_status%"
+      - ""
+      - "{primary}{icon:click} Clicca per attivare/disattivare"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle debug"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0="
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Valute</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - "exyliaeconomy:currency_admin_open_list"

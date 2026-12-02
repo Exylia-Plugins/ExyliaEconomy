@@ -1,0 +1,96 @@
+# Il portafoglio: ogni valuta che qualcuno possiede. /wallet
+#
+# Da personalizzare: le modifiche vengono mantenute con gli aggiornamenti. Una versione che deve
+# cambiare il layout aumenta menu-version qui sotto; il file viene allora sostituito
+# e il tuo precedente resta accanto a quello nuovo.
+#
+# Valori: %wallet_owner% %wallet_currencies%
+# Ogni valuta: %currency% %currency_icon% %currency_balance% %currency_kind%
+
+menu-version: 3
+
+title: "{primary}&lPORTAFOGLIO {letters_black}» {highlight}%wallet_owner% {muted}%current_page%/%total_pages%"
+size: 36
+type: PAGINATION
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Nessun'altra valuta"
+    lore:
+      - "{letters_black}Qui compaiono le valute che puoi possedere."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '30'
+      material: GRAY_DYE
+      name: "{muted}← Prima pagina"
+    page_last:
+      slots: '32'
+      material: GRAY_DYE
+      name: "{muted}Ultima pagina →"
+
+pagination:
+  slots: '10-16,19-25'
+
+  item_template:
+    material: "%currency_icon%"
+    name: "{letters}Portafoglio {letters_black}▸ <gradient:{info}:{info_light}>%currency%</gradient>"
+    lore:
+      - "{letters_black}Valuta"
+      - ""
+      - "{info}✦ Stato"
+      - "  {letters_black}· {info}{icon:tag} {letters}Tipo{letters_black}: {info}%currency_kind%"
+      - "  {letters_black}· {success}{icon:gold} {letters}Saldo{letters_black}: {success}%currency_balance%"
+      - ""
+      - "{info}{icon:click} Clic sinistro {letters_black}· {letters}cronologia"
+      - "{info}{icon:right_click} Clic destro {letters_black}· {letters}classifica"
+    actions:
+      - "left: exyliaeconomy:economy_history %currency_id% %wallet_owner_id%"
+      - "right: exyliaeconomy:economy_top %currency_id%"
+
+  navigation:
+    previous:
+      slot: 30
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0="
+      name: "{letters}Pagina {letters_black}▸ <gradient:{error}:{error_light}>← Precedente</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "previous_page"
+    next:
+      slot: 32
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0="
+      name: "{letters}Pagina {letters_black}▸ <gradient:{success}:{success_light}>Successiva →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "next_page"
+
+items:
+  owner:
+    slot: 31
+    material: "playerhead-%wallet_owner%"
+    name: "<gradient:{info}:{info_light}>%wallet_owner%</gradient>"
+    lore:
+      - "{letters_black}Portafoglio"
+      - ""
+      - "{info}✎ Informazioni"
+      - " {letters}Tutto ciò che questo portafoglio"
+      - " {letters}contiene, su questo server"
+      - " {letters}e in tutta la rete."
+      - ""
+      - "{info}✦ Stato"
+      - "  {letters_black}· {info}{icon:iron} {letters}Valute{letters_black}: {info}%wallet_currencies%"

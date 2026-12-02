@@ -1,0 +1,320 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Una valuta: una panoramica che apre ciascuna delle sue sezioni. Una
+# valuta salvata ha tutte le sezioni; una valuta a oggetto ha il suo
+# oggetto, i comandi e la conferma di pagamento; una solo visiva ha il
+# suo aspetto e la conferma di pagamento.
+
+title: "{primary}&lVALUTA {letters_black}» {highlight}%currency_id%"
+size: 36
+type: SIMPLE
+refresh:
+  mode: ON_CLICK
+  click_delay: 4
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  summary:
+    slot: 4
+    material: "%currency_icon%"
+    name: "<gradient:{primary}:{secondary_light}>%currency_plural%</gradient>"
+    lore:
+      - "{letters_black}Panoramica valuta"
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:tag} {letters}ID{letters_black}: {info}%currency_id%"
+      - "  {letters_black}· {info}{icon:tag} {letters}Tipo{letters_black}: {info}%currency_kind_label%"
+      - ""
+      - "{primary}✦ Anteprima"
+      - "  {letters_black}· {info}{icon:eye} {letters}Completa{letters_black}: {letters}%currency_preview%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Compatta{letters_black}: {letters}%currency_preview_compact%"
+
+  general:
+    slot: 11
+    material: "NAME_TAG"
+    condition: "%currency_kind% == STORED"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Generale</gradient>"
+    lore:
+      - "{letters_black}Sezione di setup"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Nomi, importi, icona e ordine."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:tag} {letters}Nome{letters_black}: {info}%currency_name%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - "exyliaeconomy:currency_admin_page %currency_id% general"
+
+  commands:
+    slot: 12
+    material: "COMMAND_BLOCK"
+    condition: "%currency_kind% == STORED"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Comandi</gradient>"
+    lore:
+      - "{letters_black}Sezione di setup"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Cosa scrivono i giocatori per usarla."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:tag} {letters}Nomi{letters_black}: {info}%currency_aliases%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %commands_status%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - "exyliaeconomy:currency_admin_page %currency_id% commands"
+
+  rules:
+    slot: 14
+    material: "BOOK"
+    condition: "%currency_kind% == STORED"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Regole</gradient>"
+    lore:
+      - "{letters_black}Impostazione valuta"
+      - ""
+      - "{primary}♦ Saldi"
+      - "  {letters_black}· {info}{icon:gold} {letters}Iniziale{letters_black}: {info}%currency_start%"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Massimo{letters_black}: {info}%currency_max%"
+      - "  {letters_black}· {info}{icon:key} {letters}Permesso{letters_black}: {info}%currency_permission%"
+      - ""
+      - "{primary}♦ Trasferimenti"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Minimo{letters_black}: {info}%currency_minimum_transfer%"
+      - "  {letters_black}· {info}{icon:gold} {letters}Tassa{letters_black}: {info}%currency_tax%"
+      - ""
+      - "{primary}{icon:click} Clicca per modificare"
+    actions:
+      - "exyliaeconomy:currency_admin_rules %currency_id%"
+
+  payments:
+    slot: 15
+    material: "GOLD_NUGGET"
+    condition: "%currency_kind% == STORED"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Pagamenti</gradient>"
+    lore:
+      - "{letters_black}Sezione di setup"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Trasferimenti, conferme e note."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Trasferimenti{letters_black}: %transferable_status%"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Chiede sopra{letters_black}: {info}%currency_pay_confirm%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Banconote{letters_black}: %banknotes_status%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - "exyliaeconomy:currency_admin_page %currency_id% payments"
+
+  exchange:
+    slot: 21
+    material: "SUNFLOWER"
+    condition: "%currency_kind% == STORED"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Cambio</gradient>"
+    lore:
+      - "{letters_black}Sezione di setup"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Scambio con altre valute."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Cambio{letters_black}: %exchangeable_status%"
+      - "  {letters_black}· {info}{icon:emerald} {letters}Tassi{letters_black}: {info}%currency_rates%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - "exyliaeconomy:currency_admin_page %currency_id% exchange"
+
+  interest:
+    slot: 22
+    material: "EXPERIENCE_BOTTLE"
+    condition: "%currency_kind% == STORED"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Interessi</gradient>"
+    lore:
+      - "{letters_black}Sezione di setup"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Cosa paga ai suoi possessori nel tempo."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:gold} {letters}Tasso{letters_black}: {info}%currency_interest_rate%"
+      - "  {letters_black}· {info}{icon:clock} {letters}Ogni{letters_black}: {info}%currency_interest_interval%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Offline{letters_black}: %interest_offline_status%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - "exyliaeconomy:currency_admin_page %currency_id% interest"
+
+  integrations:
+    slot: 23
+    material: "ENDER_EYE"
+    condition: "%currency_kind% == STORED"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Integrazioni</gradient>"
+    lore:
+      - "{letters_black}Sezione di setup"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}La sua classifica, Vault"
+      - " {letters}e la rete."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Classifica{letters_black}: %leaderboard_status%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Rete{letters_black}: %networked_status%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Vault{letters_black}: %vault_status%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - "exyliaeconomy:currency_admin_page %currency_id% integrations"
+
+  general-item:
+    slot: 11
+    material: "NAME_TAG"
+    condition: "%currency_kind% == ITEM"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Generale</gradient>"
+    lore:
+      - "{letters_black}Sezione di setup"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Nomi, importi, icona e ordine."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:tag} {letters}Nome{letters_black}: {info}%currency_name%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Aspetto{letters_black}: {letters}%currency_preview%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - "exyliaeconomy:currency_admin_page %currency_id% general"
+
+  commands-item:
+    slot: 12
+    material: "COMMAND_BLOCK"
+    condition: "%currency_kind% == ITEM"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Comandi</gradient>"
+    lore:
+      - "{letters_black}Impostazione valuta"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Il primo è il comando,"
+      - " {letters}gli altri sono i suoi alias."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:tag} {letters}Nomi{letters_black}: {info}%currency_aliases%"
+      - ""
+      - "{primary}{icon:click} Clicca per modificare"
+    actions:
+      - "exyliaeconomy:currency_admin_aliases %currency_id%"
+
+  item:
+    slot: 14
+    material: "%currency_item_icon%"
+    condition: "%currency_kind% == ITEM"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Oggetto</gradient>"
+    lore:
+      - "{letters_black}Impostazione valuta"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Contano solo pile identiche:"
+      - " {letters}nome, lore e modello inclusi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:check} {letters}Oggetto{letters_black}: %currency_item_state%"
+      - ""
+      - "{primary}{icon:click} Clicca per inserirne uno nuovo"
+    actions:
+      - "exyliaeconomy:currency_admin_item %currency_id%"
+
+  pay-confirm-item:
+    slot: 15
+    material: "PAPER"
+    condition: "%currency_kind% == ITEM"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Conferma pagamento</gradient>"
+    lore:
+      - "{letters_black}Impostazione valuta"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Un /pay sopra questo valore"
+      - " {letters}chiede prima conferma."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Chiede sopra{letters_black}: {info}%currency_pay_confirm%"
+      - ""
+      - "{primary}{icon:click} Clicca per modificare"
+    actions:
+      - "exyliaeconomy:currency_admin_pay_confirm %currency_id%"
+
+  general-display:
+    slot: 12
+    material: "NAME_TAG"
+    condition: "%currency_kind% == DISPLAY"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Generale</gradient>"
+    lore:
+      - "{letters_black}Sezione di setup"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Nomi, importi, icona e ordine."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:tag} {letters}Nome{letters_black}: {info}%currency_name%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Aspetto{letters_black}: {letters}%currency_preview%"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - "exyliaeconomy:currency_admin_page %currency_id% general"
+
+  pay-confirm-display:
+    slot: 14
+    material: "PAPER"
+    condition: "%currency_kind% == DISPLAY"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Conferma pagamento</gradient>"
+    lore:
+      - "{letters_black}Impostazione valuta"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Un /pay sopra questo valore"
+      - " {letters}chiede prima conferma."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Chiede sopra{letters_black}: {info}%currency_pay_confirm%"
+      - ""
+      - "{primary}{icon:click} Clicca per modificare"
+    actions:
+      - "exyliaeconomy:currency_admin_pay_confirm %currency_id%"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0="
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Valute</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - "exyliaeconomy:currency_admin_open_list"
+
+  delete:
+    slot: 35
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmUwZmQxMDE5OWU4ZTRmY2RhYmNhZTRmODVjODU5MTgxMjdhN2M1NTUzYWQyMzVmMDFjNTZkMThiYjk0NzBkMyJ9fX0="
+    name: "{letters}Valuta {letters_black}▸ <gradient:{error}:{error_light}>Elimina</gradient>"
+    lore:
+      - "{letters_black}Zona pericolosa"
+      - ""
+      - "{error}✎ Informazioni"
+      - " {letters}Rimuove la valuta."
+      - " {letters}I saldi salvati restano nel"
+      - " {letters}database, inutilizzati."
+      - ""
+      - "{error}{icon:click} Clicca per eliminare"
+      - "{letters_black}Ti verrà chiesta conferma."
+    actions:
+      - "exyliaeconomy:currency_admin_delete %currency_id%"

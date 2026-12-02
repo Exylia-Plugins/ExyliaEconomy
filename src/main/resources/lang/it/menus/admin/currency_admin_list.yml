@@ -1,0 +1,109 @@
+# NON MODIFICARE — RIGENERATO A OGNI AVVIO.
+#
+# Ogni valuta che il server usa, salvata nel database. /economyadmin
+
+title: "{primary}&lVALUTE {muted}%current_page%/%total_pages%"
+size: 54
+type: PAGINATION
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Nessun'altra valuta"
+    lore:
+      - "{letters_black}Creane una con il pulsante qui sotto."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '48'
+      material: GRAY_DYE
+      name: "{muted}← Prima pagina"
+    page_last:
+      slots: '50'
+      material: GRAY_DYE
+      name: "{muted}Ultima pagina →"
+
+pagination:
+  slots: '0-35'
+
+  item_template:
+    material: "%currency_icon%"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>%currency_name%</gradient>"
+    lore:
+      - "{letters_black}Valuta · %currency_id%"
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:tag} {letters}Tipo{letters_black}: {info}%currency_kind%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Ordinamento{letters_black}: {info}%currency_sort_order%"
+      - ""
+      - "{primary}✦ Anteprima"
+      - "  {letters_black}· {info}{icon:eye} {letters}Aspetto{letters_black}: {letters}%currency_preview%"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}modifica"
+      - "{error}{icon:right_click} Clic destro {letters_black}· {letters}elimina"
+      - "{letters_black}Ti verrà chiesta conferma."
+    actions:
+      - "left: exyliaeconomy:currency_admin_edit %currency_id%"
+      - "right: exyliaeconomy:currency_admin_delete %currency_id%"
+
+  navigation:
+    previous:
+      slot: 48
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0="
+      name: "{letters}Pagina {letters_black}▸ <gradient:{error}:{error_light}>← Precedente</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "previous_page"
+    next:
+      slot: 50
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0="
+      name: "{letters}Pagina {letters_black}▸ <gradient:{success}:{success_light}>Successiva →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "next_page"
+
+items:
+  create:
+    slot: 45
+    material: "EMERALD_BLOCK"
+    name: "{letters}Valute {letters_black}▸ <gradient:{success}:{success_light}>Crea valuta</gradient>"
+    lore:
+      - "{letters_black}Nuova valuta"
+      - ""
+      - "{success}✦ Tipi"
+      - "  {letters_black}· {highlight}Salvata{letters_black}: {letters}saldi nel database"
+      - "  {letters_black}· {highlight}Oggetto{letters_black}: {letters}un oggetto esatto che i giocatori portano"
+      - "  {letters_black}· {highlight}Solo visiva{letters_black}: {letters}ristilizza quella di un altro plugin"
+      - ""
+      - "{success}{icon:click} Clicca per creare"
+    actions:
+      - "exyliaeconomy:currency_admin_create"
+
+  settings:
+    slot: 53
+    material: "COMPARATOR"
+    name: "{letters}Plugin {letters_black}▸ <gradient:{primary}:{secondary_light}>Impostazioni economia</gradient>"
+    lore:
+      - "{letters_black}Configurazione"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Valute esperienza, registro,"
+      - " {letters}Vault, lingua e debug."
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - "exyliaeconomy:currency_admin_settings"

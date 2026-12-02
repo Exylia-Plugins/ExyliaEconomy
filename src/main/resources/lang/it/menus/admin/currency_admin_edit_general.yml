@@ -1,0 +1,86 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# L'aspetto di una valuta: nomi, importi, icona e posizione negli elenchi.
+
+title: "{primary}&lGENERALE {letters_black}» {highlight}%currency_id%"
+size: 27
+type: SIMPLE
+refresh:
+  mode: ON_CLICK
+  click_delay: 4
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  icon:
+    slot: 12
+    material: "%currency_icon%"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Icona</gradient>"
+    lore:
+      - "{letters_black}Impostazione valuta"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Come la mostrano portafogli ed elenchi."
+      - ""
+      - "{primary}{icon:click} Clicca per sceglierne una"
+    actions:
+      - "exyliaeconomy:currency_admin_icon %currency_id%"
+
+  appearance:
+    slot: 13
+    material: "NAME_TAG"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Aspetto</gradient>"
+    lore:
+      - "{letters_black}Impostazione valuta"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Come si scrive ogni suo importo."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:tag} {letters}Nome{letters_black}: {letters}%currency_name%"
+      - "  {letters_black}· {info}{icon:tag} {letters}Plurale{letters_black}: {letters}%currency_plural%"
+      - "  {letters_black}· {info}{icon:tag} {letters}Simbolo{letters_black}: {letters}%currency_symbol%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Decimali{letters_black}: {info}%currency_decimals%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Anteprima{letters_black}: {letters}%currency_preview%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Compatto{letters_black}: {letters}%currency_preview_compact%"
+      - ""
+      - "{primary}{icon:click} Clicca per modificare"
+    actions:
+      - "exyliaeconomy:currency_admin_appearance %currency_id%"
+
+  sort-order:
+    slot: 14
+    material: "HOPPER"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Ordine</gradient>"
+    lore:
+      - "{letters_black}Impostazione valuta"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Più basso = mostrata prima negli elenchi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:iron} {letters}Attuale{letters_black}: {info}%currency_sort_order%"
+      - ""
+      - "{primary}{icon:click} Clicca per impostarlo"
+    actions:
+      - "exyliaeconomy:currency_admin_sort %currency_id%"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0="
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Valuta</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - "exyliaeconomy:currency_admin_page %currency_id% hub"

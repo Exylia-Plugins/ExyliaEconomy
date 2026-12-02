@@ -1,0 +1,30 @@
+# Parole della schermata economia (screens/economy.html), una per ogni t="key" lì. I token colore come {info} funzionano
+# qui; mantieni i %placeholders%. Le modifiche appaiono sulle schermate aperte entro pochi secondi.
+keys: '{highlight}Clic {letters_black}apri   {highlight}A/D {letters_black}pagina   {highlight}<key:key.sneak> {letters_black}chiudi'
+side:
+  subtitle: '{letters_black}Portafoglio'
+  currencies: '{letters_black}Valute'
+nav:
+  wallet: 'Saldi'
+tab:
+  history: 'Cronologia'
+  top: 'Classifica'
+wallet:
+  title: 'Saldi'
+  subtitle: '{letters_black}Tutto ciò che questo portafoglio contiene, qui e nella rete'
+  history: 'Cronologia'
+  top: 'Top'
+  empty: 'Ancora nessuna valuta'
+  empty_hint: 'Le valute che puoi possedere appaiono qui'
+top:
+  place: 'Il tuo posto'
+  amount: 'Possiedi'
+  total: 'In circolazione'
+  empty: 'Nessuno in classifica'
+  empty_hint: 'Guadagna per essere il primo'
+history:
+  balance: 'Saldo'
+  in: 'Ricevuto'
+  out: 'Speso'
+  empty: 'Nessun movimento'
+  empty_hint: 'Pagamenti e ricompense appaiono qui'
