@@ -11,6 +11,7 @@ Server currencies for Paper and Folia, kept in the database, shared across a net
 - **Vault**: one currency can be the server's Vault economy, for every plugin that only speaks Vault. It stays below EssentialsX or CMI unless you force it.
 - **A command per currency**: `/gems`, `/shards`... each with `pay`, `top`, `history` and `exchange`.
 - **Screens**: a wallet, leaderboards and the history for players; the whole currency editor for admins, in `/economyadmin`.
+- **Web editor**: currencies can also be edited in ExyliaLib's web editor; an item currency's item and the scope stay in game.
 - **Placeholders** for balances and leaderboards, and the money supply handed to ExyliaAnalytics when it is installed.
 
 ## Requirements
@@ -83,7 +84,7 @@ Everything is edited in game with `/economyadmin` and stored in the database, so
 
 | Where | Setting | |
 | --- | --- | --- |
-| Settings | Language | `default` follows ExyliaLib, or `en`, `es`, `pt`; applies at once |
+| Settings | Language | `default` follows ExyliaLib, or `en`, `de`, `es`, `fr`, `it`, `pl`, `pt`, `ru`, `tr`; applies at once |
 | Settings | Debug | Explain in the console what the plugin does |
 | Settings | Offline pay notice | On join, tell a player what they were paid while they were offline (a player online on another server of the network gets no notice): one line per currency, with the payer's name or how many paid |
 | Currency | Pay confirmation | The amount above which `/pay` asks for a confirmation; `0` never asks |
