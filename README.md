@@ -39,12 +39,20 @@ Optional: Vault, PlaceholderAPI, ExyliaAnalytics.
 | `/economyadmin` (`/ecoadmin`, `/eadmin`) | `exyliaeconomy.admin` | Create and edit currencies |
 | `/economyadmin currencies` | `exyliaeconomy.admin` | List every currency with its id and kind |
 | `/economyadmin give\|take\|set\|reset <player> ...` | `exyliaeconomy.admin` | Change a balance, online or not |
+| `/economyadmin give\|take <player> <amount> [currency] --id <order>` | `exyliaeconomy.admin` | Apply a store delivery or refund once per order, network-wide (see below) |
 | `/economyadmin giveall <currency> <amount> [confirm]` | `exyliaeconomy.admin` | Give an amount to every player on this server, after a confirmation, with a summary |
 | `/economyadmin import <from> <into> [again]` | `exyliaeconomy.admin` | Add every balance of one currency to another |
 | `/economyadmin log <player> [currency] [page]` | `exyliaeconomy.admin` | A player's ledger lines with their ids, ten per page |
 | `/economyadmin export <currency\|all> [days]` | `exyliaeconomy.admin` | Write ledger lines to `plugins/ExyliaEconomy/exports/ledger-<scope>-<time>.csv`, off the game thread. `days` keeps only the last days; `0` or nothing is everything |
 | `/economyadmin rollback <player> <window\|#id> [currency] [confirm]` | `exyliaeconomy.admin` | Revert a player's movements in a window (`1h`, `2d`) or one ledger line (`#42`), after a confirmation showing the net change |
 | `/economyadmin reload` | `exyliaeconomy.admin` | Reload files, menus and currencies |
+
+**Store deliveries (Tebex and similar).** A store retries a command after a timeout or a restart, so add the order id: `give` and `take` with `--id <order>` apply at most once per order, on every server sharing the database. A repeat says "already applied" and changes nothing. The id goes into the ledger reason as `store:<order>` (history, `/economyadmin log`, the balance change event and analytics show it). Ids are up to 48 letters, digits and `- _ . :`, case-insensitive. Each order is claimed per action and currency, so one package may give coins and gems under the same id, and a refund (`take`) under it is its own. The order is claimed in `exylia_economy_claims` before the money moves; a change the currency refuses gives the claim back so the next retry pays, and a crash in between leaves the order unpaid rather than paid twice (give it again without `--id`). `/eco`, `/economy` and `/<currency>` accept the flag too.
+
+```
+eco give {username} 500 credits --id {transaction}
+eco take {username} 500 credits --id {transaction}
+```
 
 `exyliaeconomy.others` lets a player read somebody else's balance, wallet or history. `exyliaeconomy.use`, `exyliaeconomy.pay` and `exyliaeconomy.paytoggle` are given to everyone by default. `exyliaeconomy.paytoggle.bypass` (operators) pays players who turned payments off. `exyliaeconomy.admin` includes `use`, `pay`, `paytoggle`, `paytoggle.bypass` and `others`, and `exyliaeconomy.*` grants everything. A currency may also name its own permission.
 

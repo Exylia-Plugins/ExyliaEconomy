@@ -132,6 +132,8 @@ rollback-nothing: '%prefix% {letters}Bu aralıkta {highlight}%player% {letters}i
 rollback-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}{highlight}%player% {success}oyuncusunun {highlight}%count% {success}hareketi geri alındı. {letters_black}Net: %net% {letters_black}· Reddedilen: %failed% · Zaten yapılmış: %skipped%'
 invalid-window: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Bu bir zaman aralığı değil. Şunu dene: {highlight}1h{error}, {highlight}2d {error}veya {highlight}#42 {error}gibi bir kayıt.'
 interest-paid: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.6;hud:earned]%prefix% {success}Faiz {highlight}+%amount% {letters_black}· sonraki {info}%next% ⌚'
+order-applied: '%prefix% {letters}{highlight}%id% {letters}siparişi zaten uygulandı{letters_black}: hiçbir şey değişmedi.'
+order-invalid: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}bir sipariş kimliği değil. En fazla 48 harf, rakam ve {highlight}- _ . : {error}kullan.'
 banknote:
   material: PAPER
   name: '{primary}&lBANKNOT &8[{success}%amount%&8]'

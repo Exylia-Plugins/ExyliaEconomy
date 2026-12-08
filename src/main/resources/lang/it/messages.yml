@@ -132,6 +132,8 @@ rollback-nothing: '%prefix% {letters}Non c''è più nulla da ripristinare per {h
 rollback-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Ripristinati {highlight}%count% {success}movimenti di {highlight}%player%{success}. {letters_black}Netto: %net% {letters_black}· Rifiutati: %failed% · Già fatti: %skipped%'
 invalid-window: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Questo non è un periodo. Prova {highlight}1h{error}, {highlight}2d {error}o una voce come {highlight}#42{error}.'
 interest-paid: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.6;hud:earned]%prefix% {success}Interesse {highlight}+%amount% {letters_black}· il prossimo tra {info}%next% ⌚'
+order-applied: '%prefix% {letters}L''ordine {highlight}%id% {letters}è già stato applicato{letters_black}: nulla è cambiato.'
+order-invalid: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}non è un id d''ordine. Usa fino a 48 lettere, cifre e {highlight}- _ . :{error}.'
 banknote:
   material: PAPER
   name: '{primary}&lBANCONOTA &8[{success}%amount%&8]'

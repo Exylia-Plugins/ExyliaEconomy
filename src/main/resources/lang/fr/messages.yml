@@ -132,6 +132,8 @@ rollback-nothing: '%prefix% {letters}Il ne reste rien à annuler pour {highlight
 rollback-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}{highlight}%count% {success}mouvements de {highlight}%player% {success}annulés. {letters_black}Net : %net% {letters_black}· Rejetés : %failed% · Déjà faits : %skipped%'
 invalid-window: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Ce n''est pas une période. Essaie {highlight}1h{error}, {highlight}2d {error}ou une entrée comme {highlight}#42{error}.'
 interest-paid: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.6;hud:earned]%prefix% {success}Intérêts {highlight}+%amount% {letters_black}· prochain dans {info}%next% ⌚'
+order-applied: '%prefix% {letters}La commande {highlight}%id% {letters}a déjà été appliquée{letters_black} : rien n''a changé.'
+order-invalid: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}n''est pas un identifiant de commande. Utilise jusqu''à 48 lettres, chiffres et {highlight}- _ . :{error}.'
 banknote:
   material: PAPER
   name: '{primary}&lBILLET &8[{success}%amount%&8]'

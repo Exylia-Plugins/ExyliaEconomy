@@ -96,13 +96,25 @@ public final class AliasCommands {
                         denied(sender);
                         return;
                     }
+                    String order = null;
+                    int flag = List.of(args).indexOf("--id");
+                    if (flag > 0 && (sub.equals("give") || sub.equals("take"))) {
+                        if (flag + 1 >= args.length) {
+                            usage(sender, label);
+                            return;
+                        }
+                        order = args[flag + 1];
+                        List<String> rest = new ArrayList<>(List.of(args));
+                        rest.subList(flag, flag + 2).clear();
+                        args = rest.toArray(String[]::new);
+                    }
                     if (args.length < 2 || (!sub.equals("reset") && args.length < 3)) {
                         usage(sender, label);
                         return;
                     }
                     switch (sub) {
-                        case "give" -> actions.give(sender, currency, args[1], args[2]);
-                        case "take" -> actions.take(sender, currency, args[1], args[2]);
+                        case "give" -> actions.give(sender, currency, args[1], args[2], order);
+                        case "take" -> actions.take(sender, currency, args[1], args[2], order);
                         case "set" -> actions.set(sender, currency, args[1], args[2]);
                         default -> actions.reset(sender, currency, args[1],
                                 args.length > 2 && "confirm".equalsIgnoreCase(args[2]));

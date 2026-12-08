@@ -159,6 +159,10 @@ public record EconomyMessages(
         String invalidWindow,
         @Comment("Interest paid. Placeholders: %amount% %currency% %next%. Empty to pay silently.")
         String interestPaid,
+        @Comment("give/take --id <order> run again for an order already applied: nothing changes. Placeholder: %id%.")
+        String orderApplied,
+        @Comment("give/take --id with an id that is not one: up to 48 letters, digits and - _ . :. Placeholder: %id%.")
+        String orderInvalid,
         @Comment("")
         @Comment("The banknote /withdraw prints. Placeholders: %amount% %currency% %issuer% %date%.")
         Banknote banknote,
@@ -303,6 +307,9 @@ public record EconomyMessages(
                         + " {highlight}2d {error}or an entry such as {highlight}#42{error}.",
                 "[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.6;hud:earned]%prefix% {success}Interest {highlight}+%amount%"
                         + " {letters_black}· next in {info}%next% ⌚",
+                "%prefix% {letters}Order {highlight}%id% {letters}was already applied{letters_black}: nothing changed.",
+                "[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}is not an order id. Use up to"
+                        + " 48 letters, digits and {highlight}- _ . :{error}.",
                 new Banknote(),
                 new CurrencyAdmin(),
                 new Demo());

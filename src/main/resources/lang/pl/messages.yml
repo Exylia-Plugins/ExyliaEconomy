@@ -132,6 +132,8 @@ rollback-nothing: '%prefix% {letters}Nie ma nic do cofnięcia dla gracza {highli
 rollback-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Cofnięto {highlight}%count% {success}operacji gracza {highlight}%player%{success}. {letters_black}Netto: %net% {letters_black}· Odrzucone: %failed% · Już wykonane: %skipped%'
 invalid-window: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}To nie jest okres. Spróbuj {highlight}1h{error}, {highlight}2d {error}lub wpisu takiego jak {highlight}#42{error}.'
 interest-paid: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.6;hud:earned]%prefix% {success}Odsetki {highlight}+%amount% {letters_black}· kolejne za {info}%next% ⌚'
+order-applied: '%prefix% {letters}Zamówienie {highlight}%id% {letters}zostało już zrealizowane{letters_black}: nic się nie zmieniło.'
+order-invalid: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}nie jest identyfikatorem zamówienia. Użyj do 48 liter, cyfr i {highlight}- _ . :{error}.'
 banknote:
   material: PAPER
   name: '{primary}&lBANKNOT &8[{success}%amount%&8]'

@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.CommandPlaceholder;
 import revxrsal.commands.annotation.Default;
+import revxrsal.commands.annotation.Flag;
 import revxrsal.commands.annotation.Optional;
 import revxrsal.commands.annotation.Suggest;
 import revxrsal.commands.annotation.Subcommand;
@@ -118,15 +119,17 @@ public final class EconomyCommand {
     @Subcommand("give")
     @CommandPermission(Permissions.ADMIN)
     public void give(CommandSender sender, PlayerTarget player, String amount,
-                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency) {
-        actions.give(sender, currency, typed(player), amount);
+                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                     @Flag("id") @Optional String order) {
+        actions.give(sender, currency, typed(player), amount, order);
     }
 
     @Subcommand("take")
     @CommandPermission(Permissions.ADMIN)
     public void take(CommandSender sender, PlayerTarget player, String amount,
-                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency) {
-        actions.take(sender, currency, typed(player), amount);
+                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                     @Flag("id") @Optional String order) {
+        actions.take(sender, currency, typed(player), amount, order);
     }
 
     @Subcommand("set")

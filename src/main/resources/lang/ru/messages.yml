@@ -132,6 +132,8 @@ rollback-nothing: '%prefix% {letters}У {highlight}%player% {letters}за это
 rollback-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Откачено операций: {highlight}%count% {success}игрока {highlight}%player%{success}. {letters_black}Итого: %net% {letters_black}· Отклонено: %failed% · Уже сделано: %skipped%'
 invalid-window: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Это не период. Попробуй {highlight}1h{error}, {highlight}2d {error}или запись вроде {highlight}#42{error}.'
 interest-paid: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.6;hud:earned]%prefix% {success}Проценты {highlight}+%amount% {letters_black}· следующие через {info}%next% ⌚'
+order-applied: '%prefix% {letters}Заказ {highlight}%id% {letters}уже был применён{letters_black}: ничего не изменилось.'
+order-invalid: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}не является идентификатором заказа. Используй до 48 букв, цифр и {highlight}- _ . :{error}.'
 banknote:
   material: PAPER
   name: '{primary}&lБАНКНОТА &8[{success}%amount%&8]'

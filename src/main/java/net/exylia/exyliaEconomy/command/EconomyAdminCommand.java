@@ -16,6 +16,7 @@ import org.jetbrains.annotations.NotNull;
 import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.CommandPlaceholder;
 import revxrsal.commands.annotation.Default;
+import revxrsal.commands.annotation.Flag;
 import revxrsal.commands.annotation.Optional;
 import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.annotation.Suggest;
@@ -61,8 +62,9 @@ public final class EconomyAdminCommand {
 
     @Subcommand("give")
     public void give(CommandSender sender, PlayerTarget player, String amount,
-                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency) {
-        actions.give(sender, currency, player.typed(), amount);
+                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                     @Flag("id") @Optional String order) {
+        actions.give(sender, currency, player.typed(), amount, order);
     }
 
     /** Gives every player online an amount; asks first, then {@code confirm} sends it. */
@@ -75,8 +77,9 @@ public final class EconomyAdminCommand {
 
     @Subcommand("take")
     public void take(CommandSender sender, PlayerTarget player, String amount,
-                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency) {
-        actions.take(sender, currency, player.typed(), amount);
+                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                     @Flag("id") @Optional String order) {
+        actions.take(sender, currency, player.typed(), amount, order);
     }
 
     @Subcommand("set")

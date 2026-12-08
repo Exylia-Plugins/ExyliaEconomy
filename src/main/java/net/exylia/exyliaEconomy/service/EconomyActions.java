@@ -6,6 +6,7 @@ import net.exylia.exyliaEconomy.database.CurrencyRow;
 import net.exylia.exyliaEconomy.config.EconomyMessages;
 import net.exylia.exyliaEconomy.ExyliaEconomy;
 import net.exylia.lib.text.Values;
+import net.exylia.exyliaEconomy.manager.Claims;
 import net.exylia.exyliaEconomy.manager.CurrencyStore;
 import net.exylia.exyliaEconomy.manager.PlayerFlags;
 import net.exylia.exyliaEconomy.manager.StoredEconomy;
@@ -431,12 +432,24 @@ public final class EconomyActions {
     // --------------------------------------------------------------- admin
 
     public void give(CommandSender sender, @Nullable String currencyId, String targetName, String typedAmount) {
-        String reason = commandReason(sender, "admin:give");
-        adminOp(sender, currencyId, targetName, typedAmount, (currency, found, amount) -> {
+        give(sender, currencyId, targetName, typedAmount, null);
+    }
+
+    /**
+     * {@code give}, applied at most once per order on the whole network when {@code orderId} is set:
+     * a store that runs the command again (a timeout, a restart) is told it was already applied.
+     */
+    public void give(CommandSender sender, @Nullable String currencyId, String targetName, String typedAmount,
+                     @Nullable String orderId) {
+        String key = orderKey(sender, orderId);
+        if (orderId != null && key == null) return;
+        String reason = key != null ? ORDER_REASON + key : commandReason(sender, "admin:give");
+        adminOp(sender, currencyId, targetName, typedAmount, (currency, found, amount) -> once(sender, key, "give", currency, release -> {
             CurrencyInfo info = Economy.info(currency);
             EconomyResponse response = Economy.of(currency)
                     .deposit(found.id(), amount, Transaction.of(reason).by(initiator(sender)));
             if (!response.isSuccess()) {
+                release.run();
                 refused(sender, response, info);
                 return;
             }
@@ -449,16 +462,25 @@ public final class EconomyActions {
                     .put("amount", info.format(amount)).put("balance", info.format(response.balance())));
             Player target = found.here();
             if (target != null) ExyliaEconomy.getInstance().getMessages().send(target, text().givenNotify(), Values.of().put("amount", info.format(amount)));
-        });
+        }));
     }
 
     public void take(CommandSender sender, @Nullable String currencyId, String targetName, String typedAmount) {
-        String reason = commandReason(sender, "admin:take");
-        adminOp(sender, currencyId, targetName, typedAmount, (currency, found, amount) -> {
+        take(sender, currencyId, targetName, typedAmount, null);
+    }
+
+    /** {@code take}, applied at most once per order when {@code orderId} is set: a refund or chargeback. */
+    public void take(CommandSender sender, @Nullable String currencyId, String targetName, String typedAmount,
+                     @Nullable String orderId) {
+        String key = orderKey(sender, orderId);
+        if (orderId != null && key == null) return;
+        String reason = key != null ? ORDER_REASON + key : commandReason(sender, "admin:take");
+        adminOp(sender, currencyId, targetName, typedAmount, (currency, found, amount) -> once(sender, key, "take", currency, release -> {
             CurrencyInfo info = Economy.info(currency);
             onOwner(sender, currency, found, () -> Economy.of(currency)
                     .withdraw(found.id(), amount, Transaction.of(reason).by(initiator(sender))), response -> {
                 if (!response.isSuccess()) {
+                    release.run();
                     if (response.type() == EconomyResponse.Type.INSUFFICIENT_FUNDS) {
                         ExyliaEconomy.getInstance().getMessages().send(sender, text().notEnough(), Values.of().put("currency", info.namePlural())
                                 .put("amount", info.format(response.shortfall())));
@@ -479,6 +501,64 @@ public final class EconomyActions {
                 Player target = found.here();
                 if (target != null) ExyliaEconomy.getInstance().getMessages().send(target, text().takenNotify(), Values.of().put("amount", info.format(amount)));
             });
+        }));
+    }
+
+    /** The ledger reason of a change made for a store order: {@code store:<order>}. */
+    static final String ORDER_REASON = "store:";
+
+    /** What an order id may be: short enough to fit the ledger reason, nothing a command would split. */
+    private static final java.util.regex.Pattern ORDER_ID = java.util.regex.Pattern.compile("[A-Za-z0-9_.:-]{1,48}");
+
+    /** An order id as it is claimed and filed, lower-cased like the reason it lands in; {@code null} when unusable. */
+    static @Nullable String orderKey(@Nullable String typed) {
+        return typed != null && ORDER_ID.matcher(typed).matches() ? typed.toLowerCase(Locale.ROOT) : null;
+    }
+
+    /** {@link #orderKey(String)}, telling the sender when a typed id is refused. */
+    private static @Nullable String orderKey(CommandSender sender, @Nullable String typed) {
+        if (typed == null) return null;
+        String key = orderKey(typed);
+        if (key == null) ExyliaEconomy.getInstance().getMessages().send(sender, text().orderInvalid(), Values.of().put("id", typed));
+        return key;
+    }
+
+    /**
+     * The claim an order holds: one per action and currency, so a package that gives coins and
+     * gems under the same order id pays both, and a refund under it is not mistaken for the sale.
+     */
+    static String orderClaim(String action, String currency, String key) {
+        return "order|" + action + "|" + currency + "|" + key;
+    }
+
+    /**
+     * Runs a change now, or, for an order, only when this caller wins its claim in the shared
+     * database: claimed before the money moves, so two runs on any servers cannot both pass. The
+     * change gives the claim back through the runnable it is handed when the currency refuses it.
+     * A crash between the claim and the change leaves the order claimed and unpaid, never paid twice.
+     */
+    private static void once(CommandSender sender, @Nullable String key, String action, String currency,
+                             Consumer<Runnable> change) {
+        if (key == null) {
+            change.accept(() -> { });
+            return;
+        }
+        Claims claims = new Claims(ExyliaEconomy.getInstance().getPlugin());
+        String claim = orderClaim(action, currency, key);
+        var tasks = ExyliaEconomy.getInstance().getTasks();
+        claims.claim(claim, 0).whenComplete((won, failure) -> {
+            Runnable answer = () -> {
+                if (failure != null) {
+                    ExyliaEconomy.getInstance().getDebug().error("Economy: order " + key + " could not be claimed.", failure);
+                    ExyliaEconomy.getInstance().getMessages().send(sender, text().ledgerFailed());
+                } else if (!won) {
+                    ExyliaEconomy.getInstance().getMessages().send(sender, text().orderApplied(), Values.of().put("id", key));
+                } else {
+                    change.accept(() -> claims.release(claim));
+                }
+            };
+            if (sender instanceof Player player) tasks.runAtEntity(player, answer);
+            else tasks.run(answer);
         });
     }
 
