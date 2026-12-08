@@ -76,6 +76,7 @@ reasons:
   note:redeem: Banknot bozduruldu
   interest: Faiz
   rollback: Geri alma
+  store: Mağaza
 kinds:
   stored: Sunucu parası
   item: Eşya

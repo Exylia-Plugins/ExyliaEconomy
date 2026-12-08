@@ -76,6 +76,7 @@ reasons:
   note:redeem: Banconota riscattata
   interest: Interesse
   rollback: Ripristino
+  store: Negozio
 kinds:
   stored: Moneta del server
   item: Oggetto

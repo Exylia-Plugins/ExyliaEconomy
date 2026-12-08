@@ -76,6 +76,7 @@ reasons:
   note:redeem: Банкнота обналичена
   interest: Проценты
   rollback: Откат
+  store: Магазин
 kinds:
   stored: Валюта сервера
   item: Предмет

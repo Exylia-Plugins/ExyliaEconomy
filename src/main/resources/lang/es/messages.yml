@@ -76,6 +76,7 @@ reasons:
   note:redeem: Billete canjeado
   interest: Interés
   rollback: Reversión
+  store: Tienda
 kinds:
   stored: Moneda del servidor
   item: Ítem

@@ -76,6 +76,7 @@ reasons:
   note:redeem: Nota resgatada
   interest: Juros
   rollback: Reversão
+  store: Loja
 kinds:
   stored: Moeda do servidor
   item: Item

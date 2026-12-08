@@ -76,6 +76,7 @@ reasons:
   note:redeem: Zrealizowano banknot
   interest: Odsetki
   rollback: Cofnięcie
+  store: Sklep
 kinds:
   stored: Waluta serwera
   item: Przedmiot

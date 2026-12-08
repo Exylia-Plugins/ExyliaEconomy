@@ -228,7 +228,7 @@ public record EconomyMessages(
                         "auctions:bid", "Auction bid", "auctions:sale", "Auction sale", "orders", "Orders",
                         "trade", "Trade", "exchange", "Exchange", "admin", "Staff", "import", "Import",
                         "note", "Banknote", "note:withdraw", "Banknote printed", "note:redeem", "Banknote redeemed",
-                        "interest", "Interest", "rollback", "Rollback"),
+                        "interest", "Interest", "rollback", "Rollback", "store", "Store"),
                 labels("stored", "Server currency", "item", "Item", "experience", "Experience",
                         "external", "Another plugin", "unknown", "Unknown"),
                 "That currency cannot be exchanged.",

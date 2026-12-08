@@ -1,220 +1,221 @@
-prefix: '{primary}&lECONOMÍA {letters_black}•<reset>'
-balance: '%prefix% {letters}Tu {highlight}%currency%{letters}: {success}%amount%'
-balance-other: '%prefix% {highlight}%currency% {letters}de {highlight}%player%{letters}: {success}%amount%'
-paid: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2;hud:paid]%prefix% {success}Pagaste {highlight}%amount% {success}a {highlight}%player%{success}.'
-received: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4;hud:earned]%prefix% {highlight}%player% {success}te pagó {highlight}%amount%{success}.'
-pay-self: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No puedes pagarte a ti mismo.'
-pay-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}no se puede enviar a otros jugadores.'
-pay-minimum: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Lo mínimo que puedes enviar es {highlight}%amount%{error}.'
-not-enough: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Te faltan {highlight}%amount% {error}de {highlight}%currency%{error}.'
-invalid-amount: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Eso no es una cantidad. Prueba {highlight}100{error}, {highlight}2.5k {error}o {highlight}1m{error}.'
-no-currency: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No existe una moneda llamada {highlight}%currency%{error}.'
-no-permission: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No puedes usar {highlight}%currency%{error}.'
-not-available: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}no está disponible ahora mismo.'
-given: '%prefix% {success}Diste {highlight}%amount% {success}a {highlight}%player%{success}. {letters_black}Ahora: %balance%'
-given-notify: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4;hud:earned]%prefix% {success}Recibiste {highlight}%amount%{success}.'
-taken: '%prefix% {warning}Quitaste {highlight}%amount% {warning}a {highlight}%player%{warning}. {letters_black}Ahora: %balance%'
-taken-notify: '[sound:BLOCK_NOTE_BLOCK_BASS|1.0|0.8]%prefix% {warning}Te quitaron {highlight}%amount%{warning}.'
-set: '%prefix% {success}{highlight}%currency% {success}de {highlight}%player% {success}ahora es {highlight}%amount%{success}.'
-reset: '%prefix% {warning}Se reinició {highlight}%currency% {warning}de {highlight}%player%{warning}.'
-queued: '%prefix% {letters}%amount% {letters}en cola para {highlight}%player%{letters}. {letters_black}No está conectado; lo recibirá la próxima vez que entre.'
-top-header: '{primary}&lTOP {highlight}%currency% {muted}página %page%'
+prefix: '{primary}&lWIRTSCHAFT {letters_black}•<reset>'
+balance: '%prefix% {letters}Dein {highlight}%currency%{letters}: {success}%amount%'
+balance-other: '%prefix% {highlight}%currency% {letters}von {highlight}%player%{letters}: {success}%amount%'
+paid: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2;hud:paid]%prefix% {success}Du hast {highlight}%amount% {success}an {highlight}%player% {success}gezahlt.'
+received: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4;hud:earned]%prefix% {highlight}%player% {success}hat dir {highlight}%amount% {success}gezahlt.'
+pay-self: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Du kannst dir nicht selbst zahlen.'
+pay-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}kann nicht an andere Spieler gesendet werden.'
+pay-minimum: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Du kannst mindestens {highlight}%amount% {error}senden.'
+not-enough: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Dir fehlen {highlight}%amount% {error}an {highlight}%currency%{error}.'
+invalid-amount: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Das ist keine Menge. Versuche {highlight}100{error}, {highlight}2.5k {error}oder {highlight}1m{error}.'
+no-currency: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Es gibt keine Währung namens {highlight}%currency%{error}.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Du kannst {highlight}%currency% {error}nicht verwenden.'
+not-available: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}ist gerade nicht verfügbar.'
+given: '%prefix% {success}Du hast {highlight}%player% {highlight}%amount% {success}gegeben. {letters_black}Jetzt: %balance%'
+given-notify: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4;hud:earned]%prefix% {success}Du hast {highlight}%amount% {success}erhalten.'
+taken: '%prefix% {warning}Du hast {highlight}%player% {highlight}%amount% {warning}abgezogen. {letters_black}Jetzt: %balance%'
+taken-notify: '[sound:BLOCK_NOTE_BLOCK_BASS|1.0|0.8]%prefix% {warning}Dir wurden {highlight}%amount% {warning}abgezogen.'
+set: '%prefix% {success}{highlight}%currency% {success}von {highlight}%player% {success}ist jetzt {highlight}%amount%{success}.'
+reset: '%prefix% {warning}{highlight}%currency% {warning}von {highlight}%player% {warning}wurde zurückgesetzt.'
+queued: '%prefix% {letters}%amount% {letters}für {highlight}%player% {letters}vorgemerkt. {letters_black}Nicht online; erhält es beim nächsten Beitritt.'
+top-header: '{primary}&lTOP {highlight}%currency% {muted}Seite %page%'
 top-line: ' {letters_black}#%position% {highlight}%player% {letters_black}» {success}%amount%'
-top-empty: ' {letters_black}Nadie tiene todavía.'
-history-header: '{primary}&lHISTORIAL {highlight}%currency% {letters_black}· {letters}%player%'
+top-empty: ' {letters_black}Noch hat niemand etwas.'
+history-header: '{primary}&lVERLAUF {highlight}%currency% {letters_black}· {letters}%player%'
 history-line: ' {letters_black}%date% %delta% {letters_black}» {info}%reason% {letters_black}(%balance%)'
-history-empty: ' {letters_black}Nada todavía.'
-exchanged: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Cambiaste {highlight}%from% {success}por {highlight}%to%{success}.'
+history-empty: ' {letters_black}Noch nichts.'
+exchanged: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Du hast {highlight}%from% {success}in {highlight}%to% {success}getauscht.'
 exchange-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}%reason%'
-wallet-header: '{primary}&lBILLETERA {letters_black}· {letters}%player%'
+wallet-header: '{primary}&lBRIEFTASCHE {letters_black}· {letters}%player%'
 wallet-line: ' {letters_black}▎ {letters}%currency% {letters_black}» {success}%amount%'
-currencies-header: '{primary}&lMONEDAS'
+currencies-header: '{primary}&lWÄHRUNGEN'
 currencies-line: ' {letters_black}▎ {highlight}%id% {letters_black}» {letters}%currency% {letters_black}(%kind%)'
-import-started: '%prefix% {letters}Importando saldos de {highlight}%from% {letters}a {highlight}%currency%{letters}…'
-import-done: '%prefix% {success}Se importaron {highlight}%count% {success}saldos a {highlight}%currency%{success}.'
-usage: '%prefix% {letters}Uso{letters_black}: {highlight}/%command% {letters_black}[pay <player> <amount> | top | history | exchange <amount> <to>]'
-currency-created: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.0]%prefix% {success}Moneda {highlight}%id% {success}creada.'
-currency-deleted: '%prefix% {warning}Moneda {highlight}%id% {warning}eliminada.'
-currency-saved: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Moneda {highlight}%id% {success}guardada.'
-currency-not-found: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No se encontró la moneda {highlight}%id%{error}.'
-currency-exists: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}La moneda {highlight}%id% {error}ya existe.'
-currency-invalid-id: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}no es un ID de moneda válido. Usa minúsculas, dígitos y guiones bajos, hasta 32.'
-currency-invalid-rates: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No se pudieron leer esas tasas: {highlight}%reason%{error}. Escríbelas como {highlight}shards=0.01, gems=2{error}.'
-still-loading: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {warning}Tu saldo aún se está cargando. Inténtalo de nuevo en un momento.'
-import-already: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Los saldos de {highlight}%from% {error}ya se importaron a {highlight}%currency%{error}. Añade {highlight}again {error}al comando para importar a los jugadores que aún faltan.'
-import-same: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%from% {error}y {highlight}%currency% {error}son la misma moneda, así que no hay nada que importar.'
+import-started: '%prefix% {letters}Importiere Guthaben von {highlight}%from% {letters}nach {highlight}%currency%{letters}…'
+import-done: '%prefix% {success}{highlight}%count% {success}Guthaben nach {highlight}%currency% {success}importiert.'
+usage: '%prefix% {letters}Verwendung{letters_black}: {highlight}/%command% {letters_black}[pay <player> <amount> | top | history | exchange <amount> <to>]'
+currency-created: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.0]%prefix% {success}Währung {highlight}%id% {success}erstellt.'
+currency-deleted: '%prefix% {warning}Währung {highlight}%id% {warning}gelöscht.'
+currency-saved: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Währung {highlight}%id% {success}gespeichert.'
+currency-not-found: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Währung {highlight}%id% {error}nicht gefunden.'
+currency-exists: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Die Währung {highlight}%id% {error}existiert bereits.'
+currency-invalid-id: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}ist keine gültige Währungs-ID. Nutze Kleinbuchstaben, Ziffern und Unterstriche, bis zu 32.'
+currency-invalid-rates: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Diese Kurse konnten nicht gelesen werden: {highlight}%reason%{error}. Schreibe sie als {highlight}shards=0.01, gems=2{error}.'
+still-loading: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {warning}Dein Guthaben wird noch geladen. Versuche es gleich noch einmal.'
+import-already: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Die Guthaben von {highlight}%from% {error}wurden bereits nach {highlight}%currency% {error}importiert. Füge {highlight}again {error}zum Befehl hinzu, um die noch fehlenden Spieler zu importieren.'
+import-same: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%from% {error}und {highlight}%currency% {error}sind dieselbe Währung, also gibt es nichts zu importieren.'
 reasons:
   api: Plugin
   vault: Plugin
-  pay: Pago
-  pay:tax: Impuesto de transferencia
-  pay:tax-refund: Reembolso de impuesto
-  shop: Tienda
-  shop:buy: Compra en la tienda
-  shop:sell: Venta en la tienda
-  worth: Valor
-  worth:sell: Venta por valor
-  sell: Venta
-  sell:command: Vendido con /sell
-  sell:wand: Varita de venta
-  sell:autosell: Autoventa
-  bazaar: Bazar
-  market: Mercado
-  market:buy: Compra en el mercado
-  market:sale: Venta en el mercado
-  market:fee: Comisión del mercado
-  auctions: Subastas
-  auctions:bid: Puja en subasta
-  auctions:sale: Venta en subasta
-  orders: Pedidos
-  trade: Intercambio
-  exchange: Cambio
-  admin: Staff
-  import: Importación
-  note: Billete
-  note:withdraw: Billete emitido
-  note:redeem: Billete canjeado
-  interest: Interés
-  rollback: Reversión
+  pay: Zahlung
+  pay:tax: Überweisungssteuer
+  pay:tax-refund: Steuerrückerstattung
+  shop: Shop
+  shop:buy: Shop-Kauf
+  shop:sell: Shop-Verkauf
+  worth: Wert
+  worth:sell: Wertverkauf
+  sell: Verkauf
+  sell:command: Verkauft mit /sell
+  sell:wand: Verkaufsstab
+  sell:autosell: Auto-Verkauf
+  bazaar: Basar
+  market: Markt
+  market:buy: Markt-Kauf
+  market:sale: Markt-Verkauf
+  market:fee: Marktgebühr
+  auctions: Auktionen
+  auctions:bid: Auktionsgebot
+  auctions:sale: Auktionsverkauf
+  orders: Bestellungen
+  trade: Handel
+  exchange: Tausch
+  admin: Team
+  import: Import
+  note: Banknote
+  note:withdraw: Banknote ausgestellt
+  note:redeem: Banknote eingelöst
+  interest: Zinsen
+  rollback: Rückabwicklung
+  store: Shop
 kinds:
-  stored: Moneda del servidor
-  item: Ítem
-  experience: Experiencia
-  external: Otro plugin
-  unknown: Desconocida
-exchange-not-allowed: Esa moneda no se puede cambiar.
-exchange-no-rate: No hay tasa de %from% a %to%.
-exchange-over-ceiling: Eso superaría el máximo de %currency% que puedes tener.
-at-ceiling: El saldo está en su máximo de %amount%.
-permission-denied: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No tienes permiso para hacer eso.'
-economy-off: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}La economía no está funcionando.'
-rewards-delivered: '[sound:ENTITY_PLAYER_LEVELUP|1.0|1.4]%prefix% {success}Se entregaron {highlight}%amount% {success}pagos que te esperaban.'
-over-ceiling: Eso superaría el máximo del saldo, que es %amount%.
+  stored: Server-Währung
+  item: Item
+  experience: Erfahrung
+  external: Anderes Plugin
+  unknown: Unbekannt
+exchange-not-allowed: Diese Währung kann nicht getauscht werden.
+exchange-no-rate: Es gibt keinen Kurs von %from% zu %to%.
+exchange-over-ceiling: Damit würdest du mehr %currency% besitzen, als erlaubt ist.
+at-ceiling: Das Guthaben ist am Maximum von %amount%.
+permission-denied: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Dafür hast du keine Berechtigung.'
+economy-off: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Die Wirtschaft läuft nicht.'
+rewards-delivered: '[sound:ENTITY_PLAYER_LEVELUP|1.0|1.4]%prefix% {success}{highlight}%amount% {success}auf dich wartende Zahlungen zugestellt.'
+over-ceiling: Damit würde das Guthaben das Maximum von %amount% überschreiten.
 refused: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}%reason%'
-import-running: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {warning}Esa importación ya está en curso.'
-import-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}La importación a {highlight}%currency% {error}se detuvo a medias. Ejecútala de nuevo con {highlight}again{error}: nadie recibe dos veces.'
-currency-networked-locked: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}ya tiene saldos, así que no puede cambiar entre compartida en red y por servidor: se quedarían atrás.'
-paid-taxed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2;hud:paid]%prefix% {success}Pagaste {highlight}%amount% {success}a {highlight}%player%{success}. {letters_black}Impuesto: {info}%tax%'
-pay-refused: Se rechazó el pago.
-top-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}no tiene clasificación.'
-player-required: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Indica un jugador{letters_black}: {highlight}/%command% <player>'
-currency-write-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No se pudo guardar {highlight}%id% {error}en la base de datos. Revisa la consola e inténtalo de nuevo.'
-pay-cancelled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Se canceló el pago.'
-exchange-cancelled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Se canceló el cambio.'
-pay-disabled-target: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {highlight}%player% {error}no acepta pagos ahora mismo.'
-pay-toggle-off: '[sound:BLOCK_NOTE_BLOCK_BASS|1.0|0.8]%prefix% {warning}Ya no recibes pagos. {letters_black}/paytoggle los vuelve a activar.'
-pay-toggle-on: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Vuelves a recibir pagos.'
-pay-toggle-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No se pudo comprobar ahora mismo. Inténtalo de nuevo en un momento.'
-pay-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}¿Enviar {highlight}%amount% {warning}a {highlight}%player%{warning}? <click:run_command:''%command%''><hover:show_text:''{letters}Clic para enviar el pago''>{success}&l[✔ CONFIRMAR]</hover></click> {letters_black}30s ⌚'
-confirm-expired: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No hay nada que confirmar: expiró o cambió. Ejecuta el comando de nuevo.'
-offline-pay-single: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4]%prefix% {letters}Mientras no estabas, {highlight}%player% {letters}te pagó {success}%amount%{letters}.'
-offline-pay-many: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4]%prefix% {letters}Mientras no estabas, recibiste {success}%amount% {letters}de {highlight}%count% {letters}jugadores.'
-top-total: ' {letters_black}▎ {letters}En circulación {letters_black}» {info}%total%'
-give-all-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}¿Dar {highlight}%amount% {warning}a cada uno de los {highlight}%count% {warning}jugadores conectados? <click:run_command:''%command%''><hover:show_text:''{letters}Clic para dárselo a todos''>{success}&l[✔ CONFIRMAR]</hover></click> {letters_black}30s ⌚'
-give-all-done: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Diste {highlight}%amount% {success}a {highlight}%count% {success}jugadores. {letters_black}Omitidos: %skipped%'
-give-all-nobody: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No hay nadie conectado.'
-reset-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}¿Reiniciar los {highlight}%currency% {warning}de {highlight}%player% {warning}a {highlight}%amount%{warning}? <click:run_command:''%command%''><hover:show_text:''{letters}Clic para reiniciar el saldo''>{error}&l[✔ REINICIAR]</hover></click> {letters_black}30s ⌚'
-note-withdrawn: '[sound:ITEM_BOOK_PAGE_TURN|1.0|1.2]%prefix% {success}Retiraste un billete de {highlight}%amount%{success}.'
-note-redeemed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4]%prefix% {success}Canjeaste un billete de {highlight}%amount%{success}.'
-note-invalid: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Este billete ya fue canjeado o no es válido.'
-note-not-held: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Sostén un billete en la mano para depositarlo.'
-note-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}no se puede retirar como billete.'
-note-queued: '[sound:ITEM_BOOK_PAGE_TURN|1.0|1.2]%prefix% {success}Retiraste un billete de {highlight}%amount%{success}. {letters}Tu inventario está lleno: te espera y llegará en cuanto tengas un espacio libre, o al volver a entrar.'
-note-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No se pudo procesar el billete ahora mismo. Inténtalo de nuevo en un momento.'
-note-wrong-server: Este billete solo se puede canjear en el servidor que lo emitió.
-log-header: '{primary}&lREGISTRO {highlight}%currency% {letters_black}· {letters}%player% {muted}página %page%'
+import-running: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {warning}Dieser Import läuft bereits.'
+import-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Der Import nach {highlight}%currency% {error}wurde auf halbem Weg gestoppt. Führe ihn erneut mit {highlight}again {error}aus: Niemand erhält doppelt.'
+currency-networked-locked: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}hat bereits Guthaben und kann daher nicht zwischen netzwerkweit geteilt und pro Server wechseln: Sie würden zurückbleiben.'
+paid-taxed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2;hud:paid]%prefix% {success}Du hast {highlight}%amount% {success}an {highlight}%player% {success}gezahlt. {letters_black}Steuer: {info}%tax%'
+pay-refused: Die Zahlung wurde abgelehnt.
+top-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}hat keine Rangliste.'
+player-required: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Gib einen Spieler an{letters_black}: {highlight}/%command% <player>'
+currency-write-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}konnte nicht in der Datenbank gespeichert werden. Prüfe die Konsole und versuche es erneut.'
+pay-cancelled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Die Zahlung wurde abgebrochen.'
+exchange-cancelled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Der Tausch wurde abgebrochen.'
+pay-disabled-target: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {highlight}%player% {error}nimmt gerade keine Zahlungen an.'
+pay-toggle-off: '[sound:BLOCK_NOTE_BLOCK_BASS|1.0|0.8]%prefix% {warning}Du erhältst keine Zahlungen mehr. {letters_black}/paytoggle aktiviert sie wieder.'
+pay-toggle-on: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Du erhältst wieder Zahlungen.'
+pay-toggle-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Das konnte gerade nicht geprüft werden. Versuche es gleich noch einmal.'
+pay-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}{highlight}%amount% {warning}an {highlight}%player% {warning}senden? <click:run_command:''%command%''><hover:show_text:''{letters}Klicke, um die Zahlung zu senden''>{success}&l[✔ BESTÄTIGEN]</hover></click> {letters_black}30s ⌚'
+confirm-expired: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Es gibt nichts zu bestätigen: abgelaufen oder geändert. Führe den Befehl erneut aus.'
+offline-pay-single: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4]%prefix% {letters}Während du weg warst, hat {highlight}%player% {letters}dir {success}%amount% {letters}gezahlt.'
+offline-pay-many: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4]%prefix% {letters}Während du weg warst, hast du {success}%amount% {letters}von {highlight}%count% {letters}Spielern erhalten.'
+top-total: ' {letters_black}▎ {letters}Im Umlauf {letters_black}» {info}%total%'
+give-all-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}{highlight}%amount% {warning}an jeden der {highlight}%count% {warning}online Spieler geben? <click:run_command:''%command%''><hover:show_text:''{letters}Klicke, um es allen zu geben''>{success}&l[✔ BESTÄTIGEN]</hover></click> {letters_black}30s ⌚'
+give-all-done: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Du hast {highlight}%count% {success}Spielern je {highlight}%amount% {success}gegeben. {letters_black}Übersprungen: %skipped%'
+give-all-nobody: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Es ist niemand online.'
+reset-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}{highlight}%currency% {warning}von {highlight}%player% {warning}auf {highlight}%amount% {warning}zurücksetzen? <click:run_command:''%command%''><hover:show_text:''{letters}Klicke, um das Guthaben zurückzusetzen''>{error}&l[✔ ZURÜCKSETZEN]</hover></click> {letters_black}30s ⌚'
+note-withdrawn: '[sound:ITEM_BOOK_PAGE_TURN|1.0|1.2]%prefix% {success}Du hast eine Banknote über {highlight}%amount% {success}abgehoben.'
+note-redeemed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4]%prefix% {success}Du hast eine Banknote über {highlight}%amount% {success}eingelöst.'
+note-invalid: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Diese Banknote wurde bereits eingelöst oder ist ungültig.'
+note-not-held: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Halte eine Banknote in der Hand, um sie einzuzahlen.'
+note-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}kann nicht als Banknote abgehoben werden.'
+note-queued: '[sound:ITEM_BOOK_PAGE_TURN|1.0|1.2]%prefix% {success}Du hast eine Banknote über {highlight}%amount% {success}abgehoben. {letters}Dein Inventar ist voll: Sie wartet auf dich und kommt an, sobald ein Platz frei ist oder du erneut beitrittst.'
+note-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Die Banknote konnte gerade nicht verarbeitet werden. Versuche es gleich noch einmal.'
+note-wrong-server: Diese Banknote kann nur auf dem Server eingelöst werden, der sie ausgestellt hat.
+log-header: '{primary}&lPROTOKOLL {highlight}%currency% {letters_black}· {letters}%player% {muted}Seite %page%'
 log-line: ' {letters_black}#%id% {muted}%date% %delta% {letters_black}» {info}%reason% {letters_black}(%balance%)'
-export-started: '%prefix% {letters}Exportando el registro…'
-export-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Se exportaron {highlight}%count% {success}líneas a {highlight}exports/%file%{success}.'
-ledger-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No se pudo leer o escribir el registro. Revisa la consola.'
-rollback-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}¿Revertir {highlight}%count% {warning}movimientos de {highlight}%player%{warning}? {letters_black}Neto: %net% {letters_black}· Transferencias excluidas: %excluded% <click:run_command:''%command%''><hover:show_text:''{letters}Clic para revertirlos''>{success}&l[✔ CONFIRMAR]</hover></click> {letters_black}30s ⌚'
-rollback-nothing: '%prefix% {letters}No queda nada que revertir para {highlight}%player% {letters}en ese periodo. {letters_black}Transferencias excluidas: %excluded%'
-rollback-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Se revirtieron {highlight}%count% {success}movimientos de {highlight}%player%{success}. {letters_black}Neto: %net% {letters_black}· Rechazados: %failed% · Ya hechos: %skipped%'
-invalid-window: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Eso no es un periodo. Prueba {highlight}1h{error}, {highlight}2d {error}o una entrada como {highlight}#42{error}.'
-interest-paid: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.6;hud:earned]%prefix% {success}Interés {highlight}+%amount% {letters_black}· el próximo en {info}%next% ⌚'
+export-started: '%prefix% {letters}Exportiere das Protokoll…'
+export-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}{highlight}%count% {success}Zeilen nach {highlight}exports/%file% {success}exportiert.'
+ledger-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Das Protokoll konnte nicht gelesen oder geschrieben werden. Prüfe die Konsole.'
+rollback-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}{highlight}%count% {warning}Bewegungen von {highlight}%player% {warning}rückgängig machen? {letters_black}Netto: %net% {letters_black}· Ausgeschlossene Überweisungen: %excluded% <click:run_command:''%command%''><hover:show_text:''{letters}Klicke, um sie rückgängig zu machen''>{success}&l[✔ BESTÄTIGEN]</hover></click> {letters_black}30s ⌚'
+rollback-nothing: '%prefix% {letters}Für {highlight}%player% {letters}ist in diesem Zeitraum nichts mehr rückgängig zu machen. {letters_black}Ausgeschlossene Überweisungen: %excluded%'
+rollback-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}{highlight}%count% {success}Bewegungen von {highlight}%player% {success}rückgängig gemacht. {letters_black}Netto: %net% {letters_black}· Abgelehnt: %failed% · Bereits erledigt: %skipped%'
+invalid-window: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Das ist kein Zeitraum. Versuche {highlight}1h{error}, {highlight}2d {error}oder einen Eintrag wie {highlight}#42{error}.'
+interest-paid: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.6;hud:earned]%prefix% {success}Zinsen {highlight}+%amount% {letters_black}· nächste in {info}%next% ⌚'
 order-applied: '%prefix% {letters}Bestellung {highlight}%id% {letters}wurde bereits angewendet{letters_black}: nichts geändert.'
 order-invalid: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}ist keine Bestell-ID. Nutze bis zu 48 Buchstaben, Ziffern und {highlight}- _ . :{error}.'
 banknote:
   material: PAPER
-  name: '{primary}&lBILLETE &8[{success}%amount%&8]'
+  name: '{primary}&lBANKNOTE &8[{success}%amount%&8]'
   lore:
   - ''
-  - '{secondary}Información:'
-  - ' {letters_black}▎ {letters}Moneda {letters_black}» {highlight}%currency%'
-  - ' {letters_black}▎ {letters}Firmado por {letters_black}» {highlight}%issuer%'
-  - ' {letters_black}▎ {letters}Emitido {letters_black}» {info}%date%'
+  - '{secondary}Informationen:'
+  - ' {letters_black}▎ {letters}Währung {letters_black}» {highlight}%currency%'
+  - ' {letters_black}▎ {letters}Unterzeichnet von {letters_black}» {highlight}%issuer%'
+  - ' {letters_black}▎ {letters}Ausgestellt {letters_black}» {info}%date%'
   - ''
-  - '{warning}➥ Clic derecho para canjear'
+  - '{warning}➥ Rechtsklick zum Einlösen'
   - ''
 admin:
-  icon-prompt: '{warning}Elige un icono'
-  id-prompt: '{primary}Escribe un ID para la moneda, como {highlight}gems{primary}:'
-  kind-prompt: '{primary}¿Qué tipo de moneda es {highlight}%id%{primary}?'
-  item-prompt: '{warning}Coloca el ítem exacto que es esta moneda'
-  delete-prompt: '{error}¿Eliminar la moneda {highlight}%id%{error}?'
-  delete-stored-warning: ' {letters}Los saldos quedan en la base de datos, pero nadie puede usarlos hasta que vuelva a existir una moneda con este ID.'
-  appearance-title: '{primary}&lAPARIENCIA {letters_black}» {highlight}%id%'
-  rules-title: '{primary}&lREGLAS {letters_black}» {highlight}%id%'
-  rates-title: '{primary}&lTASAS DE CAMBIO {letters_black}» {highlight}%id%'
-  commands-title: '{primary}&lCOMANDOS {letters_black}» {highlight}%id%'
-  sort-title: '{primary}&lORDEN {letters_black}» {highlight}%id%'
-  name: Nombre
-  name-hint: Una unidad. Admite marcadores de color.
+  icon-prompt: '{warning}Wähle ein Symbol'
+  id-prompt: '{primary}Gib eine ID für die Währung ein, z. B. {highlight}gems{primary}:'
+  kind-prompt: '{primary}Welche Art von Währung ist {highlight}%id%{primary}?'
+  item-prompt: '{warning}Lege das genaue Item ab, das diese Währung ist'
+  delete-prompt: '{error}Die Währung {highlight}%id% {error}löschen?'
+  delete-stored-warning: ' {letters}Die Guthaben bleiben in der Datenbank, aber niemand kann sie nutzen, bis wieder eine Währung mit dieser ID existiert.'
+  appearance-title: '{primary}&lAUSSEHEN {letters_black}» {highlight}%id%'
+  rules-title: '{primary}&lREGELN {letters_black}» {highlight}%id%'
+  rates-title: '{primary}&lWECHSELKURSE {letters_black}» {highlight}%id%'
+  commands-title: '{primary}&lBEFEHLE {letters_black}» {highlight}%id%'
+  sort-title: '{primary}&lREIHENFOLGE {letters_black}» {highlight}%id%'
+  name: Name
+  name-hint: Eine Einheit. Unterstützt Farbmarker.
   plural: Plural
-  symbol: Símbolo
-  symbol-hint: Vacío para ninguno.
-  decimals: Decimales
-  decimals-hint: 0 para números enteros, hasta 8.
-  decimals-provider-hint: 0 a 8, o -1 para usar lo que diga el proveedor.
-  format: Formato
+  symbol: Symbol
+  symbol-hint: Leer für keines.
+  decimals: Dezimalstellen
+  decimals-hint: 0 für ganze Zahlen, bis zu 8.
+  decimals-provider-hint: 0 bis 8, oder -1, um den Wert des Anbieters zu verwenden.
+  format: Format
   format-hint: '%amount% %symbol% %name%'
-  compact-format: Formato compacto
-  compact-format-hint: Lo mismo para scoreboards, donde %amount% se ve como 1.2k.
-  start: Saldo inicial
-  max: Saldo máximo
-  max-hint: -1 para sin máximo.
-  permission: Permiso
-  permission-hint: 'Necesario para usar sus comandos. Vacío: nadie lo necesita.'
-  minimum-transfer: Mínimo que un jugador puede enviar
-  tax: Impuesto de transferencia, en porcentaje
-  tax-hint: Se retiene de cada transferencia. 0 para ninguno.
-  rates: Tasas
-  rates-hint: otro_id=tasa, separadas por comas. shards=0.01 significa que 1 de esta vale 0.01 shards.
-  aliases: Nombres del comando
-  aliases-hint: Separados por comas, sin la barra. El primero es el comando y el resto sus alias.
-  sort-order: Orden
-  sort-order-hint: Menor se muestra primero, en billeteras y listas.
-  none: '{letters_black}Ninguno'
-  provider-decimals: '{letters_black}Del proveedor'
-  item-set: '{success}Definido'
-  item-not-set: '{error}Sin definir'
-  'on': '{success}{icon:on} Activado'
-  'off': '{error}{icon:off} Desactivado'
-  ledger-forever: Para siempre
-  ledger-days: '%days% días'
-  kind-stored: Almacenada
-  kind-item: Ítem
-  kind-display: Solo visual
-  pay-confirm-title: '{primary}&lCONFIRMACIÓN DE PAGO {letters_black}» {highlight}%id%'
-  pay-confirm-above: Pedir confirmación por encima de
-  pay-confirm-above-hint: Un /pay por encima de esta cantidad pide confirmación. 0 nunca pregunta.
-  interest-title: '{primary}&lINTERÉS {letters_black}» {highlight}%id%'
-  interest-rate: Tasa, porcentaje
-  interest-rate-hint: Del saldo, pagado en cada intervalo. 0 desactiva el interés.
-  interest-interval: Intervalo
-  interest-interval-hint: Cada cuánto se paga, como 30m, 1h o 1d. Mínimo 1m.
-  interest-max: Máximo por pago
-  interest-max-hint: El tope de un pago. 0 para sin tope.
-  language-default: Del servidor
-  rollback-prompt: '{error}¿Revertir {highlight}%count% {error}movimientos de {highlight}%player%{error}? {letters}Neto: %net% {letters_black}· Transferencias excluidas: %excluded%'
-  available-on: 'Servidores'
-  available-on-hint: 'Grupos de red o ids de servidor, separados por comas. Vacío: todos los servidores.'
-  everywhere: '{letters_black}Todos los servidores'
-  scope-global: '{success}Todos los servidores'
-  scope-group: '{info}Grupo {highlight}%group%'
-  scope-server: '{warning}Solo este servidor'
+  compact-format: Kompaktformat
+  compact-format-hint: Dasselbe für Scoreboards, wo %amount% als 1.2k erscheint.
+  start: Startguthaben
+  max: Maximales Guthaben
+  max-hint: -1 für kein Maximum.
+  permission: Berechtigung
+  permission-hint: 'Nötig, um die Befehle zu nutzen. Leer: niemand braucht sie.'
+  minimum-transfer: Minimum, das ein Spieler senden kann
+  tax: Überweisungssteuer in Prozent
+  tax-hint: Wird von jeder Überweisung einbehalten. 0 für keine.
+  rates: Kurse
+  rates-hint: andere_id=kurs, durch Kommas getrennt. shards=0.01 bedeutet, dass 1 davon 0.01 shards wert ist.
+  aliases: Befehlsnamen
+  aliases-hint: Durch Kommas getrennt, ohne den Schrägstrich. Der erste ist der Befehl, die übrigen seine Aliase.
+  sort-order: Reihenfolge
+  sort-order-hint: Kleiner wird zuerst angezeigt, in Brieftaschen und Listen.
+  none: '{letters_black}Keine'
+  provider-decimals: '{letters_black}Vom Anbieter'
+  item-set: '{success}Festgelegt'
+  item-not-set: '{error}Nicht festgelegt'
+  'on': '{success}{icon:on} Aktiviert'
+  'off': '{error}{icon:off} Deaktiviert'
+  ledger-forever: Für immer
+  ledger-days: '%days% Tage'
+  kind-stored: Gespeichert
+  kind-item: Item
+  kind-display: Nur Anzeige
+  pay-confirm-title: '{primary}&lZAHLUNGSBESTÄTIGUNG {letters_black}» {highlight}%id%'
+  pay-confirm-above: Bestätigung verlangen ab
+  pay-confirm-above-hint: Ein /pay über diesem Betrag verlangt eine Bestätigung. 0 fragt nie.
+  interest-title: '{primary}&lZINSEN {letters_black}» {highlight}%id%'
+  interest-rate: Satz, Prozent
+  interest-rate-hint: Vom Guthaben, bei jedem Intervall ausgezahlt. 0 deaktiviert die Zinsen.
+  interest-interval: Intervall
+  interest-interval-hint: Wie oft ausgezahlt wird, z. B. 30m, 1h oder 1d. Mindestens 1m.
+  interest-max: Maximum pro Auszahlung
+  interest-max-hint: Die Obergrenze einer Auszahlung. 0 für keine Obergrenze.
+  language-default: Vom Server
+  rollback-prompt: '{error}{highlight}%count% {error}Bewegungen von {highlight}%player% {error}rückgängig machen? {letters}Netto: %net% {letters_black}· Ausgeschlossene Überweisungen: %excluded%'
+  available-on: 'Server'
+  available-on-hint: 'Netzwerkgruppen oder Server-IDs, durch Kommas getrennt. Leer: alle Server.'
+  everywhere: '{letters_black}Alle Server'
+  scope-global: '{success}Alle Server'
+  scope-group: '{info}Gruppe {highlight}%group%'
+  scope-server: '{warning}Nur dieser Server'
 demo:
-  seed-done: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Se crearon {highlight}%players% {success}jugadores de prueba en {highlight}%currencies% {success}monedas. {letters_black}Monedas nuevas: {info}%created% {letters_black}· Para ti: {info}%granted%'
-  seed-warning: '%prefix% {warning}Los datos de prueba son solo para servidores de pruebas. {letters_black}Quítalos con {highlight}/economyadmin demo clear{letters_black}.'
-  clear-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Se eliminaron {highlight}%balances% {success}saldos y {highlight}%currencies% {success}monedas de prueba. {letters_black}Entregas revertidas: {info}%reversed% {letters_black}· Conservadas: {info}%kept%'
-  failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}No se pudieron escribir los datos de prueba. Revisa la consola.'
+  seed-done: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}{highlight}%players% {success}Testspieler in {highlight}%currencies% {success}Währungen erstellt. {letters_black}Neue Währungen: {info}%created% {letters_black}· Für dich: {info}%granted%'
+  seed-warning: '%prefix% {warning}Testdaten sind nur für Testserver. {letters_black}Entferne sie mit {highlight}/economyadmin demo clear{letters_black}.'
+  clear-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}{highlight}%balances% {success}Guthaben und {highlight}%currencies% {success}Testwährungen entfernt. {letters_black}Rückgängig gemachte Zustellungen: {info}%reversed% {letters_black}· Behalten: {info}%kept%'
+  failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Die Testdaten konnten nicht geschrieben werden. Prüfe die Konsole.'

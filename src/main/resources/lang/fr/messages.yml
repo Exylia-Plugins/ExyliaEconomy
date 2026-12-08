@@ -76,6 +76,7 @@ reasons:
   note:redeem: Billet encaissé
   interest: Intérêts
   rollback: Annulation
+  store: Boutique
 kinds:
   stored: Monnaie du serveur
   item: Objet
