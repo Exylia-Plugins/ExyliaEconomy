@@ -100,8 +100,6 @@ libraries:
   # The server's library loader fetches each one once and shares it, so a plugin
   # naming a driver it never opens itself costs nothing, while a plugin missing
   # one that ExyliaLib later needs is a server that starts and then cannot write.
-  - 'io.github.revxrsal:lamp.common:4.0.0-rc.17'
-  - 'io.github.revxrsal:lamp.bukkit:4.0.0-rc.17'
   - 'com.github.ben-manes.caffeine:caffeine:3.2.4'
   - 'com.zaxxer:HikariCP:5.1.0'
   - 'com.h2database:h2:2.2.224'

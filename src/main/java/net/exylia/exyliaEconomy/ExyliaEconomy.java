@@ -42,8 +42,7 @@ import net.exylia.lib.util.reward.PluginRewards;
 import net.exylia.lib.util.reward.Rewards;
 import org.bukkit.Server;
 import org.bukkit.plugin.java.JavaPlugin;
-import net.exylia.exyliaEconomy.command.PlayerArguments;
-import revxrsal.commands.bukkit.BukkitLamp;
+import net.exylia.lib.command.lamp.ExyliaLamp;
 
 
 /**
@@ -135,7 +134,21 @@ public final class ExyliaEconomy {
         interest = new Interest(plugin);
         interest.start();
 
-        var lamp = PlayerArguments.install(BukkitLamp.builder(plugin)).build();
+        // Suggested, not checked: a currency may be named by an alias, and the command answers a miss itself.
+        var lamp = ExyliaLamp.of(plugin)
+                .suggest("currency", sender -> usable(sender))
+                // The first word of /economy balance may be a currency or somebody else's name.
+                .suggest("currency-or-player", sender -> {
+                    java.util.List<String> options = new java.util.ArrayList<>(usable(sender));
+                    if (sender.hasPermission(Permissions.OTHERS)) options.addAll(net.exylia.lib.player.ExyliaPlayers.names());
+                    return options;
+                })
+                .suggest("export-scope", sender -> {
+                    java.util.List<String> options = new java.util.ArrayList<>(usable(sender));
+                    options.add(0, "all");
+                    return options;
+                })
+                .build();
         lamp.register(new EconomyCommand());
         lamp.register(new EconomyAdminCommand());
         // The spellings every player already knows, all on the default currency: the
@@ -151,6 +164,15 @@ public final class ExyliaEconomy {
         loadReloads();
         net.exylia.exyliaEconomy.web.EconomyWeb.register(plugin);
         debug.success("ExyliaEconomy enabled");
+    }
+
+    /** The currencies this sender may use, in display order. */
+    private static java.util.List<String> usable(org.bukkit.command.CommandSender sender) {
+        java.util.List<String> ids = new java.util.ArrayList<>();
+        for (String id : net.exylia.lib.economy.Economy.ordered()) {
+            if (net.exylia.lib.economy.Economy.canUse(sender, id)) ids.add(id);
+        }
+        return ids;
     }
 
     /** Releases what {@link #start} set up, waiting for the queued balance writes. */

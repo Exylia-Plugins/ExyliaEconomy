@@ -1,5 +1,7 @@
 package net.exylia.exyliaEconomy.command;
 
+import net.exylia.lib.command.lamp.Ids;
+
 import net.exylia.exyliaEconomy.ExyliaEconomy;
 import net.exylia.exyliaEconomy.config.EconomyMessages;
 import net.exylia.exyliaEconomy.manager.CurrencyStore;
@@ -20,7 +22,6 @@ import revxrsal.commands.annotation.Flag;
 import revxrsal.commands.annotation.Optional;
 import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.annotation.Suggest;
-import revxrsal.commands.annotation.SuggestWith;
 import revxrsal.commands.bukkit.actor.BukkitCommandActor;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
 import revxrsal.commands.node.ExecutionContext;
@@ -62,7 +63,7 @@ public final class EconomyAdminCommand {
 
     @Subcommand("give")
     public void give(CommandSender sender, PlayerTarget player, String amount,
-                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                     @Optional @Ids("currency") String currency,
                      @Flag("id") @Optional String order) {
         actions.give(sender, currency, player.typed(), amount, order);
     }
@@ -70,27 +71,27 @@ public final class EconomyAdminCommand {
     /** Gives every player online an amount; asks first, then {@code confirm} sends it. */
     @Subcommand("giveall")
     public void giveAll(CommandSender sender,
-                        @SuggestWith(CurrencySuggestionProvider.class) String currency, String amount,
+                        @Ids("currency") String currency, String amount,
                         @Optional @Suggest("confirm") String confirm) {
         actions.giveAll(sender, currency, amount, "confirm".equalsIgnoreCase(confirm));
     }
 
     @Subcommand("take")
     public void take(CommandSender sender, PlayerTarget player, String amount,
-                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                     @Optional @Ids("currency") String currency,
                      @Flag("id") @Optional String order) {
         actions.take(sender, currency, player.typed(), amount, order);
     }
 
     @Subcommand("set")
     public void set(CommandSender sender, PlayerTarget player, String amount,
-                    @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency) {
+                    @Optional @Ids("currency") String currency) {
         actions.set(sender, currency, player.typed(), amount);
     }
 
     @Subcommand("reset")
     public void reset(CommandSender sender, PlayerTarget player,
-                      @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                      @Optional @Ids("currency") String currency,
                       @Optional @Suggest("confirm") String confirm) {
         if (confirm == null && "confirm".equalsIgnoreCase(currency)) {
             currency = null;
@@ -102,8 +103,8 @@ public final class EconomyAdminCommand {
     /** Copies every known balance from one currency into another. Refused a second time unless {@code again}. */
     @Subcommand("import")
     public void importFrom(CommandSender sender,
-                           @SuggestWith(CurrencySuggestionProvider.class) String from,
-                           @SuggestWith(CurrencySuggestionProvider.class) String into,
+                           @Ids("currency") String from,
+                           @Ids("currency") String into,
                            @Optional String again) {
         actions.importFrom(sender, from, into, "again".equalsIgnoreCase(again));
     }
@@ -120,7 +121,7 @@ public final class EconomyAdminCommand {
     /** A player's ledger lines with their ids, ten a page. */
     @Subcommand("log")
     public void log(CommandSender sender, PlayerTarget player,
-                    @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                    @Optional @Ids("currency") String currency,
                     @Default("1") int page) {
         // '/eadmin log Steve 2' is page 2 of the default currency, not a currency called 2.
         if (currency != null && currency.matches("\\d{1,9}") && EconomyActions.currency(currency).isEmpty()) {
@@ -132,14 +133,14 @@ public final class EconomyAdminCommand {
 
     /** Writes ledger lines to a CSV under exports/, every currency or one, optionally only the last days. */
     @Subcommand("export")
-    public void export(CommandSender sender, @SuggestWith(ExportScopes.class) String currency, @Default("0") int days) {
+    public void export(CommandSender sender, @Ids("export-scope") String currency, @Default("0") int days) {
         ledger.export(sender, currency, days);
     }
 
     /** Reverts a player's movements in a window ({@code 1h}, {@code 2d}) or one entry ({@code #42}), asking first. */
     @Subcommand("rollback")
     public void rollback(CommandSender sender, PlayerTarget player, @Suggest({"1h", "1d", "#"}) String window,
-                         @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                         @Optional @Ids("currency") String currency,
                          @Optional @Suggest("confirm") String confirm) {
         boolean confirmed = "confirm".equalsIgnoreCase(confirm);
         if (confirm == null && "confirm".equalsIgnoreCase(currency)) {
@@ -147,17 +148,6 @@ public final class EconomyAdminCommand {
             confirmed = true;
         }
         ledger.rollback(sender, player.typed(), window, currency, confirmed);
-    }
-
-    /** The currencies, and {@code all}. */
-    public static final class ExportScopes extends CurrencySuggestionProvider {
-
-        @Override
-        public @NotNull Collection<String> getSuggestions(@NotNull ExecutionContext<BukkitCommandActor> context) {
-            List<String> options = new ArrayList<>(super.getSuggestions(context));
-            options.add(0, "all");
-            return options;
-        }
     }
 
     /** Every currency the server runs, with its id and what keeps it. */

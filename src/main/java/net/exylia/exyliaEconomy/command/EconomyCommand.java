@@ -1,5 +1,7 @@
 package net.exylia.exyliaEconomy.command;
 
+import net.exylia.lib.command.lamp.Ids;
+
 import net.exylia.exyliaEconomy.menu.WalletMenu;
 import net.exylia.exyliaEconomy.service.EconomyActions;
 import net.exylia.exyliaEconomy.Permissions;
@@ -15,7 +17,6 @@ import revxrsal.commands.annotation.Flag;
 import revxrsal.commands.annotation.Optional;
 import revxrsal.commands.annotation.Suggest;
 import revxrsal.commands.annotation.Subcommand;
-import revxrsal.commands.annotation.SuggestWith;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
 
 /**
@@ -51,7 +52,7 @@ public final class EconomyCommand {
 
     @Subcommand("balance")
     public void balance(CommandSender sender,
-                        @Optional @SuggestWith(CurrencySuggestionProvider.WithPlayers.class) String currency,
+                        @Optional @Ids("currency-or-player") String currency,
                         @Optional PlayerTarget player) {
         if (player == null && namesAPlayer(currency)) {
             actions.balance(sender, null, currency);
@@ -77,13 +78,13 @@ public final class EconomyCommand {
     @Subcommand("pay")
     @CommandPermission(Permissions.PAY)
     public void pay(Player sender, PlayerTarget player, String amount,
-                    @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency) {
+                    @Optional @Ids("currency") String currency) {
         actions.pay(sender, currency, typed(player), amount);
     }
 
     @Subcommand("top")
     public void top(CommandSender sender,
-                    @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                    @Optional @Ids("currency") String currency,
                     @Default("1") int page) {
         // '/eco top 2' is the second page of the default board, not a currency called 2.
         if (currency != null && currency.matches("\\d{1,9}") && EconomyActions.currency(currency).isEmpty()) {
@@ -95,7 +96,7 @@ public final class EconomyCommand {
 
     @Subcommand("history")
     public void history(CommandSender sender,
-                        @Optional @SuggestWith(CurrencySuggestionProvider.WithPlayers.class) String currency,
+                        @Optional @Ids("currency-or-player") String currency,
                         @Optional PlayerTarget player) {
         if (player == null && namesAPlayer(currency)) {
             actions.history(sender, null, currency);
@@ -106,8 +107,8 @@ public final class EconomyCommand {
 
     @Subcommand("exchange")
     public void exchange(Player sender, String amount,
-                         @SuggestWith(CurrencySuggestionProvider.class) String from,
-                         @SuggestWith(CurrencySuggestionProvider.class) String to) {
+                         @Ids("currency") String from,
+                         @Ids("currency") String to) {
         actions.exchange(sender, from, to, amount);
     }
 
@@ -119,7 +120,7 @@ public final class EconomyCommand {
     @Subcommand("give")
     @CommandPermission(Permissions.ADMIN)
     public void give(CommandSender sender, PlayerTarget player, String amount,
-                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                     @Optional @Ids("currency") String currency,
                      @Flag("id") @Optional String order) {
         actions.give(sender, currency, typed(player), amount, order);
     }
@@ -127,7 +128,7 @@ public final class EconomyCommand {
     @Subcommand("take")
     @CommandPermission(Permissions.ADMIN)
     public void take(CommandSender sender, PlayerTarget player, String amount,
-                     @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                     @Optional @Ids("currency") String currency,
                      @Flag("id") @Optional String order) {
         actions.take(sender, currency, typed(player), amount, order);
     }
@@ -135,14 +136,14 @@ public final class EconomyCommand {
     @Subcommand("set")
     @CommandPermission(Permissions.ADMIN)
     public void set(CommandSender sender, PlayerTarget player, String amount,
-                    @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency) {
+                    @Optional @Ids("currency") String currency) {
         actions.set(sender, currency, typed(player), amount);
     }
 
     @Subcommand("reset")
     @CommandPermission(Permissions.ADMIN)
     public void reset(CommandSender sender, PlayerTarget player,
-                      @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                      @Optional @Ids("currency") String currency,
                       @Optional @Suggest("confirm") String confirm) {
         if (confirm == null && "confirm".equalsIgnoreCase(currency)) {
             currency = null;
@@ -154,8 +155,8 @@ public final class EconomyCommand {
     @Subcommand("import")
     @CommandPermission(Permissions.ADMIN)
     public void importFrom(CommandSender sender,
-                           @SuggestWith(CurrencySuggestionProvider.class) String from,
-                           @SuggestWith(CurrencySuggestionProvider.class) String into,
+                           @Ids("currency") String from,
+                           @Ids("currency") String into,
                            @Optional String again) {
         actions.importFrom(sender, from, into, "again".equalsIgnoreCase(again));
     }

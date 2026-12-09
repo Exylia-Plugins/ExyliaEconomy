@@ -1,5 +1,7 @@
 package net.exylia.exyliaEconomy.command;
 
+import net.exylia.lib.command.lamp.Ids;
+
 import net.exylia.exyliaEconomy.service.EconomyActions;
 import net.exylia.exyliaEconomy.Permissions;
 import net.exylia.lib.player.PlayerTarget;
@@ -8,7 +10,6 @@ import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.CommandPlaceholder;
 import revxrsal.commands.annotation.Optional;
 import revxrsal.commands.annotation.Suggest;
-import revxrsal.commands.annotation.SuggestWith;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
 
 /**
@@ -32,7 +33,7 @@ public final class PayCommand {
      */
     @CommandPlaceholder
     public void pay(Player sender, PlayerTarget player, String amount,
-                    @Optional @SuggestWith(CurrencySuggestionProvider.class) String currency,
+                    @Optional @Ids("currency") String currency,
                     @Optional @Suggest("confirm") String confirm) {
         boolean confirmed = CONFIRM.equalsIgnoreCase(confirm);
         if (confirm == null && CONFIRM.equalsIgnoreCase(currency)) {
