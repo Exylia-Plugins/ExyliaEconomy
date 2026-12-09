@@ -43,6 +43,8 @@ import net.exylia.lib.util.reward.Rewards;
 import org.bukkit.Server;
 import org.bukkit.plugin.java.JavaPlugin;
 import net.exylia.lib.command.lamp.ExyliaLamp;
+import revxrsal.commands.bukkit.actor.BukkitCommandActor;
+import revxrsal.commands.Lamp;
 
 
 /**
@@ -135,7 +137,7 @@ public final class ExyliaEconomy {
         interest.start();
 
         // Suggested, not checked: a currency may be named by an alias, and the command answers a miss itself.
-        var lamp = ExyliaLamp.of(plugin)
+        Lamp<BukkitCommandActor> lamp = ExyliaLamp.of(plugin)
                 .suggest("currency", sender -> usable(sender))
                 // The first word of /economy balance may be a currency or somebody else's name.
                 .suggest("currency-or-player", sender -> {
