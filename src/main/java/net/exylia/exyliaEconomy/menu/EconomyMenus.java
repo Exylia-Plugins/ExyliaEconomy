@@ -7,6 +7,7 @@ import net.exylia.lib.screen.ScreenMarkup;
 import net.exylia.lib.screen.ScreenSet;
 import net.exylia.lib.screen.Screens;
 import net.exylia.exyliaEconomy.ExyliaEconomy;
+import net.exylia.lib.config.BundledFiles;
 import net.exylia.lib.config.Languages;
 import net.exylia.lib.ui.Menus;
 import net.exylia.lib.ui.PluginMenus;
@@ -75,6 +76,8 @@ public final class EconomyMenus {
      * style; it names them in {@code routes}. A file the owner broke keeps the chest menus, and says why.
      */
     private void loadScreens() {
+        // The first screen design kept its look in theme.css, which would restyle every screen of this plugin.
+        BundledFiles.retire(plugin.getPlugin(), "screens/theme.css");
         ScreenSet screens = Screens.of(plugin.getPlugin()).files(ExyliaEconomy.class, "screens");
         if (!screens.markups().isEmpty()) screens.reload();
         try {

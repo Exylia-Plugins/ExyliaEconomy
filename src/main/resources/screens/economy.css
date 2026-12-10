@@ -1,0 +1,49 @@
+/* /wallet, /baltop and a wallet's history. ExyliaLib's base theme and its game-UI kit (the c-* and t-* classes) are read
+   before this file; put your own rules in custom.css next to it. This sheet holds only what is the economy screen's own,
+   every class under ec-. Sizes are screen pixels of a 480 by 270 screen; colours are palette variables. Money held takes
+   success, browsing takes info, rankings highlight. */
+
+small, b, h1, h2, text, button { flex-direction: row; gap: 3px; align-items: center; }
+small { font-size: 7px; }
+.spacer { flex-grow: 1; }
+.ec-face { width: 12px; height: 12px; }
+.ec-foot { flex-direction: row; align-items: center; height: 10px; }
+.ec-head { flex-direction: row; align-items: center; gap: 6px; height: 12px; }
+.ec-purse { flex-direction: row; gap: 8px; height: 232px; align-items: stretch; }
+.ec-sum { max-width: 136px; }
+
+/* Wallet */
+.ec-shelf { width: 266px; gap: 4px; }
+.ec-grid { gap: 4px; stagger: 1t; }
+.ec-coin { width: 86px; height: 62px; padding: 5px 0 0 0; gap: 2px; align-items: center; transition: transform 3t ease-out; }
+.ec-coin-icon { width: 20px; height: 20px; }
+.ec-coin-name { font-size: 6px; max-width: 80px; color: var(--letters); }
+.ec-coin-sum { font-size: 8px; max-width: 80px; }
+.ec-sheet { gap: 4px; height: 232px; }
+
+/* History and top: the subject at the left, the list at the right */
+.ec-side { width: 120px; gap: 4px; }
+.ec-place { max-width: 116px; }
+.ec-side .c-act { width: 116px; }
+.ec-list { width: 300px; gap: 4px; }
+.ec-rows { gap: 3px; stagger: 1t; }
+
+.ec-rank { flex-direction: row; align-items: center; gap: 5px; width: 300px; height: 22px; padding: 0 6px; background: var(--s2); }
+.ec-rank[selected] { background: var(--s3); outline: 1px var(--highlight); }
+.ec-pos { width: 22px; font-size: 7px; }
+.ec-rank-face { width: 12px; height: 12px; }
+.ec-rank-text { gap: 2px; width: 230px; }
+.ec-rank-line { flex-direction: row; align-items: center; gap: 3px; }
+.ec-rank-name { max-width: 120px; }
+.ec-rank-bar { width: 230px; height: 2px; color: var(--highlight); }
+
+.ec-entry { flex-direction: row; align-items: center; gap: 5px; width: 300px; height: 22px; padding: 0 6px; background: var(--s2); }
+.ec-entry-icon { width: 12px; height: 12px; }
+.ec-entry-text { gap: 0; width: 190px; }
+.ec-entry-reason { max-width: 190px; }
+.ec-entry-when { font-size: 6px; max-width: 190px; }
+.ec-entry-sum { gap: 0; align-items: end; width: 80px; }
+.ec-strip-head { flex-direction: row; align-items: center; height: 10px; width: 116px; }
+.ec-strip { gap: 3px; }
+.ec-chip { width: 20px; height: 20px; padding: 0; align-items: center; justify-content: center; }
+.ec-chip-icon { width: 12px; height: 12px; }

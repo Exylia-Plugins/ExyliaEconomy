@@ -1,30 +1,45 @@
-# Words of the economy screen (screens/economy.html), one per t="key" there. Colour tokens such as {info} work
-# here; keep the %placeholders%. Edits show on open screens within seconds.
-keys: '{highlight}Clic {letters_black}ouvrir   {highlight}A/D {letters_black}page   {highlight}<key:key.sneak> {letters_black}fermer'
-side:
-  subtitle: '{letters_black}Portefeuille'
-  currencies: '{letters_black}Monnaies'
+# Mots de l'écran économie (screens/economy.html), un par t="key" là-bas. Les jetons de couleur comme {info} fonctionnent
+# ici ; garde les %placeholders%. Les modifs s'affichent sur les écrans ouverts en quelques secondes.
 nav:
-  wallet: 'Soldes'
+  wallet: 'Portefeuille'
+  balances: 'Soldes'
+  history: 'Historique'
+  top: 'Top'
+  coin: '%side_name%'
 tab:
   history: 'Historique'
   top: 'Classement'
+coins:
+  kicker: 'MONNAIES'
+owner: '{letters_black}Portefeuille de {info}%owner_name%'
 wallet:
-  title: 'Soldes'
-  subtitle: '{letters_black}Tout ce que contient ce portefeuille, ici et sur le réseau'
-  history: 'Historique'
-  top: 'Top'
-  empty: 'Aucune monnaie pour l’instant'
-  empty_hint: 'Les monnaies que vous pouvez détenir apparaissent ici'
+  kicker: 'SOLDES'
+  count: '{info}%wallet_currencies% {letters_black}monnaies · ici et sur le réseau'
+  hint: '{highlight}Clic {letters_black}choisir · {highlight}Clic droit {letters_black}historique · {highlight}A/D {letters_black}pages'
+  empty: 'Aucune monnaie'
+  empty_hint: 'Les monnaies que tu peux avoir apparaissent ici'
+sheet:
+  balance: 'SOLDE'
+  history: '⎵ Historique'
+  top: 'Classement'
+  unranked: 'Non classé'
 top:
-  place: 'Votre place'
-  amount: 'Vous avez'
-  total: 'En circulation'
-  empty: 'Personne au classement'
-  empty_hint: 'Gagnez-en pour être le premier'
+  kicker: 'CLASSEMENT'
+  size: '{info}%top_size% {letters_black}classés'
+  place: 'TA PLACE'
+  amount: '{letters_black}Tu as {success}%top_me_amount%'
+  total: '{letters_black}En circulation {info}%top_total%'
+  history: 'Historique ▸'
+  hint: '{highlight}A/D {letters_black}pages · {highlight}<key:key.sneak> {letters_black}fermer'
+  empty: 'Personne n''est classé'
+  empty_hint: 'Gagne de quoi être le premier'
 history:
-  balance: 'Solde'
-  in: 'Reçu'
-  out: 'Dépensé'
+  kicker: 'MOUVEMENTS'
+  size: '{info}%history_size% {letters_black}enregistrés'
+  balance: 'SOLDE'
+  in: '{letters_black}Reçu {success}%history_in%'
+  out: '{letters_black}Dépensé {error_light}%history_out%'
+  top: 'Classement ▸'
+  hint: '{highlight}A/D {letters_black}pages · {highlight}<key:key.sneak> {letters_black}fermer'
   empty: 'Aucun mouvement'
-  empty_hint: 'Paiements et récompenses apparaissent ici'
+  empty_hint: 'Paiements et récompenses s''affichent ici'

@@ -1,30 +1,45 @@
-# Words of the economy screen (screens/economy.html), one per t="key" there. Colour tokens such as {info} work
-# here; keep the %placeholders%. Edits show on open screens within seconds.
-keys: '{highlight}Klick {letters_black}öffnen   {highlight}A/D {letters_black}Seite   {highlight}<key:key.sneak> {letters_black}schließen'
-side:
-  subtitle: '{letters_black}Geldbeutel'
-  currencies: '{letters_black}Währungen'
+# Wörter des Economy-Screens (screens/economy.html), eines pro t="key" dort. Farb-Tokens wie {info} funktionieren
+# hier; die %placeholders% beibehalten. Änderungen erscheinen innerhalb von Sekunden auf offenen Screens.
 nav:
-  wallet: 'Guthaben'
+  wallet: 'Geldbeutel'
+  balances: 'Guthaben'
+  history: 'Verlauf'
+  top: 'Top'
+  coin: '%side_name%'
 tab:
   history: 'Verlauf'
-  top: 'Top'
+  top: 'Rangliste'
+coins:
+  kicker: 'WÄHRUNGEN'
+owner: '{letters_black}Geldbeutel von {info}%owner_name%'
 wallet:
-  title: 'Guthaben'
-  subtitle: '{letters_black}Alles, was dieser Geldbeutel hält, hier und im ganzen Netzwerk'
-  history: 'Verlauf'
-  top: 'Top'
+  kicker: 'GUTHABEN'
+  count: '{info}%wallet_currencies% {letters_black}Währungen · hier und im Netzwerk'
+  hint: '{highlight}Klick {letters_black}wählen · {highlight}Rechtsklick {letters_black}Verlauf · {highlight}A/D {letters_black}Seiten'
   empty: 'Noch keine Währungen'
   empty_hint: 'Währungen, die du halten kannst, erscheinen hier'
+sheet:
+  balance: 'GUTHABEN'
+  history: '⎵ Verlauf'
+  top: 'Rangliste'
+  unranked: 'Ohne Rang'
 top:
-  place: 'Dein Platz'
-  amount: 'Du besitzt'
-  total: 'Im Umlauf'
+  kicker: 'RANGLISTE'
+  size: '{info}%top_size% {letters_black}platziert'
+  place: 'DEIN PLATZ'
+  amount: '{letters_black}Du hast {success}%top_me_amount%'
+  total: '{letters_black}Im Umlauf {info}%top_total%'
+  history: 'Verlauf ▸'
+  hint: '{highlight}A/D {letters_black}Seiten · {highlight}<key:key.sneak> {letters_black}schließen'
   empty: 'Noch niemand platziert'
   empty_hint: 'Verdiene etwas, um der Erste zu sein'
 history:
-  balance: 'Kontostand'
-  in: 'Erhalten'
-  out: 'Ausgegeben'
+  kicker: 'BEWEGUNGEN'
+  size: '{info}%history_size% {letters_black}erfasst'
+  balance: 'GUTHABEN'
+  in: '{letters_black}Erhalten {success}%history_in%'
+  out: '{letters_black}Ausgegeben {error_light}%history_out%'
+  top: 'Rangliste ▸'
+  hint: '{highlight}A/D {letters_black}Seiten · {highlight}<key:key.sneak> {letters_black}schließen'
   empty: 'Noch keine Bewegungen'
   empty_hint: 'Zahlungen und Belohnungen erscheinen hier'

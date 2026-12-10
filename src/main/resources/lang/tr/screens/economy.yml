@@ -1,30 +1,45 @@
-# Words of the economy screen (screens/economy.html), one per t="key" there. Colour tokens such as {info} work
-# here; keep the %placeholders%. Edits show on open screens within seconds.
-keys: '{highlight}Tıkla {letters_black}aç   {highlight}A/D {letters_black}sayfa   {highlight}<key:key.sneak> {letters_black}kapat'
-side:
-  subtitle: '{letters_black}Cüzdan'
-  currencies: '{letters_black}Para birimleri'
+# Ekonomi ekranının kelimeleri (screens/economy.html), her biri t="key" ile. Renk tokenları (ör. {info}) burada çalışır;
+# %placeholders% korunmalı. Değişiklikler açık ekranlarda birkaç saniye içinde görünür.
 nav:
-  wallet: 'Bakiyeler'
+  wallet: 'Cüzdan'
+  balances: 'Bakiyeler'
+  history: 'Geçmiş'
+  top: 'Sıralama'
+  coin: '%side_name%'
 tab:
   history: 'Geçmiş'
-  top: 'Sıralama'
+  top: 'Liderlik'
+coins:
+  kicker: 'PARA BİRİMLERİ'
+owner: '{letters_black}Cüzdan sahibi: {info}%owner_name%'
 wallet:
-  title: 'Bakiyeler'
-  subtitle: '{letters_black}Bu cüzdandaki her şey, burada ve ağ genelinde'
-  history: 'Geçmiş'
-  top: 'Sıralama'
+  kicker: 'BAKİYELER'
+  count: '{info}%wallet_currencies% {letters_black}birim · burada ve ağ genelinde'
+  hint: '{highlight}Tıkla {letters_black}seç · {highlight}Sağ tık {letters_black}geçmiş · {highlight}A/D {letters_black}sayfa'
   empty: 'Henüz para birimi yok'
-  empty_hint: 'Sahip olabileceğin para birimleri burada görünür'
+  empty_hint: 'Tutabileceğin para birimleri burada görünür'
+sheet:
+  balance: 'BAKİYE'
+  history: '⎵ Geçmiş'
+  top: 'Liderlik'
+  unranked: 'Sıralamada yok'
 top:
-  place: 'Sıran'
-  amount: 'Sende'
-  total: 'Dolaşımda'
-  empty: 'Henüz sıralamada kimse yok'
-  empty_hint: 'Biraz kazan, ilk sen ol'
+  kicker: 'SIRALAMA'
+  size: '{info}%top_size% {letters_black}sırada'
+  place: 'SIRAN'
+  amount: '{letters_black}Elinde {success}%top_me_amount%'
+  total: '{letters_black}Dolaşımda {info}%top_total%'
+  history: 'Geçmiş ▸'
+  hint: '{highlight}A/D {letters_black}sayfa · {highlight}<key:key.sneak> {letters_black}kapat'
+  empty: 'Henüz sıralanan yok'
+  empty_hint: 'İlk olmak için kazan'
 history:
-  balance: 'Bakiye'
-  in: 'Alınan'
-  out: 'Harcanan'
+  kicker: 'HAREKETLER'
+  size: '{info}%history_size% {letters_black}kayıt'
+  balance: 'BAKİYE'
+  in: '{letters_black}Alınan {success}%history_in%'
+  out: '{letters_black}Harcanan {error_light}%history_out%'
+  top: 'Liderlik ▸'
+  hint: '{highlight}A/D {letters_black}sayfa · {highlight}<key:key.sneak> {letters_black}kapat'
   empty: 'Henüz hareket yok'
   empty_hint: 'Ödemeler ve ödüller burada görünür'

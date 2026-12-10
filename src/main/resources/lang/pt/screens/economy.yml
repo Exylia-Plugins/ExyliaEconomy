@@ -1,30 +1,45 @@
-# Words of the economy screen (screens/economy.html), one per t="key" there. Colour tokens such as {info} work
-# here; keep the %placeholders%. Edits show on open screens within seconds.
-keys: '{highlight}Clique {letters_black}abrir   {highlight}A/D {letters_black}página   {highlight}<key:key.sneak> {letters_black}fechar'
-side:
-  subtitle: '{letters_black}Carteira'
-  currencies: '{letters_black}Moedas'
+# Textos da tela de economia (screens/economy.html), um por t="key" ali. Tokens de cor como {info} funcionam
+# aqui; mantenha os %placeholders%. As edições aparecem nas telas abertas em poucos segundos.
 nav:
-  wallet: 'Saldos'
+  wallet: 'Carteira'
+  balances: 'Saldos'
+  history: 'Histórico'
+  top: 'Top'
+  coin: '%side_name%'
 tab:
   history: 'Histórico'
   top: 'Ranking'
+coins:
+  kicker: 'MOEDAS'
+owner: '{letters_black}Carteira de {info}%owner_name%'
 wallet:
-  title: 'Saldos'
-  subtitle: '{letters_black}Tudo o que esta carteira tem, aqui e na rede'
-  history: 'Histórico'
-  top: 'Top'
-  empty: 'Ainda sem moedas'
+  kicker: 'SALDOS'
+  count: '{info}%wallet_currencies% {letters_black}moedas · aqui e na rede'
+  hint: '{highlight}Clique {letters_black}selecionar · {highlight}Clique dir. {letters_black}histórico · {highlight}A/D {letters_black}páginas'
+  empty: 'Nenhuma moeda ainda'
   empty_hint: 'As moedas que você pode ter aparecem aqui'
+sheet:
+  balance: 'SALDO'
+  history: '⎵ Histórico'
+  top: 'Ranking'
+  unranked: 'Sem ranking'
 top:
-  place: 'Sua posição'
-  amount: 'Você tem'
-  total: 'Em circulação'
-  empty: 'Ninguém no ranking ainda'
-  empty_hint: 'Ganhe algo para ser o primeiro'
+  kicker: 'RANKING'
+  size: '{info}%top_size% {letters_black}no ranking'
+  place: 'SUA POSIÇÃO'
+  amount: '{letters_black}Você tem {success}%top_me_amount%'
+  total: '{letters_black}Em circulação {info}%top_total%'
+  history: 'Histórico ▸'
+  hint: '{highlight}A/D {letters_black}páginas · {highlight}<key:key.sneak> {letters_black}fechar'
+  empty: 'Ninguém no ranking'
+  empty_hint: 'Ganhe moedas para ser o primeiro'
 history:
-  balance: 'Saldo'
-  in: 'Recebido'
-  out: 'Gasto'
-  empty: 'Sem movimentos ainda'
-  empty_hint: 'Pagamentos e recompensas aparecem aqui'
+  kicker: 'MOVIMENTOS'
+  size: '{info}%history_size% {letters_black}registrados'
+  balance: 'SALDO'
+  in: '{letters_black}Recebido {success}%history_in%'
+  out: '{letters_black}Gasto {error_light}%history_out%'
+  top: 'Ranking ▸'
+  hint: '{highlight}A/D {letters_black}páginas · {highlight}<key:key.sneak> {letters_black}fechar'
+  empty: 'Sem movimentos'
+  empty_hint: 'Pagamentos e prêmios aparecem aqui'

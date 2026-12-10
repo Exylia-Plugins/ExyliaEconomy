@@ -1,30 +1,45 @@
-# Słowa ekranu ekonomii (screens/economy.html), po jednym dla każdego t="key". Tokeny kolorów, takie jak {info}, działają
-# tutaj; zachowaj %placeholders%. Zmiany pojawiają się na otwartych ekranach w ciągu kilku sekund.
-keys: '{highlight}Klik {letters_black}otwórz   {highlight}A/D {letters_black}strona   {highlight}<key:key.sneak> {letters_black}zamknij'
-side:
-  subtitle: '{letters_black}Portfel'
-  currencies: '{letters_black}Waluty'
+# Słowa ekranu ekonomii (screens/economy.html), po jednym na t="key". Tokeny kolorów jak {info} działają
+# tutaj; zachowaj %placeholders%. Zmiany widać na otwartych ekranach w ciągu kilku sekund.
 nav:
-  wallet: 'Salda'
+  wallet: 'Portfel'
+  balances: 'Salda'
+  history: 'Historia'
+  top: 'Top'
+  coin: '%side_name%'
 tab:
   history: 'Historia'
   top: 'Ranking'
+coins:
+  kicker: 'WALUTY'
+owner: '{letters_black}Portfel gracza {info}%owner_name%'
 wallet:
-  title: 'Salda'
-  subtitle: '{letters_black}Wszystko, co zawiera ten portfel, tutaj i w całej sieci'
-  history: 'Historia'
-  top: 'Ranking'
+  kicker: 'SALDA'
+  count: '{info}%wallet_currencies% {letters_black}walut · tu i w sieci'
+  hint: '{highlight}Klik {letters_black}wybierz · {highlight}PPM {letters_black}historia · {highlight}A/D {letters_black}strony'
   empty: 'Brak walut'
-  empty_hint: 'Waluty, które możesz posiadać, pojawią się tutaj'
+  empty_hint: 'Tu pojawią się waluty, które możesz mieć'
+sheet:
+  balance: 'SALDO'
+  history: '⎵ Historia'
+  top: 'Ranking'
+  unranked: 'Poza rankingiem'
 top:
-  place: 'Twoje miejsce'
-  amount: 'Posiadasz'
-  total: 'W obiegu'
-  empty: 'Nikt jeszcze nie jest w rankingu'
-  empty_hint: 'Zdobądź trochę, aby być pierwszym'
+  kicker: 'RANKING'
+  size: '{info}%top_size% {letters_black}w rankingu'
+  place: 'TWOJE MIEJSCE'
+  amount: '{letters_black}Masz {success}%top_me_amount%'
+  total: '{letters_black}W obiegu {info}%top_total%'
+  history: 'Historia ▸'
+  hint: '{highlight}A/D {letters_black}strony · {highlight}<key:key.sneak> {letters_black}zamknij'
+  empty: 'Nikogo w rankingu'
+  empty_hint: 'Zdobądź coś, by być pierwszy'
 history:
-  balance: 'Saldo'
-  in: 'Otrzymano'
-  out: 'Wydano'
-  empty: 'Brak operacji'
-  empty_hint: 'Płatności i nagrody pojawią się tutaj'
+  kicker: 'RUCHY'
+  size: '{info}%history_size% {letters_black}zapisów'
+  balance: 'SALDO'
+  in: '{letters_black}Otrzymano {success}%history_in%'
+  out: '{letters_black}Wydano {error_light}%history_out%'
+  top: 'Ranking ▸'
+  hint: '{highlight}A/D {letters_black}strony · {highlight}<key:key.sneak> {letters_black}zamknij'
+  empty: 'Brak ruchów'
+  empty_hint: 'Płatności i nagrody pojawią się tu'

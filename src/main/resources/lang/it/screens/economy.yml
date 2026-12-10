@@ -1,30 +1,43 @@
-# Parole della schermata economia (screens/economy.html), una per ogni t="key" lì. I token colore come {info} funzionano
-# qui; mantieni i %placeholders%. Le modifiche appaiono sulle schermate aperte entro pochi secondi.
-keys: '{highlight}Clic {letters_black}apri   {highlight}A/D {letters_black}pagina   {highlight}<key:key.sneak> {letters_black}chiudi'
-side:
-  subtitle: '{letters_black}Portafoglio'
-  currencies: '{letters_black}Valute'
 nav:
-  wallet: 'Saldi'
-tab:
-  history: 'Cronologia'
-  top: 'Classifica'
-wallet:
-  title: 'Saldi'
-  subtitle: '{letters_black}Tutto ciò che questo portafoglio contiene, qui e nella rete'
-  history: 'Cronologia'
+  wallet: 'Portafoglio'
+  balances: 'Saldi'
+  history: 'Storico'
   top: 'Top'
-  empty: 'Ancora nessuna valuta'
-  empty_hint: 'Le valute che puoi possedere appaiono qui'
+  coin: '%side_name%'
+tab:
+  history: 'Storico'
+  top: 'Classifica'
+coins:
+  kicker: 'VALUTE'
+owner: '{letters_black}Portafoglio di {info}%owner_name%'
+wallet:
+  kicker: 'SALDI'
+  count: '{info}%wallet_currencies% {letters_black}valute · qui e in rete'
+  hint: '{highlight}Clic {letters_black}seleziona · {highlight}Clic dx {letters_black}storico · {highlight}A/D {letters_black}pagine'
+  empty: 'Nessuna valuta'
+  empty_hint: 'Le valute che puoi avere appaiono qui'
+sheet:
+  balance: 'SALDO'
+  history: '⎵ Storico'
+  top: 'Classifica'
+  unranked: 'Senza posizione'
 top:
-  place: 'Il tuo posto'
-  amount: 'Possiedi'
-  total: 'In circolazione'
+  kicker: 'CLASSIFICA'
+  size: '{info}%top_size% {letters_black}in classifica'
+  place: 'LA TUA POSIZIONE'
+  amount: '{letters_black}Hai {success}%top_me_amount%'
+  total: '{letters_black}In circolazione {info}%top_total%'
+  history: 'Storico ▸'
+  hint: '{highlight}A/D {letters_black}pagine · {highlight}<key:key.sneak> {letters_black}chiudi'
   empty: 'Nessuno in classifica'
   empty_hint: 'Guadagna per essere il primo'
 history:
-  balance: 'Saldo'
-  in: 'Ricevuto'
-  out: 'Speso'
+  kicker: 'MOVIMENTI'
+  size: '{info}%history_size% {letters_black}registrati'
+  balance: 'SALDO'
+  in: '{letters_black}Ricevuti {success}%history_in%'
+  out: '{letters_black}Spesi {error_light}%history_out%'
+  top: 'Classifica ▸'
+  hint: '{highlight}A/D {letters_black}pagine · {highlight}<key:key.sneak> {letters_black}chiudi'
   empty: 'Nessun movimento'
-  empty_hint: 'Pagamenti e ricompense appaiono qui'
+  empty_hint: 'Pagamenti e premi appaiono qui'
