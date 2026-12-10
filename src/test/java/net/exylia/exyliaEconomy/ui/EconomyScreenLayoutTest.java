@@ -101,9 +101,7 @@ class EconomyScreenLayoutTest {
                             name + " shows no \"" + word + "\"");
                 }
             }
-            // A rail label sits against the rail's left edge by design; ScreenLint only exempts clickables there.
-            assertEquals(List.of(), ScreenLint.check(lang.code() + " " + name, markup, values, ScreenLint.Options.defaults()).stream()
-                    .filter(p -> !p.contains("text outside the stage #rail-")).toList());
+            assertEquals(List.of(), ScreenLint.check(lang.code() + " " + name, markup, values, ScreenLint.Options.defaults()));
         }
     }
 

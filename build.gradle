@@ -36,7 +36,7 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    testImplementation 'net.exylia:ExyliaLib:1.739.0'
+    testImplementation 'net.exylia:ExyliaLib:1.744.0'
     // A real database for the tests that race servers on one row; ExyliaLib's pool touches Redis classes.
     testRuntimeOnly 'com.h2database:h2:2.2.224'
     testRuntimeOnly 'com.zaxxer:HikariCP:5.1.0'
