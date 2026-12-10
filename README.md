@@ -160,6 +160,12 @@ Download `ExyliaEconomy.jar` from the [latest release](https://github.com/Exylia
 
 ExyliaEconomy needs [ExyliaLib](https://modrinth.com/plugin/exylialib) ([GitHub releases](https://github.com/DiGround-s/ExyliaLib/releases)); without it the plugin stays off and says where to get it. ExyliaLib announces new ExyliaEconomy releases; nothing is downloaded until you run `/exylialib plugins`, and the update is applied on the next restart.
 
+## Objectives
+
+Fires ExyliaLib custom objectives (for ExyliaJourney quests and ExyliaRewards missions):
+
+- `exylia:economy:pay` (currency id): the payer of a successful player-to-player `/pay`.
+
 ## Building
 
 ```

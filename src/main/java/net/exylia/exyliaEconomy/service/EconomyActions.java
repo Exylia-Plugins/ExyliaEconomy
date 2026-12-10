@@ -349,6 +349,7 @@ public final class EconomyActions {
             return;
         }
         log("pay", sender, found, Logs.money(currency, amount));
+        net.exylia.lib.objectives.Objectives.fire(sender, "exylia:economy:pay", String.valueOf(currency).toLowerCase(java.util.Locale.ROOT), 1);
         ExyliaEconomy.getInstance().getMessages().send(sender, tax.signum() > 0 ? text().paidTaxed() : text().paid(), Values.of()
                 .put("player", found.name()).put("amount", info.format(amount)).put("tax", info.format(tax)));
         Player receiver = found.here();
