@@ -47,20 +47,33 @@ public final class Permissions {
     /** Open the leaderboards with {@code /baltop}, {@code /economy top} and the wallet's buttons. */
     public static final String TOP = "exyliaeconomy.top";
 
-    /** {@code tax.<n>}: a transfer tax of n percent; the lowest wins, and never above the currency's own. */
+    /**
+     * {@code tax.<n>}, or {@code tax.<currency>.<n>} for one currency: a transfer tax of n percent;
+     * the lowest wins, and never above the currency's own.
+     */
     public static final String TAX_PREFIX = "exyliaeconomy.tax.";
 
     /** Change balances and edit the currencies with {@code /economyadmin}. */
     public static final String ADMIN = "exyliaeconomy.admin";
 
     /**
-     * {@code admin.<give|take|set>} changes that balance in every currency, and
-     * {@code admin.<give|take|set>.<currency>} in that one only, without the rest of
+     * {@code admin.<give|take|set|reset>} changes that balance in every currency, and
+     * {@code admin.<give|take|set|reset>.<currency>} in that one only, without the rest of
      * {@code /economyadmin}. {@link #ADMIN} holds them all.
      */
     public static final String ADMIN_PREFIX = ADMIN + ".";
 
-    /** Whether the sender may give, take or set balances in this currency. */
+    /**
+     * Whether the sender may use a player feature ({@link #PAY}, {@link #WITHDRAW}, {@link #EXCHANGE},
+     * {@link #HISTORY}, {@link #TOP}, {@link #INTEREST}) in this currency: {@code <node>.<currency>},
+     * when set either way, decides for that currency; otherwise the feature's own node does.
+     */
+    public static boolean allowedIn(Permissible sender, String node, String currency) {
+        String own = node + "." + currency;
+        return sender.isPermissionSet(own) ? sender.hasPermission(own) : sender.hasPermission(node);
+    }
+
+    /** Whether the sender may give, take, set or reset balances in this currency. */
     public static boolean canChange(Permissible sender, String action, String currency) {
         return sender.hasPermission(ADMIN) || sender.hasPermission(ADMIN_PREFIX + action)
                 || sender.hasPermission(ADMIN_PREFIX + action + "." + currency);
@@ -84,8 +97,9 @@ public final class Permissions {
      * whole percent, when it is below the currency's own rate; otherwise the currency's rate. A
      * node only ever lowers the tax, so a currency with none stays untaxed.
      */
-    public static BigDecimal transferTaxPercent(Permissible sender, BigDecimal configured) {
-        int granted = PermissionNumbers.lowest(sender, TAX_PREFIX, Integer.MAX_VALUE);
+    public static BigDecimal transferTaxPercent(Permissible sender, String currency, BigDecimal configured) {
+        int granted = Math.min(PermissionNumbers.lowest(sender, TAX_PREFIX, Integer.MAX_VALUE),
+                PermissionNumbers.lowest(sender, TAX_PREFIX + currency + ".", Integer.MAX_VALUE));
         return granted == Integer.MAX_VALUE ? configured : configured.min(BigDecimal.valueOf(Math.max(0, granted)));
     }
 }

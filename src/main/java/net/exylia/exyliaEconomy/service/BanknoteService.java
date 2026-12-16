@@ -1,6 +1,7 @@
 package net.exylia.exyliaEconomy.service;
 
 import net.exylia.exyliaEconomy.ExyliaEconomy;
+import net.exylia.exyliaEconomy.Permissions;
 import net.exylia.lib.text.Values;
 import net.exylia.exyliaEconomy.database.CurrencyRow;
 import net.exylia.exyliaEconomy.config.EconomyMessages;
@@ -80,7 +81,7 @@ public final class BanknoteService implements Listener {
 
     public void withdraw(Player player, String typedAmount, @Nullable String currencyId) {
         String currency = EconomyActions.resolved(player, currencyId);
-        if (currency == null) return;
+        if (currency == null || !EconomyActions.allowed(player, Permissions.WITHDRAW, currency)) return;
         CurrencyInfo info = Economy.info(currency);
         if (Economy.kind(currency) != CurrencyKind.STORED || !StoredEconomy.row(currency).map(CurrencyRow::banknotes).orElse(false)) {
             ExyliaEconomy.getInstance().getMessages().send(player, text().noteDisabled(), Values.of().put("currency", info.namePlural()));

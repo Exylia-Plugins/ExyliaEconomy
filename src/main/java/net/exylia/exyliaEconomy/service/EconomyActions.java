@@ -160,9 +160,8 @@ public final class EconomyActions {
     }
 
     public void top(CommandSender sender, @Nullable String currencyId, int page) {
-        if (!allowed(sender, Permissions.TOP)) return;
         String currency = resolved(sender, currencyId);
-        if (currency == null) return;
+        if (currency == null || !allowed(sender, Permissions.TOP, currency)) return;
         CurrencyInfo info = Economy.info(currency);
         // Only a stored currency with its leaderboard on is ranked: anything
         // else would read as an empty board, as if nobody had any.
@@ -192,9 +191,8 @@ public final class EconomyActions {
     }
 
     public void history(CommandSender sender, @Nullable String currencyId, @Nullable String targetName) {
-        if (!allowed(sender, Permissions.HISTORY)) return;
         String currency = resolved(sender, currencyId);
-        if (currency == null) return;
+        if (currency == null || !allowed(sender, Permissions.HISTORY, currency)) return;
         CurrencyInfo info = Economy.info(currency);
         Consumer<ExyliaPlayer> show = found -> {
             if (sender instanceof Player viewer) {
@@ -242,7 +240,7 @@ public final class EconomyActions {
     public void pay(Player sender, @Nullable String currencyId, String targetName, String typedAmount,
                     boolean confirmed) {
         String currency = resolved(sender, currencyId);
-        if (currency == null) return;
+        if (currency == null || !allowed(sender, Permissions.PAY, currency)) return;
         CurrencyInfo info = Economy.info(currency);
         BigDecimal amount = amount(typedAmount);
         if (amount == null) {
@@ -286,7 +284,7 @@ public final class EconomyActions {
     private void transfer(Player sender, String currency, CurrencyInfo info, @Nullable CurrencyRules rules,
                           ExyliaPlayer found, BigDecimal amount, boolean confirmed) {
         BigDecimal tax = rules == null ? BigDecimal.ZERO
-                : rules.tax(amount, Permissions.transferTaxPercent(sender, rules.transferTaxPercent()));
+                : rules.tax(amount, Permissions.transferTaxPercent(sender, currency, rules.transferTaxPercent()));
         Economy.CurrencyView view = Economy.of(currency);
         BigDecimal above = StoredEconomy.row(currency).map(CurrencyRow::confirmAbove).orElse(null);
         if (above != null && amount.compareTo(above) > 0) {
@@ -369,6 +367,13 @@ public final class EconomyActions {
         return false;
     }
 
+    /** Whether the sender may use a feature in this currency ({@link Permissions#allowedIn}), telling them when not. */
+    public static boolean allowed(CommandSender sender, String node, String currency) {
+        if (Permissions.allowedIn(sender, node, currency)) return true;
+        ExyliaEconomy.getInstance().getMessages().send(sender, EconomyMessages.get().permissionDenied());
+        return false;
+    }
+
     static void notEnough(CommandSender sender, CurrencyInfo info, BigDecimal missing) {
         ExyliaEconomy.getInstance().getMessages().send(sender, text().notEnough(), Values.of().put("currency", info.namePlural())
                 .put("amount", info.format(missing)));
@@ -391,9 +396,8 @@ public final class EconomyActions {
     }
 
     public void exchange(Player sender, @Nullable String fromId, String toId, String typedAmount) {
-        if (!allowed(sender, Permissions.EXCHANGE)) return;
         String from = resolved(sender, fromId);
-        if (from == null) return;
+        if (from == null || !allowed(sender, Permissions.EXCHANGE, from)) return;
         BigDecimal amount = amount(typedAmount);
         if (amount == null) {
             ExyliaEconomy.getInstance().getMessages().send(sender, text().invalidAmount());
@@ -406,6 +410,7 @@ public final class EconomyActions {
             ExyliaEconomy.getInstance().getMessages().send(sender, text().noPermission(), Values.of().put("currency", Economy.info(to).namePlural()));
             return;
         }
+        if (to != null && !allowed(sender, Permissions.EXCHANGE, to)) return;
         if (StoredEconomy.loading(sender.getUniqueId(), from)) {
             ExyliaEconomy.getInstance().getMessages().send(sender, text().stillLoading());
             return;
@@ -642,7 +647,7 @@ public final class EconomyActions {
 
     /** Puts a balance back to the currency's start, asking first like {@code giveall}. */
     public void reset(CommandSender sender, @Nullable String currencyId, String targetName, boolean confirmed) {
-        String currency = resolved(sender, currencyId);
+        String currency = changeable(sender, "reset", currencyId);
         if (currency == null) return;
         ExyliaPlayers.then(sender, targetName, found -> {
             BigDecimal start = StoredEconomy.rules(currency).map(CurrencyRules::start).orElse(BigDecimal.ZERO);

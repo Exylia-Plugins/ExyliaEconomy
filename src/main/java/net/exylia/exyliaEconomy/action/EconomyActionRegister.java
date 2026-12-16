@@ -42,7 +42,8 @@ public final class EconomyActionRegister {
             String currency = args.string(0, "");
             // A currency the viewer may not use is not shown to them and not
             // opened for them either: the click is where that is checked.
-            if (player != null && EconomyActions.allowed(player, Permissions.HISTORY) && usable(player, currency)) {
+            if (player != null && usable(player, currency)
+                    && EconomyActions.allowed(player, Permissions.HISTORY, EconomyActions.currency(currency).orElseThrow())) {
                 HistoryMenu.open(player, EconomyActions.currency(currency).orElseThrow(),
                         owner(player, args.string(1, "")));
             }

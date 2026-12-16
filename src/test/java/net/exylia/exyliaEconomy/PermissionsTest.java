@@ -8,7 +8,8 @@ import java.lang.reflect.Modifier;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.lang.reflect.Proxy;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 import org.bukkit.permissions.Permissible;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -39,12 +40,33 @@ class PermissionsTest {
         assertTrue(Permissions.canChange(holding("exyliaeconomy.admin.set"), "set", "credits"));
         assertTrue(Permissions.canChange(holding(Permissions.ADMIN), "take", "money"));
         assertFalse(Permissions.canChange(holding(), "give", "money"));
+        assertTrue(Permissions.canChange(holding("exyliaeconomy.admin.reset.tokens"), "reset", "tokens"));
+    }
+
+    @Test
+    @DisplayName("a player feature's currency node decides for that currency when set, the general node otherwise")
+    void featurePerCurrency() {
+        Permissible noTokens = holding(Map.of(Permissions.PAY, true, Permissions.PAY + ".tokens", false));
+        assertTrue(Permissions.allowedIn(noTokens, Permissions.PAY, "money"));
+        assertFalse(Permissions.allowedIn(noTokens, Permissions.PAY, "tokens"));
+        Permissible onlyTokens = holding(Map.of(Permissions.PAY, false, Permissions.PAY + ".tokens", true));
+        assertTrue(Permissions.allowedIn(onlyTokens, Permissions.PAY, "tokens"));
+        assertFalse(Permissions.allowedIn(onlyTokens, Permissions.PAY, "money"));
     }
 
     private static Permissible holding(String... nodes) {
-        Set<String> held = Set.of(nodes);
+        Map<String, Boolean> held = new HashMap<>();
+        for (String node : nodes) held.put(node, true);
+        return holding(held);
+    }
+
+    private static Permissible holding(Map<String, Boolean> set) {
         return (Permissible) Proxy.newProxyInstance(Permissible.class.getClassLoader(), new Class<?>[]{Permissible.class},
-                (proxy, method, args) -> method.getName().equals("hasPermission") && args[0] instanceof String node
-                        ? held.contains(node) : null);
+                (proxy, method, args) -> !(args != null && args[0] instanceof String node) ? null
+                        : switch (method.getName()) {
+                            case "hasPermission" -> set.getOrDefault(node, false);
+                            case "isPermissionSet" -> set.containsKey(node);
+                            default -> null;
+                        });
     }
 }

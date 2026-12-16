@@ -96,7 +96,7 @@ public final class EconomyAdminCommand {
     }
 
     @Subcommand("reset")
-    @CommandPermission(Permissions.ADMIN)
+    @BalanceChange("reset")
     public void reset(CommandSender sender, PlayerTarget player,
                       @Optional @Ids("currency") String currency,
                       @Optional @Suggest("confirm") String confirm) {

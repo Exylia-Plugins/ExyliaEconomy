@@ -74,7 +74,7 @@ public final class AliasCommands {
             String sub = args[0].toLowerCase(Locale.ROOT);
             switch (sub) {
                 case "pay" -> {
-                    if (!sender.hasPermission(Permissions.PAY)) {
+                    if (!Permissions.allowedIn(sender, Permissions.PAY, currency)) {
                         denied(sender);
                     } else if (args.length < 3 || !(sender instanceof Player player)) {
                         usage(sender, label);
@@ -92,7 +92,7 @@ public final class AliasCommands {
                     }
                 }
                 case "give", "take", "set", "reset" -> {
-                    if (sub.equals("reset") ? !sender.hasPermission(Permissions.ADMIN) : !Permissions.canChange(sender, sub, currency)) {
+                    if (!Permissions.canChange(sender, sub, currency)) {
                         denied(sender);
                         return;
                     }
@@ -135,11 +135,10 @@ public final class AliasCommands {
         List<String> tabComplete(CommandSender sender, String[] args) {
             if (args.length == 1) {
                 List<String> options = new ArrayList<>(List.of("top", "history", "exchange"));
-                if (sender.hasPermission(Permissions.PAY)) options.add(0, "pay");
-                for (String change : List.of("give", "take", "set")) {
+                if (Permissions.allowedIn(sender, Permissions.PAY, currency)) options.add(0, "pay");
+                for (String change : List.of("give", "take", "set", "reset")) {
                     if (Permissions.canChange(sender, change, currency)) options.add(change);
                 }
-                if (sender.hasPermission(Permissions.ADMIN)) options.add("reset");
                 // '/coins <player>' reads somebody else's balance, so the
                 // names belong next to the subcommands, not instead of them.
                 if (sender.hasPermission(Permissions.OTHERS)) options.addAll(ExyliaPlayers.names());
@@ -148,9 +147,8 @@ public final class AliasCommands {
             String sub = args[0].toLowerCase(Locale.ROOT);
             if (args.length == 2) {
                 boolean allowed = switch (sub) {
-                    case "pay" -> sender.hasPermission(Permissions.PAY);
-                    case "give", "take", "set" -> Permissions.canChange(sender, sub, currency);
-                    case "reset" -> sender.hasPermission(Permissions.ADMIN);
+                    case "pay" -> Permissions.allowedIn(sender, Permissions.PAY, currency);
+                    case "give", "take", "set", "reset" -> Permissions.canChange(sender, sub, currency);
                     case "history" -> sender.hasPermission(Permissions.OTHERS);
                     default -> false;
                 };

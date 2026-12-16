@@ -14,6 +14,6 @@ import java.lang.annotation.Target;
 @Target(ElementType.METHOD)
 public @interface BalanceChange {
 
-    /** {@code give}, {@code take} or {@code set}. */
+    /** {@code give}, {@code take}, {@code set} or {@code reset}. */
     String value();
 }

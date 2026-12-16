@@ -112,7 +112,7 @@ public final class Interest {
     private void payOnline(String currency, String key, long slot, CurrencyRow settings, Duration next) {
         for (Player player : List.copyOf(Bukkit.getOnlinePlayers())) {
             UUID id = player.getUniqueId();
-            if (!player.hasPermission(Permissions.INTEREST) || !Economy.canUse(player, currency)
+            if (!Permissions.allowedIn(player, Permissions.INTEREST, currency) || !Economy.canUse(player, currency)
                     || StoredEconomy.loading(id, currency)) continue;
             pay(currency, key, slot, id, Economy.of(currency).balance(id), settings).thenAccept(paid -> {
                 if (paid.signum() <= 0) return;
