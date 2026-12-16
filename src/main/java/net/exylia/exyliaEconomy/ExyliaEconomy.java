@@ -138,6 +138,8 @@ public final class ExyliaEconomy {
 
         // Suggested, not checked: a currency may be named by an alias, and the command answers a miss itself.
         Lamp<BukkitCommandActor> lamp = ExyliaLamp.of(plugin)
+                .configure(builder -> builder.permissionForAnnotation(net.exylia.exyliaEconomy.command.BalanceChange.class,
+                        change -> actor -> Permissions.canChangeAny(actor.sender(), change.value())))
                 .suggest("currency", sender -> usable(sender))
                 // The first word of /economy balance may be a currency or somebody else's name.
                 .suggest("currency-or-player", sender -> {

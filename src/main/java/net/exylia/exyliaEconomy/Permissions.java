@@ -1,5 +1,6 @@
 package net.exylia.exyliaEconomy;
 
+import net.exylia.lib.economy.Economy;
 import net.exylia.lib.util.PermissionNumbers;
 import org.bukkit.permissions.Permissible;
 
@@ -51,6 +52,28 @@ public final class Permissions {
 
     /** Change balances and edit the currencies with {@code /economyadmin}. */
     public static final String ADMIN = "exyliaeconomy.admin";
+
+    /**
+     * {@code admin.<give|take|set>} changes that balance in every currency, and
+     * {@code admin.<give|take|set>.<currency>} in that one only, without the rest of
+     * {@code /economyadmin}. {@link #ADMIN} holds them all.
+     */
+    public static final String ADMIN_PREFIX = ADMIN + ".";
+
+    /** Whether the sender may give, take or set balances in this currency. */
+    public static boolean canChange(Permissible sender, String action, String currency) {
+        return sender.hasPermission(ADMIN) || sender.hasPermission(ADMIN_PREFIX + action)
+                || sender.hasPermission(ADMIN_PREFIX + action + "." + currency);
+    }
+
+    /** Whether the sender may give, take or set balances in at least one currency: what shows the subcommand. */
+    public static boolean canChangeAny(Permissible sender, String action) {
+        if (sender.hasPermission(ADMIN) || sender.hasPermission(ADMIN_PREFIX + action)) return true;
+        for (String currency : Economy.ordered()) {
+            if (sender.hasPermission(ADMIN_PREFIX + action + "." + currency)) return true;
+        }
+        return false;
+    }
 
     private Permissions() {
         throw new AssertionError("No instances.");

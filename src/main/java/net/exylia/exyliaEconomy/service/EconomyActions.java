@@ -445,7 +445,7 @@ public final class EconomyActions {
         String key = orderKey(sender, orderId);
         if (orderId != null && key == null) return;
         String reason = key != null ? ORDER_REASON + key : commandReason(sender, "admin:give");
-        adminOp(sender, currencyId, targetName, typedAmount, (currency, found, amount) -> once(sender, key, "give", currency, release -> {
+        adminOp(sender, "give", currencyId, targetName, typedAmount, (currency, found, amount) -> once(sender, key, "give", currency, release -> {
             CurrencyInfo info = Economy.info(currency);
             EconomyResponse response = Economy.of(currency)
                     .deposit(found.id(), amount, Transaction.of(reason).by(initiator(sender)));
@@ -476,7 +476,7 @@ public final class EconomyActions {
         String key = orderKey(sender, orderId);
         if (orderId != null && key == null) return;
         String reason = key != null ? ORDER_REASON + key : commandReason(sender, "admin:take");
-        adminOp(sender, currencyId, targetName, typedAmount, (currency, found, amount) -> once(sender, key, "take", currency, release -> {
+        adminOp(sender, "take", currencyId, targetName, typedAmount, (currency, found, amount) -> once(sender, key, "take", currency, release -> {
             CurrencyInfo info = Economy.info(currency);
             onOwner(sender, currency, found, () -> Economy.of(currency)
                     .withdraw(found.id(), amount, Transaction.of(reason).by(initiator(sender))), response -> {
@@ -571,7 +571,7 @@ public final class EconomyActions {
      * deposit is refused (their ceiling), is skipped and counted.
      */
     public void giveAll(CommandSender sender, @Nullable String currencyId, String typedAmount, boolean confirmed) {
-        String currency = resolved(sender, currencyId);
+        String currency = changeable(sender, "give", currencyId);
         if (currency == null) return;
         BigDecimal amount = amount(typedAmount);
         if (amount == null) {
@@ -614,7 +614,7 @@ public final class EconomyActions {
     }
 
     public void set(CommandSender sender, @Nullable String currencyId, String targetName, String typedAmount) {
-        String currency = resolved(sender, currencyId);
+        String currency = changeable(sender, "set", currencyId);
         if (currency == null) return;
         BigDecimal amount = "0".equals(typedAmount) ? BigDecimal.ZERO : amount(typedAmount);
         if (amount == null) {
@@ -768,9 +768,9 @@ public final class EconomyActions {
         void run(String currency, ExyliaPlayer found, BigDecimal amount);
     }
 
-    private void adminOp(CommandSender sender, @Nullable String currencyId, String targetName,
+    private void adminOp(CommandSender sender, String action, @Nullable String currencyId, String targetName,
                          String typedAmount, AdminOp op) {
-        String currency = resolved(sender, currencyId);
+        String currency = changeable(sender, action, currencyId);
         if (currency == null) return;
         BigDecimal amount = amount(typedAmount);
         if (amount == null) {
@@ -800,6 +800,14 @@ public final class EconomyActions {
         } else {
             ExyliaEconomy.getInstance().getMessages().send(sender, text().notAvailable(), Values.of().put("currency", info.namePlural()));
         }
+    }
+
+    /** The currency asked for, when the sender may give, take or set it ({@link Permissions#canChange}). */
+    private static @Nullable String changeable(CommandSender sender, String action, @Nullable String currencyId) {
+        String currency = resolved(sender, currencyId);
+        if (currency == null || Permissions.canChange(sender, action, currency)) return currency;
+        ExyliaEconomy.getInstance().getMessages().send(sender, text().permissionDenied());
+        return null;
     }
 
     /** The currency asked for, told to the sender when it cannot be used. */

@@ -76,6 +76,18 @@ permissions:
   exyliaeconomy.others:
     description: Read another player's balance, wallet or history.
     default: op
+  # Per currency: exyliaeconomy.admin.give.<currency>, .take.<currency> and .set.<currency>
+  # let staff change that currency only (give covers giveall), without the rest of
+  # /economyadmin. The nodes below cover every currency; exyliaeconomy.admin holds them all.
+  exyliaeconomy.admin.give:
+    description: Give any currency with /economyadmin give and giveall.
+    default: op
+  exyliaeconomy.admin.take:
+    description: Take any currency with /economyadmin take.
+    default: op
+  exyliaeconomy.admin.set:
+    description: Set balances of any currency with /economyadmin set.
+    default: op
   exyliaeconomy.admin:
     description: Change balances and edit the currencies with /economyadmin.
     default: op

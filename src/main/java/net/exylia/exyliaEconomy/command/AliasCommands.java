@@ -92,7 +92,7 @@ public final class AliasCommands {
                     }
                 }
                 case "give", "take", "set", "reset" -> {
-                    if (!sender.hasPermission(Permissions.ADMIN)) {
+                    if (sub.equals("reset") ? !sender.hasPermission(Permissions.ADMIN) : !Permissions.canChange(sender, sub, currency)) {
                         denied(sender);
                         return;
                     }
@@ -136,9 +136,10 @@ public final class AliasCommands {
             if (args.length == 1) {
                 List<String> options = new ArrayList<>(List.of("top", "history", "exchange"));
                 if (sender.hasPermission(Permissions.PAY)) options.add(0, "pay");
-                if (sender.hasPermission(Permissions.ADMIN)) {
-                    options.addAll(List.of("give", "take", "set", "reset"));
+                for (String change : List.of("give", "take", "set")) {
+                    if (Permissions.canChange(sender, change, currency)) options.add(change);
                 }
+                if (sender.hasPermission(Permissions.ADMIN)) options.add("reset");
                 // '/coins <player>' reads somebody else's balance, so the
                 // names belong next to the subcommands, not instead of them.
                 if (sender.hasPermission(Permissions.OTHERS)) options.addAll(ExyliaPlayers.names());
@@ -148,7 +149,8 @@ public final class AliasCommands {
             if (args.length == 2) {
                 boolean allowed = switch (sub) {
                     case "pay" -> sender.hasPermission(Permissions.PAY);
-                    case "give", "take", "set", "reset" -> sender.hasPermission(Permissions.ADMIN);
+                    case "give", "take", "set" -> Permissions.canChange(sender, sub, currency);
+                    case "reset" -> sender.hasPermission(Permissions.ADMIN);
                     case "history" -> sender.hasPermission(Permissions.OTHERS);
                     default -> false;
                 };

@@ -43,7 +43,8 @@ import java.util.List;
  * of these works on somebody who is not here.
  */
 @Command({"economyadmin", "ecoadmin", "eadmin"})
-@CommandPermission(Permissions.ADMIN)
+// Permissions sit on each method, not here: give, take and set may be granted per currency
+// without the rest of the command.
 public final class EconomyAdminCommand {
 
     private final EconomyActions actions = new EconomyActions();
@@ -52,6 +53,7 @@ public final class EconomyAdminCommand {
 
     /** The currencies, to create, edit and delete in game. */
     @CommandPlaceholder
+    @CommandPermission(Permissions.ADMIN)
     public void open(Player player) {
         CurrencyStore store = StoredEconomy.store();
         if (store == null) {
@@ -62,6 +64,7 @@ public final class EconomyAdminCommand {
     }
 
     @Subcommand("give")
+    @BalanceChange("give")
     public void give(CommandSender sender, PlayerTarget player, String amount,
                      @Optional @Ids("currency") String currency,
                      @Flag("id") @Optional String order) {
@@ -70,6 +73,7 @@ public final class EconomyAdminCommand {
 
     /** Gives every player online an amount; asks first, then {@code confirm} sends it. */
     @Subcommand("giveall")
+    @BalanceChange("give")
     public void giveAll(CommandSender sender,
                         @Ids("currency") String currency, String amount,
                         @Optional @Suggest("confirm") String confirm) {
@@ -77,6 +81,7 @@ public final class EconomyAdminCommand {
     }
 
     @Subcommand("take")
+    @BalanceChange("take")
     public void take(CommandSender sender, PlayerTarget player, String amount,
                      @Optional @Ids("currency") String currency,
                      @Flag("id") @Optional String order) {
@@ -84,12 +89,14 @@ public final class EconomyAdminCommand {
     }
 
     @Subcommand("set")
+    @BalanceChange("set")
     public void set(CommandSender sender, PlayerTarget player, String amount,
                     @Optional @Ids("currency") String currency) {
         actions.set(sender, currency, player.typed(), amount);
     }
 
     @Subcommand("reset")
+    @CommandPermission(Permissions.ADMIN)
     public void reset(CommandSender sender, PlayerTarget player,
                       @Optional @Ids("currency") String currency,
                       @Optional @Suggest("confirm") String confirm) {
@@ -102,6 +109,7 @@ public final class EconomyAdminCommand {
 
     /** Copies every known balance from one currency into another. Refused a second time unless {@code again}. */
     @Subcommand("import")
+    @CommandPermission(Permissions.ADMIN)
     public void importFrom(CommandSender sender,
                            @Ids("currency") String from,
                            @Ids("currency") String into,
@@ -114,12 +122,14 @@ public final class EconomyAdminCommand {
      * database: the same as another server announcing an admin's edit.
      */
     @Subcommand("reload")
+    @CommandPermission(Permissions.ADMIN)
     public void reload(CommandSender sender) {
         ExyliaEconomy.getInstance().getReloads().run(sender);
     }
 
     /** A player's ledger lines with their ids, ten a page. */
     @Subcommand("log")
+    @CommandPermission(Permissions.ADMIN)
     public void log(CommandSender sender, PlayerTarget player,
                     @Optional @Ids("currency") String currency,
                     @Default("1") int page) {
@@ -133,12 +143,14 @@ public final class EconomyAdminCommand {
 
     /** Writes ledger lines to a CSV under exports/, every currency or one, optionally only the last days. */
     @Subcommand("export")
+    @CommandPermission(Permissions.ADMIN)
     public void export(CommandSender sender, @Ids("export-scope") String currency, @Default("0") int days) {
         ledger.export(sender, currency, days);
     }
 
     /** Reverts a player's movements in a window ({@code 1h}, {@code 2d}) or one entry ({@code #42}), asking first. */
     @Subcommand("rollback")
+    @CommandPermission(Permissions.ADMIN)
     public void rollback(CommandSender sender, PlayerTarget player, @Suggest({"1h", "1d", "#"}) String window,
                          @Optional @Ids("currency") String currency,
                          @Optional @Suggest("confirm") String confirm) {
@@ -152,6 +164,7 @@ public final class EconomyAdminCommand {
 
     /** Every currency the server runs, with its id and what keeps it. */
     @Subcommand("currencies")
+    @CommandPermission(Permissions.ADMIN)
     public void currencies(CommandSender sender) {
         if (sender instanceof Player player) {
             open(player);
@@ -162,12 +175,14 @@ public final class EconomyAdminCommand {
 
     /** Fills the boards with made-up players for screenshots. Test servers only. */
     @Subcommand("demo seed")
+    @CommandPermission(Permissions.ADMIN)
     public void demoSeed(CommandSender sender) {
         demo.seed(sender);
     }
 
     /** Removes what {@code demo seed} added, and takes back the sender's grant. */
     @Subcommand("demo clear")
+    @CommandPermission(Permissions.ADMIN)
     public void demoClear(CommandSender sender) {
         demo.clear(sender);
     }
