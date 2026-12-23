@@ -397,6 +397,29 @@ class MoneySafetyTest {
     }
 
     @Test
+    @DisplayName("a ceiling lowered below a balance never takes what was already there")
+    void loweredCeilingKeepsBalances() throws Exception {
+        StoredEconomy economy = economy(currency("c5", new BigDecimal("1000")));
+        UUID payer = UUID.randomUUID();
+        UUID rich = UUID.randomUUID();
+        StoredCurrency capped = loaded(economy, "c5", payer);
+        Databases.of(plugin).repository(BalanceRow.class)
+                .save(new BalanceRow(rich, "", "c5", new BigDecimal("5000"), "", 1L)).join();
+        Databases.of(plugin).repository(PendingRow.class)
+                .insert(new PendingRow(rich, "c5", new BigDecimal("50"), false, "pay", payer)).join();
+        Databases.of(plugin).repository(PendingRow.class)
+                .insert(new PendingRow(rich, "c5", new BigDecimal("-200"), false, "admin:take", null)).join();
+
+        join(economy, rich);
+
+        TestServer.await("both land", WAIT, () -> capped.isLoaded(rich) && pending(rich).isEmpty());
+        TestServer.await("the balance is kept", WAIT,
+                () -> new BigDecimal("4800").compareTo(capped.balance(rich)) == 0);
+        assertEquals(0, new BigDecimal("150").compareTo(capped.balance(payer)), "the payment did not go back whole");
+        assertFalse(capped.deposit(rich, BigDecimal.ONE, Transaction.of("api")).isSuccess());
+    }
+
+    @Test
     @DisplayName("a deposit for somebody elsewhere is refused when their last read balance cannot take it")
     void queuedDepositOverCeilingIsRefused() throws Exception {
         StoredEconomy economy = economy(currency("c4", new BigDecimal("1000")));

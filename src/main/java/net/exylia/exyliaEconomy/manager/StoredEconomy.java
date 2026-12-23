@@ -855,7 +855,7 @@ public final class StoredEconomy implements Listener {
                 return later(HANDOVER_RETRY_TICKS)
                         .thenCompose(ignored -> take(currency, player, session, deadline, attempt + 1));
             }
-            BigDecimal amount = currency.clamp(row.amount());
+            BigDecimal amount = currency.clamp(row.amount(), row.amount());
             long version = row.version() + 1;
             BalanceRow claimed = new BalanceRow(player, name(player), key(currency), amount, server, version);
             return claim(claimed, row.version()).thenCompose(won -> {

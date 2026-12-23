@@ -411,7 +411,8 @@ public final class StoredCurrency implements CurrencyProvider {
         Written row = written.get(player);
         if (current == null || row == null) return null;
         BigDecimal wanted = pending.absolute() ? pending.amount() : current.add(pending.amount());
-        BigDecimal after = clamp(wanted);
+        // A balance already over a ceiling lowered since keeps what it had: only the deposit is cut.
+        BigDecimal after = pending.absolute() ? clamp(wanted) : clamp(wanted, current);
         // Only what the ceiling took from a deposit: a withdrawal floored at zero takes nobody's money,
         // and a set says what the balance is, not what anybody paid.
         BigDecimal cut = !pending.absolute() && pending.amount().signum() > 0
@@ -494,7 +495,15 @@ public final class StoredCurrency implements CurrencyProvider {
      * landing — which can only be cut, not refused.
      */
     BigDecimal clamp(BigDecimal amount) {
-        return info().scale(amount.max(BigDecimal.ZERO)).min(ceiling());
+        return clamp(amount, BigDecimal.ZERO);
+    }
+
+    /**
+     * {@link #clamp(BigDecimal)} for a change on an existing balance: a ceiling an admin lowered
+     * stops it growing, and never takes what was already there.
+     */
+    BigDecimal clamp(BigDecimal amount, BigDecimal held) {
+        return info().scale(amount.max(BigDecimal.ZERO)).min(ceiling().max(held));
     }
 
     /** The most a balance may hold: the currency's own max, and never more than {@link #LIMIT}. */
