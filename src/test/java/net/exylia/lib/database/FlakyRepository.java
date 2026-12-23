@@ -158,6 +158,41 @@ public final class FlakyRepository {
         return new Repository<>(liar, model);
     }
 
+    /**
+     * The same rows, but the next {@code failures} atomic units sent through it
+     * get one more step right after the step at {@code index}: a step that
+     * fails, so everything before it really runs inside the transaction and is
+     * then rolled back.
+     *
+     * @param probe a repository of the same database for the failing step
+     * @param throwing whether the step fails with an error (a value too long for
+     *                 its column) rather than with a condition that does not hold
+     *                 (deleting a row that is not there)
+     */
+    @SuppressWarnings("unchecked")
+    public static <T> Repository<T> failingAt(Repository<T> real, Repository<?> probe, java.util.function.Function<String, Object> record,
+                                             int index, boolean throwing, java.util.concurrent.atomic.AtomicInteger failures)
+            throws ReflectiveOperationException {
+        Storage storage = (Storage) read(real, "storage");
+        EntityModel<T> model = (EntityModel<T>) read(real, "model");
+        EntityModel<?> probeModel = (EntityModel<?>) read(probe, "model");
+        Storage liar = (Storage) Proxy.newProxyInstance(FlakyRepository.class.getClassLoader(),
+                new Class<?>[]{Storage.class}, (self, method, args) -> {
+                    if (!method.getName().equals("atomic") || failures.getAndDecrement() <= 0) {
+                        return method.invoke(storage, args);
+                    }
+                    java.util.List<net.exylia.lib.database.internal.AtomicStep> steps =
+                            new java.util.ArrayList<>((java.util.List<net.exylia.lib.database.internal.AtomicStep>) args[0]);
+                    Object row = record.apply(throwing ? "x".repeat(400) : "missing-" + java.util.UUID.randomUUID());
+                    steps.add(Math.min(index + 1, steps.size()), new net.exylia.lib.database.internal.AtomicStep(
+                            throwing ? net.exylia.lib.database.internal.AtomicStep.Kind.INSERT
+                                    : net.exylia.lib.database.internal.AtomicStep.Kind.DELETE,
+                            probeModel, row, null, null));
+                    return method.invoke(storage, new Object[]{steps});
+                });
+        return new Repository<>(liar, model);
+    }
+
     /** What a dropped connection looks like: a failure the economy retries, unlike a refused statement. */
     public static Throwable outage() {
         return new java.sql.SQLTransientConnectionException("The database stopped answering.");

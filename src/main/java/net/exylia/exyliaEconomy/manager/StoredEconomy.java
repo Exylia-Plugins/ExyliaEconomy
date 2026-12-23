@@ -3,6 +3,7 @@ package net.exylia.exyliaEconomy.manager;
 import net.exylia.exyliaEconomy.ExyliaEconomy;
 import net.exylia.exyliaEconomy.Permissions;
 import net.exylia.exyliaEconomy.database.BalanceRow;
+import net.exylia.exyliaEconomy.database.ClaimRow;
 import net.exylia.exyliaEconomy.database.CurrencyRow;
 import net.exylia.exyliaEconomy.database.EconomySettingsRow;
 import net.exylia.exyliaEconomy.database.ImportedRow;
@@ -13,7 +14,9 @@ import net.exylia.exyliaEconomy.database.PendingRow;
 import net.exylia.exyliaEconomy.database.TakenRow;
 import net.exylia.exyliaEconomy.model.CurrencyRules;
 import net.exylia.exyliaEconomy.model.LedgerEntry;
+import net.exylia.lib.database.Atomic;
 import net.exylia.lib.database.Databases;
+import net.exylia.lib.database.PluginDatabase;
 import net.exylia.lib.database.Repository;
 import net.exylia.lib.database.internal.Outages;
 import net.exylia.lib.database.wipe.Wipes;
@@ -78,6 +81,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
@@ -100,8 +104,16 @@ import java.util.stream.Collectors;
  * that writes their snapshot. Anybody else queues a {@link PendingRow} and
  * publishes the player's id on the {@code economy} channel; the owner, if
  * there is one, claims the rows at once, and otherwise they wait for the next
- * join. Each row is taken by deleting it, so a change lands exactly once no
- * matter how many servers heard about it.
+ * join. Each row is taken by deleting it in the same commit that writes the
+ * balance and its ledger line, so a change lands exactly once no matter how
+ * many servers heard about it, and a crash either side of that commit loses
+ * nothing.
+ *
+ * <h2>Exactly once</h2>
+ * A change by receipt ({@link #once}) commits its claim in
+ * {@code exylia_economy_claims} with the balance and its ledger line, or, for
+ * a player held elsewhere, with its pending row: a repeat finds the claim and
+ * moves nothing.
  *
  * <p>Ownership moves by compare-and-set, see {@link BalanceRow}: a server the
  * player joins waits for the last one to write its final change and let go,
@@ -149,6 +161,10 @@ public final class StoredEconomy implements Listener {
     private static final int PURGE_PAGE = 500;
     private static final int MAX_PURGE_DAYS = 400;
     private static final CompletableFuture<Void> DONE = CompletableFuture.completedFuture(null);
+    /** What the claim of a change by receipt from another plugin starts with, in {@code exylia_economy_claims}. */
+    static final String RECEIPT = "receipt|";
+    /** How many times a change by receipt is tried again after its commit was refused, before its caller is told to ask again. */
+    private static final int ONCE_ATTEMPTS = 5;
 
     private static volatile StoredEconomy instance;
 
@@ -165,6 +181,8 @@ public final class StoredEconomy implements Listener {
     private final Repository<LedgerRow> ledger;
     private final Repository<ImportedRow> imported;
     private final Repository<TakenRow> taken;
+    private final Repository<ClaimRow> claims;
+    private final PluginDatabase database;
     private final PlayerFlags flags;
     private final String server;
     /** This server's network group as balances are keyed with it; empty when it has none. */
@@ -266,6 +284,8 @@ public final class StoredEconomy implements Listener {
         this.ledger = Databases.of(plugin).repository(LedgerRow.class);
         this.imported = Databases.of(plugin).repository(ImportedRow.class);
         this.taken = Databases.of(plugin).repository(TakenRow.class);
+        this.claims = Databases.of(plugin).repository(ClaimRow.class);
+        this.database = Databases.of(plugin);
         this.flags = new PlayerFlags(plugin);
         this.server = Redis.serverId(plugin);
         this.group = NetworkGroups.current();
@@ -871,8 +891,10 @@ public final class StoredEconomy implements Listener {
      */
     private CompletableFuture<Void> release(StoredCurrency currency, UUID player, BigDecimal amount) {
         StoredCurrency.Written last = currency.forgetWritten(player);
+        BigDecimal late = currency.takeLate(player);
         if (last == null) return DONE;
-        BalanceRow row = new BalanceRow(player, name(player), key(currency), amount, "", last.version() + 1);
+        BalanceRow row = new BalanceRow(player, name(player), key(currency), amount.add(late).max(BigDecimal.ZERO), "",
+                last.version() + 1);
         return write(row, last.version(), 0, false).thenApply(ignored -> null);
     }
 
@@ -966,40 +988,309 @@ public final class StoredEconomy implements Listener {
                 });
     }
 
+    /**
+     * Takes one queued row into a loaded balance: the row deleted (its token
+     * marked taken), the balance written at its next version and its ledger
+     * line, all in one commit.
+     *
+     * <p>Memory changes only once that commit landed. One that did not — the
+     * row already taken, the balance moved on by another server — changes
+     * nothing, and a row still there waits for the next sweep.
+     */
     private CompletableFuture<Void> claimRow(UUID player, PendingRow row) {
         StoredCurrency currency = pendingCurrency(row.currency());
-        if (currency == null || !currency.isLoaded(player)) return DONE;
-        return takePending(row).thenCompose(taken -> {
-            if (!taken || currency.applyPending(player, row)) return DONE;
-            // Ours now, and not applied: back in the queue rather than away.
-            return insertPending(new PendingRow(player, row.currency(), row.amount(), row.absolute(), row.reason(),
-                    row.initiator() == null ? null : UUID.fromString(row.initiator())));
+        StoredCurrency.Plan plan = currency == null ? null : currency.planPending(player, row);
+        if (plan == null) return DONE;
+        Transaction transaction = new Transaction(row.reason() == null ? "api" : row.reason(),
+                row.initiator() == null ? null : UUID.fromString(row.initiator()));
+        // The balance first: where the database has no transactions (a standalone MongoDB) and runs the
+        // steps one by one, a balance that moved on stops the unit before the row is gone.
+        Atomic unit = database.atomic();
+        BalanceRow written = withBalance(unit, currency, player, plan, transaction);
+        unit.delete(pending, row);
+        // Marked in the same commit, so a server unsure whether its insert landed finds the token after the row is gone.
+        if (row.token() != null) unit.save(taken, new TakenRow(row.token()));
+        return commit(unit, written).handle((landed, failure) -> {
+            currency.abandon(player, plan);
+            if (failure != null) {
+                debug.error("Economy: could not tell whether the queued change " + row.amount().toPlainString() + " "
+                        + row.currency() + " for " + player + " (row " + row.id() + ") landed; if that row is gone"
+                        + " and the balance does not show it, apply it by hand (" + failure + ").");
+                return DONE;
+            }
+            if (!landed) return lostTo(currency, player, written, plan);
+            settled(currency, player, plan, transaction);
+            if (plan.cut().signum() > 0) overflowed(currency, player, row, plan.cut());
+            return DONE;
+        }).thenCompose(step -> step);
+    }
+
+    /**
+     * After a unit was refused: when another server has claimed the balance
+     * since, nothing here may write it any more, and what is still gathering
+     * here is queued for that server by the next flush.
+     */
+    private CompletableFuture<Void> lostTo(StoredCurrency currency, UUID player, BalanceRow written,
+                                           StoredCurrency.Plan plan) {
+        return balances.findFresh(written.id()).thenAccept(found -> {
+            if (found.isPresent() && found.get().version() != plan.version() && !found.get().freeFor(server)) {
+                currency.lost(player);
+            }
         });
     }
 
     /**
-     * Deletes a queued row, and answers whether this server took it.
+     * Adds a balance's next version to a unit, and its ledger line when the ledger is on.
      *
-     * <p>Its token is marked taken first, so the server that queued it and is
-     * still unsure its insert landed finds it after the row is gone; a mark
-     * that cannot be written leaves the row for later. A delete that failed
-     * may have committed: a row gone afterwards was taken by this hand, and
-     * is applied rather than lost.
+     * @return the row as written, which is how a commit whose answer was lost is recognised
      */
-    private CompletableFuture<Boolean> takePending(PendingRow row) {
-        CompletableFuture<Boolean> marked = row.token() == null ? CompletableFuture.completedFuture(true)
-                : taken.save(new TakenRow(row.token())).handle((ignored, failure) -> failure == null);
-        return marked.thenCompose(ok -> !ok ? CompletableFuture.completedFuture(false)
-                        : pending.delete(row.id()).handle((gone, failure) -> failure == null
-                                ? CompletableFuture.completedFuture(Boolean.TRUE.equals(gone))
-                                : pending.exists(row.id()).thenApply(still -> !still))
-                                .thenCompose(gone -> gone))
-                .exceptionally(failure -> {
-                    debug.error("Economy: could not tell whether the queued change " + row.amount().toPlainString()
-                            + " " + row.currency() + " for " + row.player() + " (row " + row.id() + ") was taken;"
-                            + " if that row is gone, apply it by hand (" + failure + ").");
-                    return false;
-                });
+    private BalanceRow withBalance(Atomic unit, StoredCurrency currency, UUID player, StoredCurrency.Plan plan,
+                                   Transaction transaction) {
+        BalanceRow row = new BalanceRow(player, name(player), key(currency), plan.after(), server, plan.version() + 1);
+        unit.updateIf(balances, row, "version", plan.version());
+        CurrencyFile.Contents current = contents;
+        if (current != null && current.ledger() && plan.moved().signum() != 0) {
+            unit.insert(ledger, new LedgerRow(player, key(currency), plan.moved(), plan.after(), transaction.reason(),
+                    transaction.initiator(), server));
+        }
+        return row;
+    }
+
+    /**
+     * Commits a unit that writes a balance row, and makes sure of the answer.
+     *
+     * <p>A commit whose answer was lost may have landed: it did when the row
+     * reads exactly as this unit wrote it, version, owner and amount, which no
+     * other write can produce. The read is tried again every second while the
+     * database does not answer.
+     *
+     * @return whether it landed; failed only when that could not be told
+     */
+    private CompletableFuture<Boolean> commit(Atomic unit, BalanceRow written) {
+        return unit.commit().handle((landed, failure) -> failure == null
+                        ? CompletableFuture.completedFuture(landed) : landed(written, 0))
+                .thenCompose(outcome -> outcome);
+    }
+
+    private CompletableFuture<Boolean> landed(BalanceRow written, int attempt) {
+        return balances.findFresh(written.id()).handle((found, unread) -> {
+            if (unread == null) {
+                return CompletableFuture.completedFuture(found.filter(now -> now.version() == written.version()
+                        && now.owner().equals(written.owner())
+                        && now.amount().compareTo(written.amount()) == 0).isPresent());
+            }
+            if (!Outages.is(unread) || stopping && attempt >= STOPPING_ATTEMPTS) {
+                return CompletableFuture.<Boolean>failedFuture(unread);
+            }
+            if (attempt == 0) {
+                debug.warn("Economy: could not tell whether a " + written.currency() + " change of " + written.player()
+                        + " landed (" + unread + "); asking again every second.");
+            }
+            return later(RETRY_TICKS).thenCompose(ignored -> landed(written, attempt + 1));
+        }).thenCompose(outcome -> outcome);
+    }
+
+    /** A committed plan: into memory, the caches and the event. */
+    private BigDecimal settled(StoredCurrency currency, UUID player, StoredCurrency.Plan plan,
+                               Transaction transaction) {
+        BigDecimal now = currency.settle(player, plan);
+        offline.remove(BalanceRow.id(player, key(currency)));
+        if (currency.isLoaded(player)) Economy.remember(currency.id(), player, now);
+        if (plan.moved().signum() != 0) {
+            try {
+                new BalanceChangeEvent(player, currency.id(), plan.before(), plan.after(), transaction).callEvent();
+            } catch (RuntimeException | LinkageError failure) {
+                debug.error("Economy: a listener failed on a balance change.", failure);
+            }
+        }
+        return now;
+    }
+
+    /**
+     * A change committed outside the batch: the batch, if it holds this
+     * currency, writes the balance as it is now rather than as it was before.
+     *
+     * <p>Called under the currency's lock, like {@link #written}.
+     */
+    void rebased(StoredCurrency currency, UUID player, BigDecimal now) {
+        Batch batch = batches.get(player);
+        if (batch == null) return;
+        synchronized (batch) {
+            if (batch.amounts.containsKey(currency)) batch.amounts.put(currency, now);
+        }
+    }
+
+    // ------------------------------------------------------------ exactly once
+
+    /** Whether a currency is one this plugin stores, so {@link #once(String, UUID, BigDecimal, boolean, Transaction, String)} applies to it. */
+    public static boolean stores(@NotNull String id) {
+        StoredEconomy economy = instance;
+        return economy != null && economy.currency(id) != null;
+    }
+
+    /**
+     * A deposit or withdrawal made exactly once per claim, on every server
+     * sharing the database; see {@link #once(StoredCurrency, UUID, BigDecimal, boolean, Transaction, String)}.
+     *
+     * @param claim its row in {@code exylia_economy_claims}
+     */
+    public static @NotNull CompletableFuture<EconomyResponse> once(@NotNull String id, @NotNull UUID player,
+                                                                   @NotNull BigDecimal amount, boolean deposit,
+                                                                   @NotNull Transaction transaction,
+                                                                   @NotNull String claim) {
+        StoredEconomy economy = instance;
+        StoredCurrency currency = economy == null ? null : economy.currency(id);
+        if (currency == null) return CompletableFuture.completedFuture(EconomyResponse.notAvailable());
+        return currency.once(player, amount, deposit, transaction, claim);
+    }
+
+    /**
+     * Makes a change once per claim.
+     *
+     * <p>For a player held here, in their chain: the claim, the balance at its
+     * next version and the ledger line commit together, and memory follows the
+     * commit. For anybody else: the claim and the pending row commit together,
+     * and the owner folds the row in as it does every other. A repeat finds the
+     * claim and answers {@link EconomyResponse#alreadyApplied}. A commit
+     * refused for any other reason (the balance moved on to another server) is
+     * tried again a second later, from the top, a few times.
+     *
+     * @param amount already scaled and checked against the ceiling
+     * @return completes off the server thread; failed when whether it landed is unknown
+     */
+    CompletableFuture<EconomyResponse> once(StoredCurrency currency, UUID player, BigDecimal amount, boolean deposit,
+                                            Transaction transaction, String claim) {
+        return once(currency, player, amount, deposit, transaction, claim, 0);
+    }
+
+    private CompletableFuture<EconomyResponse> once(StoredCurrency currency, UUID player, BigDecimal amount,
+                                                    boolean deposit, Transaction transaction, String claim,
+                                                    int attempt) {
+        CompletableFuture<EconomyResponse> tried;
+        if (!isHere(player)) {
+            tried = onceAway(currency, player, amount, deposit, transaction, claim);
+        } else {
+            CompletableFuture<EconomyResponse> answer = new CompletableFuture<>();
+            chain(player, () -> onceHere(currency, player, amount, deposit, transaction, claim)
+                    .handle((response, failure) -> {
+                        if (failure != null) answer.completeExceptionally(failure);
+                        else answer.complete(response);
+                        return null;
+                    }));
+            tried = answer;
+        }
+        // Waited out of the player's chain, so their other writes go ahead meanwhile.
+        return tried.thenCompose(response -> {
+            if (response != null) return CompletableFuture.completedFuture(response);
+            if (attempt + 1 >= ONCE_ATTEMPTS) {
+                return CompletableFuture.<EconomyResponse>failedFuture(new IllegalStateException("the change by "
+                        + claim + " was refused " + ONCE_ATTEMPTS + " times and nothing moved; ask again"));
+            }
+            return later(RETRY_TICKS).thenCompose(ignored ->
+                    once(currency, player, amount, deposit, transaction, claim, attempt + 1));
+        });
+    }
+
+    /** @return {@code null} when the commit was refused and the change is to be tried again */
+    private CompletableFuture<@Nullable EconomyResponse> onceHere(StoredCurrency currency, UUID player,
+                                                                  BigDecimal amount, boolean deposit,
+                                                                  Transaction transaction, String claim) {
+        StoredCurrency.Plan plan = currency.planOnce(player, amount, deposit);
+        if (plan == null) {
+            // Here but not read yet: a deposit waits in the queue, a withdrawal cannot know it is covered.
+            if (!deposit && isHere(player)) return CompletableFuture.completedFuture(EconomyResponse.failure(LOADING));
+            return onceAway(currency, player, amount, deposit, transaction, claim);
+        }
+        if (plan.refused() != null) return CompletableFuture.completedFuture(plan.refused());
+        return claimStep(claim).handle((step, unread) -> {
+            if (unread != null) {
+                currency.abandon(player, plan);
+                return CompletableFuture.<EconomyResponse>failedFuture(unread);
+            }
+            if (step == null) {
+                currency.abandon(player, plan);
+                return CompletableFuture.completedFuture(EconomyResponse.alreadyApplied(amount));
+            }
+            Atomic unit = database.atomic();
+            step.accept(unit);
+            BalanceRow written = withBalance(unit, currency, player, plan, transaction);
+            return commit(unit, written).handle((landed, unknown) -> {
+                if (unknown != null) {
+                    currency.abandon(player, plan);
+                    debug.error("Economy: could not tell whether the change by " + claim + " ("
+                            + plan.moved().toPlainString() + " " + currency.id() + " for " + player + ") landed;"
+                            + " asking again with the same receipt is safe (" + unknown + ").");
+                    return CompletableFuture.<EconomyResponse>failedFuture(unknown);
+                }
+                if (landed) {
+                    BigDecimal now = settled(currency, player, plan, transaction);
+                    return CompletableFuture.completedFuture(EconomyResponse.success(amount, now));
+                }
+                currency.abandon(player, plan);
+                return refusal(claim, amount).thenCompose(answer -> answer != null
+                        ? CompletableFuture.completedFuture(answer)
+                        : lostTo(currency, player, written, plan).thenApply(ignored -> (EconomyResponse) null));
+            }).thenCompose(outcome -> outcome);
+        }).thenCompose(outcome -> outcome);
+    }
+
+    /** @return {@code null} when the commit was refused and the change is to be tried again */
+    private CompletableFuture<@Nullable EconomyResponse> onceAway(StoredCurrency currency, UUID player,
+                                                                  BigDecimal amount, boolean deposit,
+                                                                  Transaction transaction, String claim) {
+        PendingRow row = new PendingRow(player, key(currency), deposit ? amount : amount.negate(), false,
+                transaction.reason(), transaction.initiator());
+        return claimStep(claim).thenCompose(step -> {
+            if (step == null) return CompletableFuture.completedFuture(EconomyResponse.alreadyApplied(amount));
+            Atomic unit = database.atomic();
+            step.accept(unit);
+            unit.insert(pending, row);
+            // A lost answer is told apart by the row's token: queued, or already taken by its owner.
+            return unit.commit().handle((landed, failure) -> failure == null
+                            ? CompletableFuture.completedFuture(landed) : queuedSure(row, 0))
+                    .thenCompose(outcome -> outcome)
+                    .thenCompose(landed -> {
+                        if (!landed) return refusal(claim, amount);
+                        offline.remove(BalanceRow.id(player, key(currency)));
+                        if (isHere(player)) chain(player, () -> claimPending(player));
+                        else if (channel != null) channel.publish(player.toString());
+                        return CompletableFuture.completedFuture(EconomyResponse.success(amount, BigDecimal.ZERO));
+                    });
+        });
+    }
+
+    /** Why a unit by receipt did not commit: "already applied" when the claim is held, {@code null} otherwise. */
+    private CompletableFuture<@Nullable EconomyResponse> refusal(String claim, BigDecimal amount) {
+        return claims.findFresh(claim).thenApply(found -> found.filter(row -> row.claimedAt() != 0L).isPresent()
+                ? EconomyResponse.alreadyApplied(amount) : null);
+    }
+
+    /**
+     * The claim step of a unit, or {@code null} when the claim is already held.
+     *
+     * <p>Created by the unit when missing, so of two units only one commits. A
+     * row left at zero by a claim that stopped halfway is held by nobody, and is
+     * stamped instead.
+     */
+    private CompletableFuture<@Nullable Consumer<Atomic>> claimStep(String claim) {
+        long now = System.currentTimeMillis();
+        return claims.findFresh(claim).thenApply(found -> {
+            if (found.isEmpty()) return unit -> unit.insert(claims, new ClaimRow(claim, now, 0L));
+            ClaimRow row = found.get();
+            if (row.claimedAt() != 0L) return null;
+            return unit -> unit.updateIf(claims, new ClaimRow(claim, now, row.expiresDay()), "claimedAt", 0L);
+        });
+    }
+
+    /** {@link #queued}, asked again every second while the database does not answer. */
+    private CompletableFuture<Boolean> queuedSure(PendingRow row, int attempt) {
+        return queued(row).handle((found, unread) -> {
+            if (unread == null) return CompletableFuture.completedFuture(found);
+            if (!Outages.is(unread) || stopping && attempt >= STOPPING_ATTEMPTS) {
+                return CompletableFuture.<Boolean>failedFuture(unread);
+            }
+            return later(RETRY_TICKS).thenCompose(ignored -> queuedSure(row, attempt + 1));
+        }).thenCompose(outcome -> outcome);
     }
 
     /** A message from another server: somebody's balance has something waiting. */

@@ -76,6 +76,32 @@ public final class StoredCurrency implements CurrencyProvider {
     record Written(long version, BigDecimal amount) {
     }
 
+    /** Withdrawals by receipt on their way to the database: not spendable meanwhile. */
+    private final Map<UUID, BigDecimal> held = new ConcurrentHashMap<>();
+
+    /** What committed for a player unloaded while it was on its way, for the release to write. */
+    private final Map<UUID, BigDecimal> late = new ConcurrentHashMap<>();
+
+    /**
+     * A change written together with the balance row, planned under the lock and
+     * settled into memory only once the database committed it.
+     *
+     * @param before  the balance in memory when planned
+     * @param after   what the row is written as: {@code before} plus {@code moved}
+     * @param version the version the row is compared against, and moves up from
+     * @param hold    what is held back from spending until it settles
+     * @param cut     what a queued deposit lost to the ceiling
+     * @param refused set instead of the rest when the change cannot be made
+     */
+    record Plan(BigDecimal before, BigDecimal after, BigDecimal moved, long version, BigDecimal hold,
+                BigDecimal cut, @Nullable EconomyResponse refused) {
+
+        static Plan refusing(EconomyResponse response) {
+            return new Plan(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, 0L, BigDecimal.ZERO, BigDecimal.ZERO,
+                    response);
+        }
+    }
+
     StoredCurrency(CurrencyFile.Stored settings, StoredEconomy economy) {
         this.settings = settings;
         this.economy = economy;
@@ -199,6 +225,12 @@ public final class StoredCurrency implements CurrencyProvider {
         written.remove(player);
     }
 
+    /** What committed for a player after they were unloaded, which their release adds; zero when nothing did. */
+    @NotNull BigDecimal takeLate(@NotNull UUID player) {
+        BigDecimal moved = late.remove(player);
+        return moved == null ? BigDecimal.ZERO : moved;
+    }
+
     /** Every player held here right now. */
     Set<UUID> loadedPlayers() {
         return Set.copyOf(loaded.keySet());
@@ -299,8 +331,9 @@ public final class StoredCurrency implements CurrencyProvider {
                 economy.queue(this, player, scaled.negate(), false, transaction);
                 return EconomyResponse.success(scaled, BigDecimal.ZERO);
             }
-            if (current.compareTo(scaled) < 0) {
-                return EconomyResponse.insufficientFunds(scaled, current);
+            BigDecimal spendable = current.subtract(held.getOrDefault(player, BigDecimal.ZERO));
+            if (spendable.compareTo(scaled) < 0) {
+                return EconomyResponse.insufficientFunds(scaled, spendable);
             }
             BigDecimal after = current.subtract(scaled);
             apply(player, after, scaled.negate(), transaction);
@@ -330,32 +363,122 @@ public final class StoredCurrency implements CurrencyProvider {
         }
     }
 
+    @Override
+    public @NotNull CompletableFuture<EconomyResponse> depositOnce(@NotNull UUID player, @NotNull BigDecimal amount,
+                                                                    @NotNull Transaction transaction,
+                                                                    @NotNull String receipt) {
+        return once(player, amount, true, transaction, StoredEconomy.RECEIPT + receipt);
+    }
+
+    @Override
+    public @NotNull CompletableFuture<EconomyResponse> withdrawOnce(@NotNull UUID player, @NotNull BigDecimal amount,
+                                                                     @NotNull Transaction transaction,
+                                                                     @NotNull String receipt) {
+        return once(player, amount, false, transaction, StoredEconomy.RECEIPT + receipt);
+    }
+
     /**
-     * Folds a queued change into a loaded balance.
+     * A deposit or withdrawal made once per claim, with the same refusals as the plain ones.
      *
-     * <p>Clamped, because it was already promised; whatever a deposit loses
-     * to the ceiling is handed to {@link StoredEconomy#overflowed}, never
-     * simply dropped.
-     *
-     * @return whether the player was still held here; {@code false} leaves the change to the caller
+     * @param claim the row in {@code exylia_economy_claims} that remembers it was made
      */
-    boolean applyPending(@NotNull UUID player, @NotNull PendingRow pending) {
-        BigDecimal cut;
-        synchronized (this) {
-            BigDecimal current = loaded.get(player);
-            if (current == null) return false;
-            BigDecimal wanted = pending.absolute() ? pending.amount() : current.add(pending.amount());
-            BigDecimal after = clamp(wanted);
-            BigDecimal moved = after.subtract(current);
-            UUID initiator = pending.initiator() == null ? null : UUID.fromString(pending.initiator());
-            apply(player, after, moved, new Transaction(pending.reason() == null ? "api" : pending.reason(), initiator));
-            // Only what the ceiling took from a deposit: a withdrawal floored at zero takes nobody's money,
-            // and a set says what the balance is, not what anybody paid.
-            cut = !pending.absolute() && pending.amount().signum() > 0
-                    ? info().scale(wanted).subtract(after).max(BigDecimal.ZERO).min(pending.amount()) : BigDecimal.ZERO;
+    @NotNull CompletableFuture<EconomyResponse> once(@NotNull UUID player, @NotNull BigDecimal amount, boolean deposit,
+                                                     @NotNull Transaction transaction, @NotNull String claim) {
+        BigDecimal scaled = info().scale(amount);
+        if (scaled.signum() <= 0) return CompletableFuture.completedFuture(EconomyResponse.invalidAmount());
+        if (deposit) {
+            BigDecimal ceiling = ceiling();
+            if (scaled.compareTo(ceiling) > 0
+                    || !isLoaded(player) && economy.snapshot(this, player).add(scaled).compareTo(ceiling) > 0) {
+                return CompletableFuture.completedFuture(overCeiling(ceiling));
+            }
+        } else if (scaled.compareTo(LIMIT) > 0) {
+            return CompletableFuture.completedFuture(EconomyResponse.insufficientFunds(scaled,
+                    loaded.getOrDefault(player, BigDecimal.ZERO)));
         }
-        if (cut.signum() > 0) economy.overflowed(this, player, pending, cut);
-        return true;
+        return economy.once(this, player, scaled, deposit, transaction, claim);
+    }
+
+    /**
+     * Plans a queued change on a loaded balance; {@code null} when it is not held here.
+     *
+     * <p>Clamped, because it was already promised; whatever a deposit loses to
+     * the ceiling is the plan's cut, handed to {@link StoredEconomy#overflowed}
+     * once it committed, never simply dropped.
+     */
+    synchronized @Nullable Plan planPending(@NotNull UUID player, @NotNull PendingRow pending) {
+        BigDecimal current = loaded.get(player);
+        Written row = written.get(player);
+        if (current == null || row == null) return null;
+        BigDecimal wanted = pending.absolute() ? pending.amount() : current.add(pending.amount());
+        BigDecimal after = clamp(wanted);
+        // Only what the ceiling took from a deposit: a withdrawal floored at zero takes nobody's money,
+        // and a set says what the balance is, not what anybody paid.
+        BigDecimal cut = !pending.absolute() && pending.amount().signum() > 0
+                ? info().scale(wanted).subtract(after).max(BigDecimal.ZERO).min(pending.amount()) : BigDecimal.ZERO;
+        return new Plan(current, after, after.subtract(current), row.version(), BigDecimal.ZERO, cut, null);
+    }
+
+    /**
+     * Plans a change by receipt on a loaded balance; {@code null} when it is not held here.
+     *
+     * <p>A withdrawal is held back from spending until it settles or is
+     * abandoned, so the balance cannot be spent twice while it is on its way.
+     */
+    synchronized @Nullable Plan planOnce(@NotNull UUID player, @NotNull BigDecimal amount, boolean deposit) {
+        BigDecimal current = loaded.get(player);
+        Written row = written.get(player);
+        if (current == null || row == null) return null;
+        if (deposit) {
+            BigDecimal ceiling = ceiling();
+            BigDecimal after = current.add(amount);
+            if (after.compareTo(ceiling) > 0) {
+                return Plan.refusing(current.compareTo(ceiling) >= 0
+                        ? EconomyResponse.failure(Values.of("amount", info().format(ceiling))
+                                .apply(EconomyMessages.get().atCeiling()))
+                        : overCeiling(ceiling));
+            }
+            return new Plan(current, after, amount, row.version(), BigDecimal.ZERO, BigDecimal.ZERO, null);
+        }
+        BigDecimal spendable = current.subtract(held.getOrDefault(player, BigDecimal.ZERO));
+        if (spendable.compareTo(amount) < 0) return Plan.refusing(EconomyResponse.insufficientFunds(amount, spendable));
+        held.merge(player, amount, BigDecimal::add);
+        return new Plan(current, current.subtract(amount), amount.negate(), row.version(), amount, BigDecimal.ZERO, null);
+    }
+
+    /**
+     * Folds a committed plan into memory: the row is at the next version, and
+     * the balance moves by what the plan moved, on top of whatever changed here
+     * while it was on its way.
+     *
+     * @return the balance in memory now
+     */
+    synchronized @NotNull BigDecimal settle(@NotNull UUID player, @NotNull Plan plan) {
+        unhold(player, plan);
+        written.put(player, new Written(plan.version() + 1, plan.after()));
+        BigDecimal now = loaded.get(player);
+        if (now == null) {
+            // Unloaded while it was committing: their release, queued behind it, adds it.
+            late.merge(player, plan.moved(), BigDecimal::add);
+            return plan.after();
+        }
+        BigDecimal next = now.add(plan.moved()).max(BigDecimal.ZERO);
+        loaded.put(player, next);
+        economy.rebased(this, player, next);
+        return next;
+    }
+
+    /** A plan that did not commit: nothing in memory changes but what it held back. */
+    synchronized void abandon(@NotNull UUID player, @NotNull Plan plan) {
+        unhold(player, plan);
+    }
+
+    private void unhold(UUID player, Plan plan) {
+        if (plan.hold().signum() == 0) return;
+        held.computeIfPresent(player, (id, amount) -> {
+            BigDecimal rest = amount.subtract(plan.hold());
+            return rest.signum() <= 0 ? null : rest;
+        });
     }
 
     /** Writes a new balance to memory, then hands it to the player's write chain. */

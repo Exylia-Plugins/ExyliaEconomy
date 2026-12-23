@@ -366,7 +366,10 @@ class MoneySafetyTest {
         economy.currency("q3").deposit(away, new BigDecimal("40"), Transaction.of("pay"));
         TestServer.await("the change is queued", WAIT, () -> pending(away).size() == 1);
         PendingRow row = pending(away).get(0);
-        assertTrue((Boolean) ((CompletableFuture<?>) TestServer.call(economy, "takePending", row)).join());
+        // Taken the way its owner takes it: deleted with its token marked, in one commit.
+        assertTrue(Databases.of(plugin).atomic().delete(Databases.of(plugin).repository(PendingRow.class), row)
+                .save(Databases.of(plugin).repository(net.exylia.exyliaEconomy.database.TakenRow.class),
+                        new net.exylia.exyliaEconomy.database.TakenRow(row.token())).commit().join());
         Thread.sleep(2_500L);
 
         assertTrue(pending(away).isEmpty(), "the retry queued a change that was already taken");

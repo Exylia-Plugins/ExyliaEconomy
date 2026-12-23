@@ -47,7 +47,7 @@ Optional: Vault, PlaceholderAPI, ExyliaAnalytics.
 | `/economyadmin rollback <player> <window\|#id> [currency] [confirm]` | `exyliaeconomy.admin` | Revert a player's movements in a window (`1h`, `2d`) or one ledger line (`#42`), after a confirmation showing the net change |
 | `/economyadmin reload` | `exyliaeconomy.admin` | Reload files, menus and currencies |
 
-**Store deliveries (Tebex and similar).** A store retries a command after a timeout or a restart, so add the order id: `give` and `take` with `--id <order>` apply at most once per order, on every server sharing the database. A repeat says "already applied" and changes nothing. The id goes into the ledger reason as `store:<order>` (history, `/economyadmin log`, the balance change event and analytics show it). Ids are up to 48 letters, digits and `- _ . :`, case-insensitive. Each order is claimed per action and currency, so one package may give coins and gems under the same id, and a refund (`take`) under it is its own. The order is claimed in `exylia_economy_claims` before the money moves; a change the currency refuses gives the claim back so the next retry pays, and a crash in between leaves the order unpaid rather than paid twice (give it again without `--id`). `/eco`, `/economy` and `/<currency>` accept the flag too.
+**Store deliveries (Tebex and similar).** A store retries a command after a timeout or a restart, so add the order id: `give` and `take` with `--id <order>` apply exactly once per order, on every server sharing the database. A repeat says "already applied" and changes nothing. The id goes into the ledger reason as `store:<order>` (history, `/economyadmin log`, the balance change event and analytics show it). Ids are up to 48 letters, digits and `- _ . :`, case-insensitive. Each order is claimed per action and currency, so one package may give coins and gems under the same id, and a refund (`take`) under it is its own. For a stored currency the order's claim in `exylia_economy_claims` commits in one transaction with the money: the balance and its ledger line for a player on this server, or the queued change for a player on another server or offline. So a crash at any point leaves the order either paid once or not paid and not claimed, and the store's next retry pays it; if the database's answer is lost the command says so and running it again is safe. A currency of another plugin (Vault, PlayerPoints, items) cannot share that transaction: there the order is claimed first and given back when the currency refuses, and a crash in between leaves it unpaid rather than paid twice (give it again without `--id`). `/eco`, `/economy` and `/<currency>` accept the flag too.
 
 ```
 eco give {username} 500 credits --id {transaction}
@@ -130,6 +130,19 @@ for (String id : Economy.ordered()) {
 ```
 
 `Economy.kind(id)` says whether a currency is stored, an item, experience or another plugin's. Every change to a stored balance fires `BalanceChangeEvent`, once, on the server that wrote it, with its `Transaction`.
+
+**Exactly once, by receipt.** For a grant that may be asked again (a store delivery, a reward replayed after a crash), pass a permanent receipt id. The change and its receipt commit together, so a repeat moves nothing and answers "already applied", for a player on this server, on another server or offline:
+
+```java
+Economy.of("gems").depositOnce(uuid, new BigDecimal("50"), Transaction.of("myplugin:reward"), "myplugin:reward:" + rewardId)
+        .thenAccept(response -> {
+            if (response.isSuccess()) { /* paid now */ }
+            else if (response.isAlreadyApplied()) { /* paid before, nothing moved */ }
+            else { /* refused (ceiling, funds), or the database's answer was lost: asking again is safe */ }
+        });
+```
+
+`withdrawOnce` is the same for a charge. Both complete off the server thread; receipts are up to 128 characters and are kept for good in `exylia_economy_claims` (`receipt|<id>`), so never reuse one for a different change. A currency that cannot keep receipts (another plugin's) refuses with nothing moved. The balance change event fires once, on the server where the change lands.
 
 ### Developer API
 
