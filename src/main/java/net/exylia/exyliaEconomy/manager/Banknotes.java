@@ -109,7 +109,7 @@ public final class Banknotes {
     private CompletableFuture<Boolean> release(BanknoteRow note, long stamp, int attempt) {
         return rows.updateIf(note, "redeemedAt", stamp).handle((done, failure) -> {
             if (failure == null) return CompletableFuture.completedFuture(true);
-            return rows.find(note.id()).handle((found, unread) -> {
+            return rows.findFresh(note.id()).handle((found, unread) -> {
                 if (unread == null && found.map(row -> row.redeemedAt() != stamp).orElse(true)) {
                     return CompletableFuture.completedFuture(true);
                 }
@@ -124,14 +124,28 @@ public final class Banknotes {
 
     /**
      * The compare-and-set, made sure of: a claim that reported failure may have committed, so the
-     * row is read back and this very claim found there is a win.
+     * row is read back, past every cache, and this very claim found there is a win.
      */
     private CompletableFuture<Boolean> claim(BanknoteRow claimed) {
         return rows.updateIf(claimed, "redeemedAt", 0L).handle((won, failure) -> failure == null
                         ? CompletableFuture.completedFuture(Boolean.TRUE.equals(won))
-                        : rows.find(claimed.id()).thenApply(now -> now.filter(row ->
-                                row.redeemedAt() == claimed.redeemedAt()
-                                        && claimed.redeemedBy().equals(row.redeemedBy())).isPresent()))
+                        : landed(claimed, 0))
                 .thenCompose(answer -> answer);
+    }
+
+    /** Asked again a few times through an outage: a claim that landed and is not seen is a note worth nothing. */
+    private CompletableFuture<Boolean> landed(BanknoteRow claimed, int attempt) {
+        return rows.findFresh(claimed.id()).handle((now, unread) -> {
+            if (unread == null) {
+                return CompletableFuture.completedFuture(now.filter(row -> row.redeemedAt() == claimed.redeemedAt()
+                        && claimed.redeemedBy().equals(row.redeemedBy())).isPresent());
+            }
+            if (attempt + 1 >= RELEASE_ATTEMPTS || !Outages.is(unread)) {
+                return CompletableFuture.<Boolean>failedFuture(unread);
+            }
+            return CompletableFuture.runAsync(() -> { },
+                            CompletableFuture.delayedExecutor(RELEASE_RETRY_MILLIS, TimeUnit.MILLISECONDS))
+                    .thenCompose(ignored -> landed(claimed, attempt + 1));
+        }).thenCompose(answer -> answer);
     }
 }

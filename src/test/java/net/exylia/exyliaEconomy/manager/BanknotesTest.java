@@ -146,4 +146,18 @@ class BanknotesTest {
         assertEquals(Banknotes.Outcome.ALREADY_REDEEMED,
                 notes.redeem(note.id(), UUID.randomUUID(), BanknotesTest::paid).join().outcome());
     }
+
+    @Test
+    @DisplayName("a claim that landed without an answer pays, even when the first look for it fails too")
+    void unansweredClaimIsFound() throws Exception {
+        Banknotes notes = new Banknotes(first);
+        BanknoteRow note = note();
+        notes.issue(note).join();
+        Repository<BanknoteRow> real = TestServer.get(notes, "rows");
+        Repository<BanknoteRow> blind = FlakyRepository.failing(real, "findFresh", false, new AtomicInteger(1));
+        TestServer.set(notes, "rows", FlakyRepository.failing(blind, "updateIf", true, new AtomicInteger(1)));
+
+        assertEquals(Banknotes.Outcome.PAID, notes.redeem(note.id(), UUID.randomUUID(), BanknotesTest::paid)
+                .join().outcome(), "the note is marked redeemed and nobody was paid");
+    }
 }

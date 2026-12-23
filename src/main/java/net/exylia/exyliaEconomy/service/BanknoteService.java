@@ -173,10 +173,9 @@ public final class BanknoteService implements Listener {
         return stack;
     }
 
-    private static void give(Player player, ItemStack item) {
-        for (ItemStack left : player.getInventory().addItem(item).values()) {
-            player.getWorld().dropItemNaturally(player.getLocation(), left);
-        }
+    /** A note handed back: into the inventory, or kept for them when it is full or they have left. */
+    private static void giveBack(UUID player, ItemStack item) {
+        ExyliaEconomy.getInstance().getRewards().deliver(player, item);
     }
 
     // --------------------------------------------------------------- guards
@@ -275,7 +274,7 @@ public final class BanknoteService implements Listener {
         }).whenComplete((done, failure) -> ExyliaEconomy.getInstance().getTasks().runAtEntity(player, () -> {
             if (failure != null) {
                 ExyliaEconomy.getInstance().getDebug().error("Economy: could not redeem banknote " + id + ".", failure);
-                give(player, one);
+                giveBack(uuid, one);
                 ExyliaEconomy.getInstance().getMessages().send(player, text().noteFailed());
                 return;
             }
@@ -284,17 +283,17 @@ public final class BanknoteService implements Listener {
                         .put("amount", Economy.info(done.note().currency()).format(done.note().amount())));
                 case REFUSED, STUCK -> {
                     // A stuck note comes back too: once an admin clears its claim, it redeems again.
-                    give(player, one);
+                    giveBack(uuid, one);
                     EconomyActions.refused(player, done.credit(), Economy.info(done.note().currency()));
                 }
                 default -> ExyliaEconomy.getInstance().getMessages().send(player, text().noteInvalid());
             }
         }, () -> {
-            // ponytail: they left before the answer; a refused or failed note is logged rather than queued back.
+            // They left before the answer: the note waits for their next join, like any reward.
             if (failure != null || done.outcome() == Banknotes.Outcome.REFUSED || done.outcome() == Banknotes.Outcome.STUCK) {
-                ExyliaEconomy.getInstance().getDebug().error("Economy: banknote " + id + " of " + uuid
-                        + " was not redeemed and its holder left before the item could be handed back. It is still"
-                        + " unredeemed in exylia_banknotes: pay its amount by hand and mark the row redeemed.");
+                ExyliaEconomy.getInstance().getDebug().warn("Economy: banknote " + id + " of " + uuid
+                        + " was not redeemed and its holder left; the note is handed back on their next join.");
+                giveBack(uuid, one);
             }
         }));
         return true;
