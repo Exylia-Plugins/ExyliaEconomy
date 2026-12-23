@@ -343,6 +343,7 @@ public final class VaultBridge {
             if (player == null) return EconomyResponse.failure("Unknown player.");
             BigDecimal money = money(currency.info(), amount);
             if (money == null) return EconomyResponse.invalidAmount();
+            if (amount == 0D) return nothing(currency, player);
             return Economy.of(currency.id()).deposit(player, money, caller());
         }
 
@@ -353,12 +354,18 @@ public final class VaultBridge {
          */
         private EconomyResponse withdraw(StoredCurrency currency, @Nullable UUID player, double amount) {
             if (player == null) return EconomyResponse.failure("Unknown player.");
+            if (amount == 0D) return nothing(currency, player);
             if (!currency.isLoaded(player)) {
                 return EconomyResponse.failure("Only the balance of a player on this server can be charged.");
             }
             BigDecimal money = money(currency.info(), amount);
             if (money == null) return EconomyResponse.invalidAmount();
             return Economy.of(currency.id()).withdraw(player, money, caller());
+        }
+
+        /** A free price is paid: Vault plugins charge 0 and read a failure as "cannot afford it". */
+        private EconomyResponse nothing(StoredCurrency currency, UUID player) {
+            return EconomyResponse.success(BigDecimal.ZERO, currency.balance(player));
         }
 
         /**
