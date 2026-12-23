@@ -64,6 +64,8 @@ public final class LedgerTools {
     // ponytail: a window holding more movements than this reverts the newest ones only; page further if that matters.
     private static final int ROLLBACK_DEPTH = 500;
     private static final int EXPORT_PAGE = 1_000;
+    /** An export of more days than this reads the table once instead of once per day. */
+    private static final int MAX_EXPORT_DAYS = 1_000;
     private static final DateTimeFormatter FILE_STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
     /** A rollback waiting for its confirmation, per sender: exactly the lines that were shown. */
@@ -187,7 +189,7 @@ public final class LedgerTools {
                 + LocalDateTime.now().format(FILE_STAMP) + ".csv";
         Path file = plugin().getDataFolder().toPath().resolve("exports").resolve(name);
         ExyliaEconomy.getInstance().getMessages().send(sender, text().exportStarted());
-        CompletableFuture<List<LedgerRow>> read = days > 0 ? readDays(days) : readAll(0, new ArrayList<>());
+        CompletableFuture<List<LedgerRow>> read = days > 0 && days <= MAX_EXPORT_DAYS ? readDays(days) : readAll(0, new ArrayList<>());
         read.thenApply(rows -> {
             List<LedgerRow> kept = rows.stream().filter(wanted).toList();
             try {

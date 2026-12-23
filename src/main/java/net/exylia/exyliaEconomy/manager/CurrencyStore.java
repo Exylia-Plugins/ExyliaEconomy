@@ -114,7 +114,8 @@ public final class CurrencyStore {
     /** Reads the tables again without waiting: a reload, or another server's edit. */
     @NotNull CompletableFuture<CurrencyFile.Contents> fetch() {
         CompletableFuture<List<CurrencyRow>> found = rows.findAll();
-        CompletableFuture<Optional<EconomySettingsRow>> stored = settingsRows.find(EconomySettingsRow.GLOBAL);
+        // Past every cache: another server's edit may be announced before its row's invalidation lands here.
+        CompletableFuture<Optional<EconomySettingsRow>> stored = settingsRows.findFresh(EconomySettingsRow.GLOBAL);
         return found.thenCombine(stored, (list, global) -> {
             remember(list, global.orElse(null));
             return contents();
