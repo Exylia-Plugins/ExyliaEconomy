@@ -1,0 +1,86 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# Utseendet til én valuta: navn, beløp, ikon og plass i lister.
+
+title: "{primary}&lGENERELT {letters_black}» {highlight}%currency_id%"
+size: 27
+type: SIMPLE
+refresh:
+  mode: ON_CLICK
+  click_delay: 4
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  icon:
+    slot: 12
+    material: "%currency_icon%"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Ikon</gradient>"
+    lore:
+      - "{letters_black}Valutainnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Slik tegner lommebøker og lister den."
+      - ""
+      - "{primary}{icon:click} Klikk for å velge et"
+    actions:
+      - "exyliaeconomy:currency_admin_icon %currency_id%"
+
+  appearance:
+    slot: 13
+    material: "NAME_TAG"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Utseende</gradient>"
+    lore:
+      - "{letters_black}Valutainnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvordan hvert beløp skrives."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:tag} {letters}Navn{letters_black}: {letters}%currency_name%"
+      - "  {letters_black}· {info}{icon:tag} {letters}Flertall{letters_black}: {letters}%currency_plural%"
+      - "  {letters_black}· {info}{icon:tag} {letters}Symbol{letters_black}: {letters}%currency_symbol%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Desimaler{letters_black}: {info}%currency_decimals%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Ser slik ut{letters_black}: {letters}%currency_preview%"
+      - "  {letters_black}· {info}{icon:eye} {letters}Kort{letters_black}: {letters}%currency_preview_compact%"
+      - ""
+      - "{primary}{icon:click} Klikk for å redigere"
+    actions:
+      - "exyliaeconomy:currency_admin_appearance %currency_id%"
+
+  sort-order:
+    slot: 14
+    material: "HOPPER"
+    name: "{letters}Valuta {letters_black}▸ <gradient:{primary}:{secondary_light}>Rekkefølge</gradient>"
+    lore:
+      - "{letters_black}Valutainnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Lavest vises først i lister."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:iron} {letters}Nå{letters_black}: {info}%currency_sort_order%"
+      - ""
+      - "{primary}{icon:click} Klikk for å angi den"
+    actions:
+      - "exyliaeconomy:currency_admin_sort %currency_id%"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0="
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>Valuta</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliaeconomy:currency_admin_page %currency_id% hub"

@@ -92,7 +92,7 @@ Everything is edited in game with `/economyadmin` and stored in the database, so
 
 | Where | Setting | |
 | --- | --- | --- |
-| Settings | Language | `default` follows ExyliaLib, or `en`, `de`, `es`, `fr`, `it`, `pl`, `pt`, `ru`, `tr`; applies at once |
+| Settings | Language | `default` follows ExyliaLib, or `en`, `de`, `es`, `fr`, `it`, `pl`, `pt`, `ru`, `tr`, `nb`; applies at once |
 | Settings | Debug | Explain in the console what the plugin does |
 | Settings | Offline pay notice | On join, tell a player what they were paid while they were offline (a player online on another server of the network gets no notice): one line per currency, with the payer's name or how many paid |
 | Currency | Pay confirmation | The amount above which `/pay` asks for a confirmation; `0` never asks |

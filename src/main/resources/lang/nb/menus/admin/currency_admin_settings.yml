@@ -1,0 +1,191 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# Økonomiens brytere som ikke hører til én bestemt valuta.
+
+title: "{primary}&lØKONOMIINNSTILLINGER"
+size: 36
+type: SIMPLE
+refresh:
+  mode: ON_CLICK
+  click_delay: 4
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  experience-levels:
+    slot: 11
+    material: "%experience_levels_material%"
+    name: "{letters}Økonomi {letters_black}▸ <gradient:{primary}:{secondary_light}>Erfaringsnivåer</gradient>"
+    lore:
+      - "{letters_black}Økonomiinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Gjør xp_levels til en valuta"
+      - " {letters}butikker kan prise i."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Nå{letters_black}: %experience_levels_status%"
+      - ""
+      - "{primary}{icon:click} Klikk for å veksle"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle experience_levels"
+
+  experience-points:
+    slot: 12
+    material: "%experience_points_material%"
+    name: "{letters}Økonomi {letters_black}▸ <gradient:{primary}:{secondary_light}>Erfaringspoeng</gradient>"
+    lore:
+      - "{letters_black}Økonomiinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Gjør xp_points til en valuta"
+      - " {letters}butikker kan prise i."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Nå{letters_black}: %experience_points_status%"
+      - ""
+      - "{primary}{icon:click} Klikk for å veksle"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle experience_points"
+
+  vault-provide:
+    slot: 14
+    material: "GOLD_BLOCK"
+    name: "{letters}Økonomi {letters_black}▸ <gradient:{primary}:{secondary_light}>Vault-økonomi</gradient>"
+    lore:
+      - "{letters_black}Økonomiinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Den lagrede valutaen Vault"
+      - " {letters}leverer. Velg den i"
+      - " {letters}den valutaens skjerm."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {highlight}{icon:tag} {letters}Publisert{letters_black}: {highlight}%vault_provide%"
+
+  vault-force:
+    slot: 15
+    material: "%vault_force_material%"
+    name: "{letters}Økonomi {letters_black}▸ <gradient:{primary}:{secondary_light}>Vault øverst</gradient>"
+    lore:
+      - "{letters_black}Økonomiinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Leverer Vault selv når en annen"
+      - " {letters}økonomiplugin er installert."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Nå{letters_black}: %vault_force_status%"
+      - ""
+      - "{primary}{icon:click} Klikk for å veksle"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle vault_force"
+
+  ledger:
+    slot: 20
+    material: "%ledger_material%"
+    name: "{letters}Økonomi {letters_black}▸ <gradient:{primary}:{secondary_light}>Logg</gradient>"
+    lore:
+      - "{letters_black}Økonomiinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Skriver ned hver lagret"
+      - " {letters}operasjon til historikken."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Nå{letters_black}: %ledger_status%"
+      - ""
+      - "{primary}{icon:click} Klikk for å veksle"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle ledger"
+
+  ledger-days:
+    slot: 21
+    material: "CLOCK"
+    name: "{letters}Økonomi {letters_black}▸ <gradient:{primary}:{secondary_light}>Lagringstid for logg</gradient>"
+    lore:
+      - "{letters_black}Økonomiinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Eldre linjer slettes hver time."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Beholdes i{letters_black}: {info}%ledger_days%"
+      - ""
+      - "{primary}{icon:click} Klikk for å endre"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle ledger_days"
+
+  offline-pay-notice:
+    slot: 22
+    material: "%offline_pay_notice_material%"
+    name: "{letters}Økonomi {letters_black}▸ <gradient:{primary}:{secondary_light}>Varsel om betalinger</gradient>"
+    lore:
+      - "{letters_black}Økonomiinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Forteller spillere ved innlogging"
+      - " {letters}hva de fikk mens de var borte."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Nå{letters_black}: %offline_pay_notice_status%"
+      - ""
+      - "{primary}{icon:click} Klikk for å veksle"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle offline_pay_notice"
+
+  language:
+    slot: 23
+    material: "WRITABLE_BOOK"
+    name: "{letters}Økonomi {letters_black}▸ <gradient:{primary}:{secondary_light}>Språk</gradient>"
+    lore:
+      - "{letters_black}Økonomiinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Standard følger"
+      - " {letters}språket i ExyliaLib."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {highlight}{icon:tag} {letters}Nå{letters_black}: {highlight}%language%"
+      - ""
+      - "{primary}{icon:click} Klikk for å endre"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle language"
+
+  debug:
+    slot: 24
+    material: "%debug_material%"
+    name: "{letters}Økonomi {letters_black}▸ <gradient:{primary}:{secondary_light}>Debug</gradient>"
+    lore:
+      - "{letters_black}Økonomiinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Forklarer i konsollen"
+      - " {letters}hva pluginen gjør."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Nå{letters_black}: %debug_status%"
+      - ""
+      - "{primary}{icon:click} Klikk for å veksle"
+    actions:
+      - "exyliaeconomy:currency_admin_settings_toggle debug"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0="
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>Valutaer</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliaeconomy:currency_admin_open_list"

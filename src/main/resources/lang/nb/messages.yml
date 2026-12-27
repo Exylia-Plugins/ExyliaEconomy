@@ -1,0 +1,221 @@
+prefix: '{primary}&lØKONOMI {letters_black}•<reset>'
+balance: '%prefix% {letters}Din {highlight}%currency%{letters}: {success}%amount%'
+balance-other: '%prefix% {highlight}%currency% {letters}til {highlight}%player%{letters}: {success}%amount%'
+paid: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2;hud:paid]%prefix% {success}Du betalte {highlight}%amount% {success}til {highlight}%player%{success}.'
+received: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4;hud:earned]%prefix% {highlight}%player% {success}betalte deg {highlight}%amount%{success}.'
+pay-self: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Du kan ikke betale deg selv.'
+pay-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}kan ikke sendes til andre spillere.'
+pay-minimum: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Det minste du kan sende er {highlight}%amount%{error}.'
+not-enough: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Du mangler {highlight}%amount% {error}av {highlight}%currency%{error}.'
+invalid-amount: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Det er ikke et beløp. Prøv {highlight}100{error}, {highlight}2.5k {error}eller {highlight}1m{error}.'
+no-currency: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Det finnes ingen valuta som heter {highlight}%currency%{error}.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Du kan ikke bruke {highlight}%currency%{error}.'
+not-available: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}er ikke tilgjengelig nå.'
+given: '%prefix% {success}Du ga {highlight}%amount% {success}til {highlight}%player%{success}. {letters_black}Nå: %balance%'
+given-notify: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4;hud:earned]%prefix% {success}Du fikk {highlight}%amount%{success}.'
+taken: '%prefix% {warning}Du tok {highlight}%amount% {warning}fra {highlight}%player%{warning}. {letters_black}Nå: %balance%'
+taken-notify: '[sound:BLOCK_NOTE_BLOCK_BASS|1.0|0.8]%prefix% {warning}{highlight}%amount% {warning}ble tatt fra deg.'
+set: '%prefix% {success}{highlight}%currency% {success}til {highlight}%player% {success}er nå {highlight}%amount%{success}.'
+reset: '%prefix% {warning}{highlight}%currency% {warning}til {highlight}%player% {warning}er nullstilt.'
+queued: '%prefix% {letters}%amount% {letters}satt i kø til {highlight}%player%{letters}. {letters_black}Ikke pålogget; mottar det ved neste innlogging.'
+top-header: '{primary}&lTOPPLISTE {highlight}%currency% {muted}side %page%'
+top-line: ' {letters_black}#%position% {highlight}%player% {letters_black}» {success}%amount%'
+top-empty: ' {letters_black}Ingen har noe ennå.'
+history-header: '{primary}&lHISTORIKK {highlight}%currency% {letters_black}· {letters}%player%'
+history-line: ' {letters_black}%date% %delta% {letters_black}» {info}%reason% {letters_black}(%balance%)'
+history-empty: ' {letters_black}Ingenting ennå.'
+exchanged: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Du vekslet {highlight}%from% {success}til {highlight}%to%{success}.'
+exchange-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}%reason%'
+wallet-header: '{primary}&lLOMMEBOK {letters_black}· {letters}%player%'
+wallet-line: ' {letters_black}▎ {letters}%currency% {letters_black}» {success}%amount%'
+currencies-header: '{primary}&lVALUTAER'
+currencies-line: ' {letters_black}▎ {highlight}%id% {letters_black}» {letters}%currency% {letters_black}(%kind%)'
+import-started: '%prefix% {letters}Importerer saldoer fra {highlight}%from% {letters}til {highlight}%currency%{letters}…'
+import-done: '%prefix% {success}Importerte {highlight}%count% {success}saldoer til {highlight}%currency%{success}.'
+usage: '%prefix% {letters}Bruk{letters_black}: {highlight}/%command% {letters_black}[pay <player> <amount> | top | history | exchange <amount> <to>]'
+currency-created: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.0]%prefix% {success}Valutaen {highlight}%id% {success}er opprettet.'
+currency-deleted: '%prefix% {warning}Valutaen {highlight}%id% {warning}er slettet.'
+currency-saved: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Valutaen {highlight}%id% {success}er lagret.'
+currency-not-found: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Fant ikke valutaen {highlight}%id%{error}.'
+currency-exists: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Valutaen {highlight}%id% {error}finnes allerede.'
+currency-invalid-id: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}er ikke en gyldig valuta-ID. Bruk små bokstaver, tall og understrek, maks 32.'
+currency-invalid-rates: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Kunne ikke lese kursene: {highlight}%reason%{error}. Skriv dem som {highlight}shards=0.01, gems=2{error}.'
+still-loading: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {warning}Saldoen din lastes fortsatt. Prøv igjen om litt.'
+import-already: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Saldoene fra {highlight}%from% {error}er allerede importert til {highlight}%currency%{error}. Legg til {highlight}again {error}i kommandoen for å importere spillerne som mangler.'
+import-same: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%from% {error}og {highlight}%currency% {error}er samme valuta, så det er ingenting å importere.'
+reasons:
+  api: Plugin
+  vault: Plugin
+  pay: Betaling
+  pay:tax: Overføringsskatt
+  pay:tax-refund: Skatterefusjon
+  shop: Butikk
+  shop:buy: Kjøp i butikken
+  shop:sell: Salg i butikken
+  worth: Verdi
+  worth:sell: Salg til verdi
+  sell: Salg
+  sell:command: Solgt med /sell
+  sell:wand: Salgsstav
+  sell:autosell: Autosalg
+  bazaar: Basar
+  market: Marked
+  market:buy: Kjøp på markedet
+  market:sale: Salg på markedet
+  market:fee: Markedsgebyr
+  auctions: Auksjoner
+  auctions:bid: Bud på auksjon
+  auctions:sale: Auksjonssalg
+  orders: Bestillinger
+  trade: Byttehandel
+  exchange: Veksling
+  admin: Stab
+  import: Import
+  note: Seddel
+  note:withdraw: Seddel utstedt
+  note:redeem: Seddel innløst
+  interest: Renter
+  rollback: Tilbakerulling
+  store: Butikk
+kinds:
+  stored: Servervaluta
+  item: Gjenstand
+  experience: Erfaring
+  external: Annen plugin
+  unknown: Ukjent
+exchange-not-allowed: Denne valutaen kan ikke veksles.
+exchange-no-rate: Ingen kurs fra %from% til %to%.
+exchange-over-ceiling: Du ville gått over maksgrensen for %currency%.
+at-ceiling: Saldoen er på maks, %amount%.
+permission-denied: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Du har ikke tillatelse til det.'
+economy-off: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Økonomien er ikke aktiv.'
+rewards-delivered: '[sound:ENTITY_PLAYER_LEVELUP|1.0|1.4]%prefix% {success}Leverte {highlight}%amount% {success}betalinger som ventet på deg.'
+over-ceiling: Saldoen ville gått over maksgrensen på %amount%.
+refused: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}%reason%'
+import-running: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {warning}Denne importen kjører allerede.'
+import-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Importen til {highlight}%currency% {error}stoppet halvveis. Kjør den på nytt med {highlight}again{error}: ingen får dobbelt.'
+currency-networked-locked: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}har allerede saldoer, så den kan ikke bytte mellom delt på nettverket og per server: de ville blitt liggende igjen.'
+paid-taxed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2;hud:paid]%prefix% {success}Du betalte {highlight}%amount% {success}til {highlight}%player%{success}. {letters_black}Skatt: {info}%tax%'
+pay-refused: Betalingen ble avslått.
+top-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}har ingen toppliste.'
+player-required: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Oppgi en spiller{letters_black}: {highlight}/%command% <player>'
+currency-write-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Kunne ikke lagre {highlight}%id% {error}i databasen. Sjekk konsollen og prøv igjen.'
+pay-cancelled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Betalingen ble avbrutt.'
+exchange-cancelled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Vekslingen ble avbrutt.'
+pay-disabled-target: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {highlight}%player% {error}tar ikke imot betalinger nå.'
+pay-toggle-off: '[sound:BLOCK_NOTE_BLOCK_BASS|1.0|0.8]%prefix% {warning}Du mottar ikke lenger betalinger. {letters_black}/paytoggle slår dem på igjen.'
+pay-toggle-on: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Du mottar betalinger igjen.'
+pay-toggle-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Kunne ikke sjekke det akkurat nå. Prøv igjen om litt.'
+pay-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}Sende {highlight}%amount% {warning}til {highlight}%player%{warning}? <click:run_command:''%command%''><hover:show_text:''{letters}Klikk for å sende betalingen''>{success}&l[✔ BEKREFT]</hover></click> {letters_black}30s ⌚'
+confirm-expired: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Det er ingenting å bekrefte: det utløp eller endret seg. Kjør kommandoen på nytt.'
+offline-pay-single: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4]%prefix% {letters}Mens du var borte, betalte {highlight}%player% {letters}deg {success}%amount%{letters}.'
+offline-pay-many: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4]%prefix% {letters}Mens du var borte, fikk du {success}%amount% {letters}fra {highlight}%count% {letters}spillere.'
+top-total: ' {letters_black}▎ {letters}I omløp {letters_black}» {info}%total%'
+give-all-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}Gi {highlight}%amount% {warning}til hver av de {highlight}%count% {warning}påloggede spillerne? <click:run_command:''%command%''><hover:show_text:''{letters}Klikk for å gi det til alle''>{success}&l[✔ BEKREFT]</hover></click> {letters_black}30s ⌚'
+give-all-done: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Du ga {highlight}%amount% {success}til {highlight}%count% {success}spillere. {letters_black}Hoppet over: %skipped%'
+give-all-nobody: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Ingen er pålogget.'
+reset-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}Nullstille {highlight}%currency% {warning}til {highlight}%player% {warning}til {highlight}%amount%{warning}? <click:run_command:''%command%''><hover:show_text:''{letters}Klikk for å nullstille saldoen''>{error}&l[✔ NULLSTILL]</hover></click> {letters_black}30s ⌚'
+note-withdrawn: '[sound:ITEM_BOOK_PAGE_TURN|1.0|1.2]%prefix% {success}Du tok ut en seddel på {highlight}%amount%{success}.'
+note-redeemed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.4]%prefix% {success}Du løste inn en seddel på {highlight}%amount%{success}.'
+note-invalid: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Denne seddelen er allerede innløst eller ugyldig.'
+note-not-held: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Hold en seddel i hånden for å sette den inn.'
+note-disabled: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%currency% {error}kan ikke tas ut som seddel.'
+note-queued: '[sound:ITEM_BOOK_PAGE_TURN|1.0|1.2]%prefix% {success}Du tok ut en seddel på {highlight}%amount%{success}. {letters}Inventaret ditt er fullt: den venter på deg og kommer så snart du har en ledig plass, eller ved neste innlogging.'
+note-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Kunne ikke behandle seddelen akkurat nå. Prøv igjen om litt.'
+note-wrong-server: Denne seddelen kan bare løses inn på serveren som utstedte den.
+log-header: '{primary}&lLOGG {highlight}%currency% {letters_black}· {letters}%player% {muted}side %page%'
+log-line: ' {letters_black}#%id% {muted}%date% %delta% {letters_black}» {info}%reason% {letters_black}(%balance%)'
+export-started: '%prefix% {letters}Eksporterer loggen…'
+export-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Eksporterte {highlight}%count% {success}linjer til {highlight}exports/%file%{success}.'
+ledger-failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Kunne ikke lese eller skrive loggen. Sjekk konsollen.'
+rollback-confirm: '[sound:BLOCK_NOTE_BLOCK_PLING|1.0|1.2]%prefix% {warning}Rulle tilbake {highlight}%count% {warning}bevegelser for {highlight}%player%{warning}? {letters_black}Netto: %net% {letters_black}· Overføringer utelatt: %excluded% <click:run_command:''%command%''><hover:show_text:''{letters}Klikk for å rulle dem tilbake''>{success}&l[✔ BEKREFT]</hover></click> {letters_black}30s ⌚'
+rollback-nothing: '%prefix% {letters}Ingenting igjen å rulle tilbake for {highlight}%player% {letters}i den perioden. {letters_black}Overføringer utelatt: %excluded%'
+rollback-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Rullet tilbake {highlight}%count% {success}bevegelser for {highlight}%player%{success}. {letters_black}Netto: %net% {letters_black}· Avslått: %failed% · Allerede gjort: %skipped%'
+invalid-window: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Det er ikke en periode. Prøv {highlight}1h{error}, {highlight}2d {error}eller en oppføring som {highlight}#42{error}.'
+interest-paid: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.6;hud:earned]%prefix% {success}Renter {highlight}+%amount% {letters_black}· neste om {info}%next% ⌚'
+order-applied: '%prefix% {letters}Ordre {highlight}%id% {letters}er allerede utført{letters_black}: ingenting ble endret.'
+order-invalid: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}{highlight}%id% {error}er ikke en ordre-ID. Bruk opptil 48 bokstaver, tall og {highlight}- _ . :{error}.'
+banknote:
+  material: PAPER
+  name: '{primary}&lSEDDEL &8[{success}%amount%&8]'
+  lore:
+  - ''
+  - '{secondary}Informasjon:'
+  - ' {letters_black}▎ {letters}Valuta {letters_black}» {highlight}%currency%'
+  - ' {letters_black}▎ {letters}Signert av {letters_black}» {highlight}%issuer%'
+  - ' {letters_black}▎ {letters}Utstedt {letters_black}» {info}%date%'
+  - ''
+  - '{warning}➥ Høyreklikk for å løse inn'
+  - ''
+admin:
+  icon-prompt: '{warning}Velg et ikon'
+  id-prompt: '{primary}Skriv en ID for valutaen, for eksempel {highlight}gems{primary}:'
+  kind-prompt: '{primary}Hva slags valuta er {highlight}%id%{primary}?'
+  item-prompt: '{warning}Legg inn den nøyaktige gjenstanden som er denne valutaen'
+  delete-prompt: '{error}Slette valutaen {highlight}%id%{error}?'
+  delete-stored-warning: ' {letters}Saldoene blir i databasen, men ingen kan bruke dem før det finnes en valuta med denne ID-en igjen.'
+  appearance-title: '{primary}&lUTSEENDE {letters_black}» {highlight}%id%'
+  rules-title: '{primary}&lREGLER {letters_black}» {highlight}%id%'
+  rates-title: '{primary}&lVEKSLINGSKURSER {letters_black}» {highlight}%id%'
+  commands-title: '{primary}&lKOMMANDOER {letters_black}» {highlight}%id%'
+  sort-title: '{primary}&lREKKEFØLGE {letters_black}» {highlight}%id%'
+  name: Navn
+  name-hint: Én enhet. Støtter fargeplassholdere.
+  plural: Flertall
+  symbol: Symbol
+  symbol-hint: Tomt for ingen.
+  decimals: Desimaler
+  decimals-hint: 0 for hele tall, opptil 8.
+  decimals-provider-hint: 0 til 8, eller -1 for å bruke det leverandøren oppgir.
+  format: Format
+  format-hint: '%amount% %symbol% %name%'
+  compact-format: Kort format
+  compact-format-hint: Det samme for scoreboards, der %amount% vises som 1.2k.
+  start: Startsaldo
+  max: Maks saldo
+  max-hint: -1 for ingen maksgrense.
+  permission: Tillatelse
+  permission-hint: 'Kreves for å bruke kommandoene. Tomt: ingen trenger den.'
+  minimum-transfer: Minste en spiller kan sende
+  tax: Overføringsskatt, i prosent
+  tax-hint: Trekkes fra hver overføring. 0 for ingen.
+  rates: Kurser
+  rates-hint: annen_id=kurs, adskilt med komma. shards=0.01 betyr at 1 av denne er verdt 0.01 shards.
+  aliases: Kommandonavn
+  aliases-hint: Adskilt med komma, uten skråstreken. Den første er kommandoen, resten er aliaser.
+  sort-order: Rekkefølge
+  sort-order-hint: Lavest vises først, i lommebøker og lister.
+  none: '{letters_black}Ingen'
+  provider-decimals: '{letters_black}Fra leverandøren'
+  item-set: '{success}Satt'
+  item-not-set: '{error}Ikke satt'
+  'on': '{success}{icon:on} På'
+  'off': '{error}{icon:off} Av'
+  ledger-forever: For alltid
+  ledger-days: '%days% dager'
+  kind-stored: Lagret
+  kind-item: Gjenstand
+  kind-display: Kun visning
+  pay-confirm-title: '{primary}&lBETALINGSBEKREFTELSE {letters_black}» {highlight}%id%'
+  pay-confirm-above: Spør om bekreftelse over
+  pay-confirm-above-hint: En /pay over dette beløpet ber om bekreftelse. 0 spør aldri.
+  interest-title: '{primary}&lRENTER {letters_black}» {highlight}%id%'
+  interest-rate: Sats, prosent
+  interest-rate-hint: Av saldoen, betales hvert intervall. 0 slår av renter.
+  interest-interval: Intervall
+  interest-interval-hint: Hvor ofte det betales, som 30m, 1h eller 1d. Minst 1m.
+  interest-max: Maks per utbetaling
+  interest-max-hint: Taket for én utbetaling. 0 for ikke noe tak.
+  language-default: Fra serveren
+  rollback-prompt: '{error}Angre {highlight}%count% {error}bevegelser for {highlight}%player%{error}? {letters}Netto: %net% {letters_black}· Overføringer utelatt: %excluded%'
+  available-on: 'Servere'
+  available-on-hint: 'Nettverksgrupper eller server-ID-er, adskilt med komma. Tomt: alle servere.'
+  everywhere: '{letters_black}Alle servere'
+  scope-global: '{success}Alle servere'
+  scope-group: '{info}Gruppen {highlight}%group%'
+  scope-server: '{warning}Bare denne serveren'
+demo:
+  seed-done: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Opprettet {highlight}%players% {success}testspillere i {highlight}%currencies% {success}valutaer. {letters_black}Nye valutaer: {info}%created% {letters_black}· Til deg: {info}%granted%'
+  seed-warning: '%prefix% {warning}Testdata er bare for testservere. {letters_black}Fjern dem med {highlight}/economyadmin demo clear{letters_black}.'
+  clear-done: '[sound:BLOCK_AMETHYST_BLOCK_CHIME|1.0|1.0]%prefix% {success}Fjernet {highlight}%balances% {success}saldoer og {highlight}%currencies% {success}testvalutaer. {letters_black}Leveringer angret: {info}%reversed% {letters_black}· Beholdt: {info}%kept%'
+  failed: '[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Kunne ikke skrive testdataene. Sjekk konsollen.'
