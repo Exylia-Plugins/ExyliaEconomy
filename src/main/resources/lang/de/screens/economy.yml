@@ -20,8 +20,9 @@ wallet:
   empty_hint: 'Währungen, die du halten kannst, erscheinen hier'
 sheet:
   balance: 'GUTHABEN'
-  history: '⎵ Verlauf'
+  history: '<!shadow>⎵ Verlauf'
   top: 'Rangliste'
+  go_top: '<!shadow>⎵ Rangliste'
   unranked: 'Ohne Rang'
 top:
   kicker: 'RANGLISTE'

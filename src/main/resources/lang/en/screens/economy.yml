@@ -20,8 +20,9 @@ wallet:
   empty_hint: 'Currencies you can hold appear here'
 sheet:
   balance: 'BALANCE'
-  history: '⎵ History'
+  history: '<!shadow>⎵ History'
   top: 'Leaderboard'
+  go_top: '<!shadow>⎵ Leaderboard'
   unranked: 'Not ranked'
 top:
   kicker: 'RANKING'

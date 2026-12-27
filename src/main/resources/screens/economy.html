@@ -1,10 +1,10 @@
 <!--
-  /wallet, /baltop and a wallet's history in the game-UI design of the suite (ExyliaLib docs/screens-design.md): a rail
-  (Wallet, History, Top), a header line (the wallet's owner; on a currency's pages the History and Leaderboard tabs) and the stage.
+  /wallet, /baltop and a wallet's history in the Exylia Signature look (theme.css, components/signature.html): the places on
+  the first line (Wallet, History, Top), what waits on the night, and the band with what is chosen and its main action.
   It stands for the chest menus menus/user/wallet.yml (view wallet), top.yml (view top) and history.yml (view history) and
   reads whichever is open (its values and rows), so it needs no code of its own beyond the currency list below.
 
-  Words: lang/<code>/screens/economy.yml (t="key"). Look: economy.css, every class under ec- on top of the library's kit
+  Words: lang/<code>/screens/economy.yml (t="key"). Look: economy.css, every class under ec- on top of theme.css
   (your own rules go in custom.css next to it). /exylialib screens check lists anything wrong with file:line:col.
 
   State: view (wallet, history, top), pick_wallet (the currency shown on the wallet's sheet; the first while none).
@@ -25,9 +25,9 @@
     history: movements in and out, a page of 8 and several pages, no movements yet, an unranked currency (Top disabled).
     top: you ranked and not ranked, the leader on page 1, a page of 8 and several pages, nobody ranked yet.
 -->
-<screen version="3" size="480x270" backdrop="linear-gradient(to bottom, var(--info)1a, var(--primary)06)"
+<screen version="4" size="480x270" backdrop="linear-gradient(to bottom, var(--primary)1a, var(--primary)06)"
         routes="menus/user/wallet:view=wallet,scroll.main=0 menus/user/top:view=top,scroll.main=0 menus/user/history:view=history,scroll.main=0">
-  <row class="c-app">
+  <column class="c-app">
 
     <column class="c-side">
       <c-rail name="wallet" icon="BUNDLE" action="exyliaeconomy:economy_wallet %owner_id%" label="nav.wallet" on="view == 'wallet'" tone="success">Wallet</c-rail>
@@ -43,172 +43,149 @@
         <c-rail name="history" icon="WRITABLE_BOOK" action="exyliaeconomy:economy_history %currency_id% %owner_id%" label="nav.history" on="view == 'history'" tone="info">History</c-rail>
         <c-rail name="top" icon="GOLD_INGOT" action="exyliaeconomy:economy_top %currency_id%" label="nav.top" on="view == 'top'" tone="highlight">Top</c-rail>
       </fragment>
+      <box class="spacer"/>
+      <row class="ec-owner"><img face="%owner_name%" class="ec-face"/><small t="owner">{letters_black}Wallet of {info}%owner_name%</small></row>
     </column>
 
-    <column class="c-body">
-      <row class="c-hdr">
-        <fragment if="view == 'wallet'">
-          <c-tab name="wallet" action="exyliaeconomy:economy_wallet %owner_id%" label="nav.balances" on="true" tone="success">Balances</c-tab>
-        </fragment>
-        <fragment else>
-          <c-tab name="history" action="exyliaeconomy:economy_history %currency_id% %owner_id%" label="tab.history" on="view == 'history'" tone="info">History</c-tab>
-          <c-tab name="top" action="exyliaeconomy:economy_top %currency_id%" label="tab.top" on="view == 'top'" tone="highlight">Leaderboard</c-tab>
-        </fragment>
-        <box class="spacer"/>
-        <img face="%owner_name%" class="ec-face"/>
-        <small t="owner">{letters_black}Wallet of {info}%owner_name%</small>
-      </row>
-      <box class="c-hair"/>
+    <switch on="view">
 
-      <column class="c-stage">
-        <switch on="view">
-
-        <!-- Wallet: every currency as a card, the picked one on the sheet -->
-        <case value="wallet">
-          <row class="ec-purse">
-            <column class="ec-shelf">
-              <row class="ec-head">
-                <small class="c-kicker" t="wallet.kicker">BALANCES</small>
-                <small t="wallet.count">{info}%wallet_currencies% {letters_black}currencies · here and across the network</small>
-                <box class="spacer"/>
-                <pager for="main" keys="a d"/>
-              </row>
-              <grid source="main" columns="3" rows="3" track="%currency_id%" class="ec-grid">
-                <column id="ec-%currency_id%" class="c-card ec-coin" action="set pick_wallet %currency_id%"
-                        action-right="exyliaeconomy:economy_history %currency_id% %wallet_owner_id%"
-                        selected="${pick('pick_wallet') == currency_id}">
-                  <item material="%currency_icon%" class="ec-coin-icon"/>
-                  <small class="ec-coin-name">%currency%</small>
-                  <b class="ec-coin-sum">{success}%currency_balance%</b>
-                </column>
-                <empty><c-empty icon="BUNDLE" line="wallet.empty" hint="wallet.empty_hint"/></empty>
-              </grid>
-              <row class="ec-foot"><c-hint label="wallet.hint"/></row>
-            </column>
-
-            <detail source="main" key="currency_id" state="pick_wallet" default="first">
-              <column class="c-detail ec-sheet">
-                <c-hero icon="%currency_icon%" name="%currency%" kicker="%currency_kind%" size="m"/>
-                <small class="c-kicker" t="sheet.balance">BALANCE</small>
-                <b class="t-h1 ec-sum">{success}%currency_balance%</b>
-                <box class="spacer"/>
-                <c-act-main action="exyliaeconomy:economy_history %currency_id% %wallet_owner_id%" tone="primary"><text t="sheet.history">⎵ History</text></c-act-main>
-                <button if="currency_ranked == 'true'" class="c-act highlight" action="exyliaeconomy:economy_top %currency_id%" t="sheet.top">Leaderboard</button>
-                <column else class="c-act-wrap">
-                  <button class="c-act highlight" disabled="true" t="sheet.top">Leaderboard</button>
-                  <small class="c-why" t="sheet.unranked">Not ranked</small>
-                </column>
-              </column>
-            </detail>
-          </row>
-        </case>
-
-        <!-- Top: your place at the left, the ranking at the right -->
-        <case value="top">
-          <row class="ec-purse">
-            <column class="ec-side">
-              <c-hero icon="%currency_icon%" name="%currency%" size="s"/>
-              <small class="c-kicker" t="top.place">YOUR PLACE</small>
-              <b class="t-display ec-place">{highlight}%top_me_place%</b>
-              <small class="c-stat big" t="top.amount">{letters_black}You hold {success}%top_me_amount%</small>
-              <small class="c-stat big" t="top.total">{letters_black}In circulation {info}%top_total%</small>
-              <row class="ec-strip-head">
-                <small class="c-kicker" t="coins.kicker">CURRENCIES</small>
-                <box class="spacer"/>
-                <pager for="currencies"/>
-              </row>
-              <grid source="currencies" columns="5" rows="2" track="%side_id%" class="ec-strip">
-                <column id="ec-coin-%side_id%" class="c-card ec-chip" action="exyliaeconomy:economy_${view == 'top' ? 'top' : 'history'} %side_id% %owner_id%"
-                        selected="${side_id == currency_id}" t-tooltip="nav.coin">
-                  <item row material="gold_nugget" class="ec-chip-icon"/>
-                </column>
-              </grid>
-              <box class="spacer"/>
-              <button class="c-act primary" action="exyliaeconomy:economy_history %currency_id% %owner_id%" t="top.history">History ▸</button>
-            </column>
-            <column class="ec-list">
-              <row class="ec-head">
-                <small class="c-kicker" t="top.kicker">RANKING</small>
-                <small t="top.size">{info}%top_size% {letters_black}ranked</small>
-                <box class="spacer"/>
-                <pager for="main" keys="a d"/>
-              </row>
-              <grid source="main" columns="1" rows="8" track="%top_player%" class="ec-rows">
-                <row class="ec-rank" selected="${top_me == 'true'}">
-                  <small class="ec-pos">{highlight}#%top_position%</small>
-                  <img face="%top_player%" class="ec-rank-face"/>
-                  <column class="ec-rank-text">
-                    <row class="ec-rank-line">
-                      <small class="ec-rank-name">%top_player%</small>
-                      <small if="top_position == '1'">{highlight}{icon:star}</small>
-                      <box class="spacer"/>
-                      <small>{success}%top_amount%</small>
-                    </row>
-                    <progress value="%top_percent%" max="100" class="ec-rank-bar"/>
-                  </column>
-                </row>
-                <empty><c-empty icon="GOLD_INGOT" line="top.empty" hint="top.empty_hint"/></empty>
-              </grid>
-              <row class="ec-foot"><c-hint label="top.hint"/></row>
+    <!-- Wallet: every currency waits above, the chosen one is the band -->
+    <case value="wallet">
+      <column class="ec-shelf">
+        <row class="ec-head">
+          <small class="c-kicker" t="wallet.kicker">BALANCES</small>
+          <small t="wallet.count">{info}%wallet_currencies% {letters_black}currencies · here and across the network</small>
+          <box class="spacer"/>
+          <pager for="main" keys="a d"/>
+        </row>
+        <grid source="main" columns="4" rows="2" track="%currency_id%" class="ec-grid">
+          <row id="ec-%currency_id%" class="c-card ec-coin" action="set pick_wallet %currency_id%"
+               action-right="exyliaeconomy:economy_history %currency_id% %wallet_owner_id%"
+               selected="${pick('pick_wallet') == currency_id}">
+            <item material="%currency_icon%" class="ec-coin-icon"/>
+            <column class="ec-coin-text">
+              <small class="ec-coin-name">%currency%</small>
+              <b class="ec-coin-sum">%currency_balance%</b>
             </column>
           </row>
-        </case>
-
-        <!-- History: the balance at the left, the ledger at the right -->
-        <default>
-          <row class="ec-purse">
-            <column class="ec-side">
-              <c-hero icon="%currency_icon%" name="%currency%" size="s"/>
-              <small class="c-kicker" t="history.balance">BALANCE</small>
-              <b class="t-h1 ec-sum">{info}%history_balance%</b>
-              <small class="c-stat big" t="history.in">{letters_black}Received {success}%history_in%</small>
-              <small class="c-stat big" t="history.out">{letters_black}Spent {error_light}%history_out%</small>
-              <row class="ec-strip-head">
-                <small class="c-kicker" t="coins.kicker">CURRENCIES</small>
-                <box class="spacer"/>
-                <pager for="currencies"/>
-              </row>
-              <grid source="currencies" columns="5" rows="2" track="%side_id%" class="ec-strip">
-                <column id="ec-coin-%side_id%" class="c-card ec-chip" action="exyliaeconomy:economy_${view == 'top' ? 'top' : 'history'} %side_id% %owner_id%"
-                        selected="${side_id == currency_id}" t-tooltip="nav.coin">
-                  <item row material="gold_nugget" class="ec-chip-icon"/>
-                </column>
-              </grid>
-              <box class="spacer"/>
-              <button if="currency_ranked == 'true'" class="c-act highlight" action="exyliaeconomy:economy_top %currency_id%" t="history.top">Leaderboard ▸</button>
-              <column else class="c-act-wrap">
-                <button class="c-act highlight" disabled="true" t="history.top">Leaderboard ▸</button>
-                <small class="c-why" t="sheet.unranked">Not ranked</small>
-              </column>
-            </column>
-            <column class="ec-list">
-              <row class="ec-head">
-                <small class="c-kicker" t="history.kicker">MOVEMENTS</small>
-                <small t="history.size">{info}%history_size% {letters_black}recorded</small>
-                <box class="spacer"/>
-                <pager for="main" keys="a d"/>
-              </row>
-              <grid source="main" columns="1" rows="8" class="ec-rows">
-                <row class="ec-entry">
-                  <item material="%entry_icon%" class="ec-entry-icon"/>
-                  <column class="ec-entry-text">
-                    <small class="ec-entry-reason">%entry_reason%</small>
-                    <small class="ec-entry-when">{letters_black}%entry_when% · %entry_server%</small>
-                  </column>
-                  <box class="spacer"/>
-                  <column class="ec-entry-sum">
-                    <small>%entry_delta%</small>
-                    <small>{letters_black}%entry_balance%</small>
-                  </column>
-                </row>
-                <empty><c-empty icon="WRITABLE_BOOK" line="history.empty" hint="history.empty_hint"/></empty>
-              </grid>
-              <row class="ec-foot"><c-hint label="history.hint"/></row>
-            </column>
-          </row>
-        </default>
-        </switch>
+          <empty><c-empty icon="BUNDLE" line="wallet.empty" hint="wallet.empty_hint"/></empty>
+        </grid>
       </column>
-    </column>
-  </row>
+      <detail source="main" key="currency_id" state="pick_wallet" default="first">
+        <row class="ec-band">
+          <box class="ec-edge"/><box class="ec-edge low"/>
+          <item3d material="%currency_icon%" spin="0" class="ec-hero"/>
+          <column class="ec-what">
+            <b class="ec-name">%currency%</b>
+            <b class="ec-sum">%currency_balance%</b>
+            <small>%currency_kind%</small>
+          </column>
+          <box class="spacer"/>
+          <column class="ec-do">
+            <c-act-main action="exyliaeconomy:economy_history %currency_id% %wallet_owner_id%"><text t="sheet.history">&lt;!shadow&gt;⎵ History</text></c-act-main>
+            <button if="currency_ranked == 'true'" class="c-act" action="exyliaeconomy:economy_top %currency_id%" t="sheet.top">Leaderboard</button>
+            <column else class="c-act-wrap">
+              <button class="c-act" disabled="true" t="sheet.top">Leaderboard</button>
+              <small class="c-why" t="sheet.unranked">Not ranked</small>
+            </column>
+          </column>
+        </row>
+      </detail>
+      <row class="ec-foot"><c-hint label="wallet.hint"/></row>
+    </case>
+
+    <!-- Top: the ranking as one ledger, your own line in the slab under it -->
+    <case value="top">
+      <column class="ec-ledger">
+        <row class="ec-head tall">
+          <item3d material="%currency_icon%" spin="0" class="ec-head-icon"/>
+          <b class="ec-name">%currency%</b>
+          <small t="top.size">{info}%top_size% {letters_black}ranked</small>
+          <box class="spacer"/>
+          <row class="ec-chips">
+                <grid source="currencies" columns="6" rows="1" track="%side_id%" class="ec-strip">
+                  <column id="ec-coin-%side_id%" class="c-card ec-chip" action="exyliaeconomy:economy_top %side_id% %owner_id%" selected="${side_id == currency_id}">
+                    <item row material="gold_nugget" class="ec-chip-icon"/>
+                  </column>
+                </grid>
+                <pager for="currencies"/>
+              </row>
+        </row>
+        <grid source="main" columns="1" rows="8" track="%top_player%" class="ec-rows">
+          <row class="sg-li ec-rank ${top_me == 'true' ? 'me' : ''}">
+            <b class="sg-num ec-pos">%top_position%</b>
+            <img face="%top_player%" class="ec-rank-face"/>
+            <small class="ec-rank-name">%top_player%</small>
+            <progress value="%top_percent%" max="100" class="ec-rank-bar"/>
+            <box class="spacer"/>
+            <b class="sg-num">%top_amount%</b>
+          </row>
+          <empty><c-empty icon="GOLD_INGOT" line="top.empty" hint="top.empty_hint"/></empty>
+        </grid>
+        <row class="ec-pages">
+          <small t="top.total">{letters_black}In circulation {info}%top_total%</small>
+          <box class="spacer"/>
+          <pager for="main" keys="a d"/>
+        </row>
+      </column>
+      <row class="sg-slab">
+        <box class="edge"/>
+        <b class="sg-big ec-place">%top_me_place%</b>
+        <column class="ec-mine">
+          <small t="top.place">YOUR PLACE</small>
+          <small t="top.amount">{letters_black}You hold {success}%top_me_amount%</small>
+        </column>
+        <box class="spacer"/>
+        <c-act-main action="exyliaeconomy:economy_history %currency_id% %owner_id%"><text t="sheet.history">&lt;!shadow&gt;⎵ History</text></c-act-main>
+      </row>
+    </case>
+
+    <!-- History: in and out at the top, the ledger under them, the balance in the slab -->
+    <default>
+      <column class="ec-ledger">
+        <row class="ec-head tall">
+          <item3d material="%currency_icon%" spin="0" class="ec-head-icon"/>
+          <b class="ec-name">%currency%</b>
+          <small t="history.size">{info}%history_size% {letters_black}recorded</small>
+          <box class="spacer"/>
+          <row class="ec-chips">
+                <grid source="currencies" columns="6" rows="1" track="%side_id%" class="ec-strip">
+                  <column id="ec-coin-%side_id%" class="c-card ec-chip" action="exyliaeconomy:economy_history %side_id% %owner_id%" selected="${side_id == currency_id}">
+                    <item row material="gold_nugget" class="ec-chip-icon"/>
+                  </column>
+                </grid>
+                <pager for="currencies"/>
+              </row>
+        </row>
+        <grid source="main" columns="1" rows="8" class="ec-rows">
+          <row class="sg-li ec-entry">
+            <item material="%entry_icon%" class="ec-entry-icon"/>
+            <small class="ec-entry-reason">%entry_reason%</small>
+            <small class="ec-entry-when">%entry_when% · %entry_server%</small>
+            <box class="spacer"/>
+            <row class="ec-entry-delta"><box class="spacer"/><b class="sg-num">%entry_delta%</b></row>
+            <row class="ec-entry-balance"><box class="spacer"/><small>{letters_black}%entry_balance%</small></row>
+          </row>
+          <empty><c-empty icon="WRITABLE_BOOK" line="history.empty" hint="history.empty_hint"/></empty>
+        </grid>
+        <row class="ec-pages">
+          <small t="history.in">{letters_black}Received {success}%history_in%</small>
+          <small t="history.out">{letters_black}Spent {error_light}%history_out%</small>
+          <box class="spacer"/>
+          <pager for="main" keys="a d"/>
+        </row>
+      </column>
+      <row class="sg-slab">
+        <box class="edge"/>
+        <b class="sg-big ec-place">%history_balance%</b>
+        <small t="history.balance">BALANCE</small>
+        <box class="spacer"/>
+        <column if="currency_ranked == 'true'" class="c-act-wrap">
+          <button class="c-act main" key="space" action="exyliaeconomy:economy_top %currency_id%" t="sheet.go_top">&lt;!shadow&gt;⎵ Leaderboard</button>
+        </column>
+        <small else class="c-why" t="sheet.unranked">Not ranked</small>
+      </row>
+    </default>
+    </switch>
+  </column>
 </screen>

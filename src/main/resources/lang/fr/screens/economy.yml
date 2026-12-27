@@ -20,8 +20,9 @@ wallet:
   empty_hint: 'Les monnaies que tu peux avoir apparaissent ici'
 sheet:
   balance: 'SOLDE'
-  history: '⎵ Historique'
+  history: '<!shadow>⎵ Historique'
   top: 'Classement'
+  go_top: '<!shadow>⎵ Classement'
   unranked: 'Non classé'
 top:
   kicker: 'CLASSEMENT'

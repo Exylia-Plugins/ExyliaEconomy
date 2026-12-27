@@ -1,0 +1,18 @@
+<!-- ==== Exylia Signature (one file for every plugin; do not edit it per plugin). Look: theme.css ==== -->
+
+<!-- Whatever spends money or items, or cannot be undone. A mouse click opens a question whose Yes runs `action`; holding
+     Space runs it straight away. One per view: it owns Space. `ask`, `yes` and `no` are words keys (plain
+     words: a %value% inside them is not filled); `what` is the text with %values% put after the question: what and how much. Put <text class="verb"> and, when it says something new, <text class="note"> inside. -->
+<template name="sg-pay" props="id action ask yes what= no=sg.cancel can=true ticks=12t tone=">
+  <row id="${id}" class="sg-pay ${tone}" action="confirm ${t('${ask}', '') + ' {highlight}' + '${what}'} dangerous yes=${t('${yes}', 'Yes')} no=${t('${no}', 'No')} then ${action}" disabled="${!(${can})}">
+    <slot/>
+    <box class="spacer"/>
+    <row if="(${can})" id="${id}-hold" class="sg-cap" key="space" action="${action}" action-hold="${ticks}"><small t="sg.hold">Hold Space</small></row>
+  </row>
+</template>
+
+<!-- The same for a second, different payment on that view: no key, the question always. -->
+<template name="sg-ask" props="id action ask yes what= no=sg.cancel can=true tone=">
+  <button id="${id}" class="c-act ${tone}" action="confirm ${t('${ask}', '') + ' {highlight}' + '${what}'} dangerous yes=${t('${yes}', 'Yes')} no=${t('${no}', 'No')} then ${action}" disabled="${!(${can})}"><slot/></button>
+</template>
+<!-- ==== end Exylia Signature ==== -->

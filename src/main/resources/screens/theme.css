@@ -1,0 +1,90 @@
+/* ==== Exylia Signature (one file for every plugin; do not edit it per plugin) ====
+   Night: what waits. Band: a deep shade of the server's primary, where the decision is. Edge: the line around what is chosen.
+   Pale: the one main action. A server restyles all of it with  screen:root { --night: ...; }  in
+   plugins/ExyliaLib/screens/theme.css. The names --s1 to --s4 are the library kit's own surfaces. */
+:root {
+  --night: #0d0b13; --s1: #15121d; --s2: #1b1726; --s3: #272036; --s4: #352a4a; --hair: var(--letters-black)26;
+  --band: var(--primary)5a; --edge: var(--secondary); --pale: var(--secondary-light); --pale-on: var(--letters); --ink: #09080d; --rest: var(--letters-black);
+}
+small { font-size: 7px; }
+.abs { position: absolute; }
+.grow, .spacer { flex-grow: 1; }
+.none { width: 0px; height: 0px; }
+
+/* Shell: places on the first line, the section's own line under it, then the stage. No side rail. */
+.c-app { flex-direction: column; width: 480px; height: 270px; gap: 0; background: var(--night); }
+.c-side { flex-direction: row; width: 480px; height: 24px; padding: 4px 20px 0 6px; gap: 0; align-items: stretch; background: none; }
+.c-rail { flex-direction: row; height: 20px; padding: 0 7px; gap: 3px; align-items: center; justify-content: center; }
+.c-rail:hover { background: var(--s3); }
+.c-rail[selected], .c-rail[selected]:hover { background: var(--band); }
+.c-rail-icon { width: 10px; height: 10px; transition: none; }
+.c-rail[selected] .c-rail-icon { transform: none; }
+.c-rail-label { font-size: 7px; color: var(--rest); }
+.c-rail[selected] .c-rail-label { color: #ffffff; font-weight: bold; }
+.c-rail-bar { left: 0px; right: 0px; top: auto; bottom: 0px; width: auto; height: 2px; }
+.c-rail[selected] .c-rail-bar, .c-rail.success[selected] .c-rail-bar, .c-rail.info[selected] .c-rail-bar, .c-rail.warning[selected] .c-rail-bar, .c-rail.highlight[selected] .c-rail-bar, .c-rail.accent[selected] .c-rail-bar, .c-rail.error[selected] .c-rail-bar { background: var(--edge); }
+.c-rail-badge { position: relative; top: 0px; right: 0px; padding: 0 2px; }
+.c-rail-badge small { font-size: 7px; color: var(--ink); }
+.c-body { width: 480px; flex-grow: 1; padding: 0 9px; }
+.c-hdr { height: 22px; padding: 2px 0 0 0; gap: 2px; }
+.c-stage { padding: 4px 0 4px 0; }
+.c-tab { height: 17px; padding: 0 6px; }
+.c-tab small { font-size: 7px; color: var(--rest); }
+.c-tab:hover { background: var(--s3); }
+.c-tab[selected] small { color: #ffffff; font-weight: bold; }
+.c-tab[selected] .c-tab-line, .c-tab.success[selected] .c-tab-line, .c-tab.info[selected] .c-tab-line, .c-tab.warning[selected] .c-tab-line, .c-tab.highlight[selected] .c-tab-line, .c-tab.accent[selected] .c-tab-line, .c-tab.error[selected] .c-tab-line { background: var(--edge); enter: none; }
+.c-seg-item { height: 15px; padding: 0 7px; } .c-seg-item small { font-size: 7px; }
+.c-seg-item[selected] { background: var(--s4); } .c-seg-item[selected] small { color: #ffffff; font-weight: bold; }
+.c-back { height: 16px; padding: 0 6px; }
+
+/* What can be picked, and what is picked: the edge goes around it and nothing moves. */
+.c-card { background: var(--s2); }
+.c-card:hover { background: var(--s3); }
+.c-card[selected], .c-card[selected]:hover { background: var(--s4); outline: 2px var(--edge); transform: none; }
+.c-chip { height: 15px; } .c-chip small { font-size: 7px; }
+
+/* The sheet where the choice is decided */
+.c-detail { background: var(--band); }
+.c-detail > * { enter: none; }
+.c-kicker, .t-label { font-size: 7px; color: var(--letters); }
+.c-plinth { background: var(--edge); height: 2px; }
+.c-badge { height: 11px; } .c-badge small { font-size: 7px; }
+.c-why { font-size: 7px; color: var(--warning-light); }
+.c-token small, .c-hint small { font-size: 7px; }
+
+/* Actions: one pale block, the rest are dark cuts. Tone stays in the words, never in a large fill. */
+.c-act { height: 18px; font-size: 7px; background: var(--s3); outline: none; color: #ffffff; }
+.c-act:hover { background: var(--s4); }
+.c-act.primary, .c-act.highlight, .c-act.success, .c-act.info, .c-act.ghost { background: var(--s3); outline: none; }
+.c-act.primary:hover, .c-act.highlight:hover, .c-act.success:hover, .c-act.info:hover, .c-act.ghost:hover { background: var(--s4); }
+.c-act.main, .c-act.main.success, .c-act.main.primary, .c-act.main.highlight, .c-act.main.info { height: 24px; background: var(--pale); color: var(--ink); font-size: 8.4px; font-weight: bold; }
+.c-act.main:hover, .c-act.main.success:hover, .c-act.main.primary:hover, .c-act.main.highlight:hover, .c-act.main.info:hover { background: var(--pale-on); }
+.c-act.danger, .c-act.main.danger { background: var(--s2); color: var(--error-light); outline: 1px var(--error-light); }
+.c-act.danger:hover, .c-act.main.danger:hover { background: var(--s4); }
+.c-act[disabled], .c-act[disabled]:hover, .c-act.main[disabled], .c-act.main[disabled]:hover { background: var(--s2); color: var(--rest); outline: none; }
+
+/* sg-pay: what spends, sells or cannot be undone. A click asks first; its cap is held with Space and runs at once. */
+.sg-pay { flex-direction: row; align-items: center; height: 26px; padding: 0 4px 0 8px; gap: 5px; background: var(--pale); }
+.sg-pay:hover { background: var(--pale-on); }
+.sg-pay .verb { font-size: 8.4px; font-weight: bold; color: var(--ink); }
+.sg-pay .note { font-size: 7px; color: var(--ink); }
+.sg-pay.danger { background: var(--s2); outline: 1px var(--error-light); }
+.sg-pay.danger:hover { background: var(--s4); }
+.sg-pay.danger .verb, .sg-pay.danger .note { color: var(--error-light); }
+.sg-pay[disabled], .sg-pay[disabled]:hover { background: var(--s2); outline: none; }
+.sg-pay[disabled] .verb, .sg-pay[disabled] .note { color: var(--rest); }
+.sg-cap { flex-direction: row; align-items: center; justify-content: center; height: 16px; padding: 0 4px; background: var(--ink); color: var(--highlight); }
+.sg-cap small { font-size: 7px; font-weight: bold; color: #ffffff; }
+
+/* sg-slab: Competitive's bar from glass to glass, for screens of figures and for staff. Holds the verb, what follows and the keys. */
+.sg-slab { position: absolute; left: 0px; bottom: 0px; width: 480px; height: 34px; padding: 0 12px 4px 12px; gap: 8px; flex-direction: row; align-items: center; background: var(--band); }
+.sg-slab .edge { position: absolute; left: 0px; right: 0px; top: 0px; height: 2px; background: var(--edge); }
+
+/* sg-li: a line of a list or a ledger. Figures at the right, one unit, one colour. */
+.sg-li { flex-direction: row; align-items: center; gap: 5px; height: 18px; padding: 0 6px; background: var(--s1); }
+.sg-li:hover { background: var(--s3); }
+.sg-li[selected], .sg-li[selected]:hover { background: var(--s4); outline: 1px var(--edge); }
+.sg-li.me { background: var(--s4); }
+.sg-num { font-size: 8.4px; font-weight: bold; color: #ffffff; }
+.sg-big { font-size: 17px; font-weight: bold; color: #ffffff; }
+/* ==== end Exylia Signature ==== */

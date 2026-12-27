@@ -18,8 +18,9 @@ wallet:
   empty_hint: 'Доступные валюты появятся здесь'
 sheet:
   balance: 'БАЛАНС'
-  history: '⎵ История'
+  history: '<!shadow>⎵ История'
   top: 'Рейтинг'
+  go_top: '<!shadow>⎵ Рейтинг'
   unranked: 'Нет в рейтинге'
 top:
   kicker: 'РЕЙТИНГ'

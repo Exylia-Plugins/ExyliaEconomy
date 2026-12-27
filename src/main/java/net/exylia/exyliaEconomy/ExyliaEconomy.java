@@ -1,5 +1,9 @@
 package net.exylia.exyliaEconomy;
 
+import net.exylia.lib.text.Text;
+import net.kyori.adventure.text.minimessage.tag.Tag;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import net.exylia.exyliaEconomy.ExyliaEconomy;
 import lombok.Getter;
 import net.exylia.exyliaEconomy.action.EconomyActionRegister;
@@ -207,6 +211,10 @@ public final class ExyliaEconomy {
     /** What has to follow every read of the files. */
     private void applyConfigs() {
         Prefixes.set(plugin, EconomyMessages.get().prefix());
+        // Below 1.21.4 <!shadow> is not a tag and would be printed: there it means nothing.
+        if (PlainTextComponentSerializer.plainText().serialize(Text.of("<!shadow>").build()).contains("shadow")) {
+            Text.tag(TagResolver.resolver("!shadow", Tag.styling()));
+        }
     }
 
     /**

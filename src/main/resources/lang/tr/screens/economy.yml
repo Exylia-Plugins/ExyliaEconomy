@@ -20,8 +20,9 @@ wallet:
   empty_hint: 'Tutabileceğin para birimleri burada görünür'
 sheet:
   balance: 'BAKİYE'
-  history: '⎵ Geçmiş'
+  history: '<!shadow>⎵ Geçmiş'
   top: 'Liderlik'
+  go_top: '<!shadow>⎵ Liderlik'
   unranked: 'Sıralamada yok'
 top:
   kicker: 'SIRALAMA'

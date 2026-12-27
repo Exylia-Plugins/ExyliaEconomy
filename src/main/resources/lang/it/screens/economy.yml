@@ -18,8 +18,9 @@ wallet:
   empty_hint: 'Le valute che puoi avere appaiono qui'
 sheet:
   balance: 'SALDO'
-  history: '⎵ Storico'
+  history: '<!shadow>⎵ Storico'
   top: 'Classifica'
+  go_top: '<!shadow>⎵ Classifica'
   unranked: 'Senza posizione'
 top:
   kicker: 'CLASSIFICA'

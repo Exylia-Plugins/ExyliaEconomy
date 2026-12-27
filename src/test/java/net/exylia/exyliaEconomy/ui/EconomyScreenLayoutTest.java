@@ -84,7 +84,7 @@ class EconomyScreenLayoutTest {
 
     private static void check(String name, Map<String, Object> values, List<UiEntry> rows, int currencies, String... expect) throws Exception {
         for (ScreenLint.Lang lang : ScreenLint.languages(Path.of("src/main/resources"), "economy")) {
-            ScreenMarkup markup = ScreenMarkup.loadWithWords(FOLDER.resolve("economy.html"), lang.words(), FOLDER.resolve("economy.css"));
+            ScreenMarkup markup = ScreenMarkup.loadWithWords(FOLDER.resolve("economy.html"), lang.words(), FOLDER.resolve("theme.css"), FOLDER.resolve("economy.css"));
             markup.rows("main", s -> rows);
             markup.rows("currencies", s -> currencies(currencies));
             for (String action : List.of("exyliaeconomy:economy_history", "exyliaeconomy:economy_top", "exyliaeconomy:economy_wallet")) {
