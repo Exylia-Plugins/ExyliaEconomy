@@ -1,45 +1,44 @@
-# Ordene på økonomiskjermen (screens/economy.html), ett per t="key" der. Fargekoder som {info} virker
-# her; behold %placeholders%. Endringer vises på åpne skjermer innen noen sekunder.
 nav:
-  wallet: 'Lommebok'
-  balances: 'Saldoer'
-  history: 'Historikk'
-  top: 'Topp'
+  wallet: "Lommebok"
+  balances: "Saldoer"
+  history: "Historikk"
+  top: "Topp"
   coin: '%side_name%'
 tab:
-  history: 'Historikk'
-  top: 'Toppliste'
+  history: "Historikk"
+  top: "Toppliste"
 coins:
-  kicker: 'VALUTAER'
-owner: '{letters_black}Lommeboken til {info}%owner_name%'
+  kicker: "VALUTAER"
+owner: "{letters_black}Lommeboken til {info}%owner_name%"
 wallet:
-  kicker: 'SALDOER'
-  count: '{info}%wallet_currencies% {letters_black}valutaer · her og i nettverket'
-  hint: '{highlight}Klikk {letters_black}velg · {highlight}Høyreklikk {letters_black}historikk · {highlight}A/D {letters_black}sider'
-  empty: 'Ingen valutaer ennå'
-  empty_hint: 'Valutaer du kan ha, vises her'
+  kicker: "SALDOER"
+  count: "{info}%wallet_currencies% {letters_black}valutaer · her og i nettverket"
+  hint: "{highlight}Klikk {letters_black}velg · {highlight}Høyreklikk {letters_black}historikk · {highlight}A/D {letters_black}sider"
+  empty: "Ingen valutaer ennå"
+  empty_hint: "Valutaer du kan ha, vises her"
 sheet:
-  balance: 'SALDO'
-  history: '⎵ Historikk'
-  top: 'Toppliste'
-  unranked: 'Ikke rangert'
+  balance: "SALDO"
+  history: "<!shadow>⎵ Historikk"
+  top: "Toppliste"
+  go_top: "<!shadow>⎵ Toppliste"
+  unranked: "Ikke rangert"
 top:
-  kicker: 'RANGERING'
-  size: '{info}%top_size% {letters_black}rangert'
-  place: 'DIN PLASS'
-  amount: '{letters_black}Du har {success}%top_me_amount%'
-  total: '{letters_black}I omløp {info}%top_total%'
-  history: 'Historikk ▸'
-  hint: '{highlight}A/D {letters_black}sider · {highlight}<key:key.sneak> {letters_black}lukk'
-  empty: 'Ingen rangert ennå'
-  empty_hint: 'Tjen noe og bli den første'
+  kicker: "RANGERING"
+  size: "{info}%top_size% {letters_black}rangert"
+  place: "DIN PLASS"
+  amount: "{letters_black}Du har {success}%top_me_amount%"
+  total: "{letters_black}I omløp {info}%top_total%"
+  history: "Historikk ▸"
+  hint: "{highlight}A/D {letters_black}sider · {highlight}<key:key.sneak> {letters_black}lukk"
+  empty: "Ingen rangert ennå"
+  empty_hint: "Tjen noe og bli den første"
 history:
-  kicker: 'BEVEGELSER'
-  size: '{info}%history_size% {letters_black}registrert'
-  balance: 'SALDO'
-  in: '{letters_black}Mottatt {success}%history_in%'
-  out: '{letters_black}Brukt {error_light}%history_out%'
-  top: 'Toppliste ▸'
-  hint: '{highlight}A/D {letters_black}sider · {highlight}<key:key.sneak> {letters_black}lukk'
-  empty: 'Ingen bevegelser ennå'
-  empty_hint: 'Betalinger og belønninger vises her'
+  kicker: "BEVEGELSER"
+  size: "{info}%history_size% {letters_black}registrert"
+  balance: "SALDO"
+  in: "{letters_black}Mottatt {success}%history_in%"
+  out: "{letters_black}Brukt {error_light}%history_out%"
+  top: "Toppliste ▸"
+  hint: "{highlight}A/D {letters_black}sider · {highlight}<key:key.sneak> {letters_black}lukk"
+  empty: "Ingen bevegelser ennå"
+  empty_hint: "Betalinger og belønninger vises her"
